@@ -576,16 +576,13 @@ html[data-theme="tim"]{--bg:#15121f;--card:#1e1a2c;--ink:#eee9fb;--mute:#a39cba;
       e.currentTarget.textContent = ok ? "✅ Đã sao chép – dán vào chat Claude" : "Chọn hết chữ trong ô rồi Copy thủ công";
     };
   }
+  const daysSince = () => { const l = Number(localStorage.getItem(KEYS.last) || 0); return l > 1 ? Math.floor((Date.now() - l) / 86400000) : null; };
+  window.pwBackupInfo = () => { const d = daysSince(); return d === null ? "Chưa sao lưu lần nào" : d === 0 ? "Đã sao lưu hôm nay" : `Lần cuối ${d} ngày trước`; };
+  window.pwSyncText = () => { const d = daysSince(); return d === null || d > 3 ? `⚠️ ${d === null ? "Chưa" : d + " ngày chưa"} sao lưu` : "📱 Trên máy · đã sao lưu"; };
   function fab(){
-    let b = document.getElementById("pwFab");
-    if (!b) {
-      b = document.createElement("button"); b.id = "pwFab"; b.title = "Sao lưu";
-      b.style.cssText = "position:fixed;left:8px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:9999;width:42px;height:42px;border-radius:21px;border:0;color:#fff;font-size:19px;box-shadow:0 2px 8px #0004";
-      b.onclick = () => panel(false); document.body.appendChild(b);
-    }
-    const last = Number(localStorage.getItem(KEYS.last) || 0);
-    const stale = Date.now() - last > 3 * 86400000;
-    b.textContent = "💾"; b.style.background = stale ? "#d9534fdd" : "#2e9e6bdd";
+    const el = document.getElementById("sync"); if (!el) return;
+    el.textContent = window.pwSyncText(); const d = daysSince();
+    el.style.color = d === null || d > 3 ? "var(--warn)" : ""; el.style.cursor = "pointer"; el.onclick = () => panel(false);
   }
   window.offPanel = () => panel(false);
   window.nhoTheme = () => panel(false);
@@ -676,7 +673,7 @@ async function delNote(id){
   else { const cur = lsGet() || {}; cur.notes = notes; lsSet(cur); }
 }
 function setSync(msg){
-  $("#sync").textContent = msg || (mode === "db" ? "☁️ Đã đồng bộ" : cloud === "loading" ? "⏳ Đang tải…" : "📱 Chỉ trên máy này");
+  $("#sync").textContent = msg || (mode === "db" ? "☁️ Đã đồng bộ" : cloud === "loading" ? "⏳ Đang tải…" : (window.pwSyncText ? pwSyncText() : "📱 Chỉ trên máy này"));
 }
 
 // ----- kết nối dữ liệu tài khoản: không bỏ cuộc sau 10 giây, có bản lưu tạm & cảnh báo rõ -----
@@ -692,7 +689,7 @@ function renderConn(){
   const wait = Math.round((Date.now() - cloudT0) / 1000);
   let h = "";
   if (cloud === "loading" && wait >= 2) h = `<div class="conn info">⏳ Đang tải dữ liệu đã lưu từ tài khoản…${wait >= 10 ? ` <b>(mạng chậm, ${wait}s)</b><br><span style="font-weight:400">Đang hiện bản lưu tạm trên máy – <b>chưa nên sửa</b> cho tới khi tải xong.</span>` : ""}${wait >= 10 ? `<button class="sm" data-reload>🔄 Tải lại</button>` : ""}</div>`;
-  else if (cloud === "nodb") h = `<div class="conn bad">📱 <b>Nhớ Giùm bản độc lập</b> – dữ liệu lưu trên máy này. Nút <b>💾</b> góc trái đỏ là đã hơn 3 ngày chưa sao lưu.<button class="sm" onclick="offPanel()">💾 Sao lưu · 🎨 Giao diện</button></div>`;
+  else if (cloud === "nodb") h = "";
   else if (cloud === "fail") h = `<div class="conn bad">⚠️ <b>Lỗi tải dữ liệu</b> (mạng?). Dữ liệu trên tài khoản vẫn còn, chưa tải về được.<button class="sm" data-reload>🔄 Tải lại</button></div>`;
   el.innerHTML = h;
   const b = el.querySelector("[data-reload]"); if (b) b.onclick = () => { try { location.reload(); } catch(e){ toast("Vuốt xuống / mở lại app để tải lại"); } };
@@ -4290,10 +4287,11 @@ function openMore(){
   const tb = $("#todoBadge"), rb = $("#remBadge");
   openModal(`<h2 style="margin-top:0">⋯ Khác</h2><div class="moregrid">
     ${[["check","🎒","Mang đồ","Checklist trước khi đi"],["todo","💐","Dặn dò", tb && !tb.hidden ? `còn ${tb.textContent} việc` : "Vợ dặn, đi chợ…"],["rem","⏰","Nhắc", rb && !rb.hidden ? `${rb.textContent} việc tới giờ` : "Lịch nhắc định kỳ"],["note","📝","Ghi nhanh","Ghi chú, ảnh"],["sodoi","📖","Sổ Đời","Người & sự việc · backup"]].map(([v, ic, n, s]) => `<button class="moreb" data-mv="${v}"><span>${ic}</span><b>${n}</b><small>${esc(s)}</small></button>`).join("")}
-    <button class="moreb" data-stat><span>📊</span><b>Xu hướng</b><small>Thống kê quên đồ</small></button></div>
+    <button class="moreb" data-stat><span>📊</span><b>Xu hướng</b><small>Thống kê quên đồ</small></button>${window.pwBackupInfo ? `<button class="moreb" data-pwbk><span>💾</span><b>Sao lưu</b><small>${esc(pwBackupInfo())}</small></button><button class="moreb" data-pwbk><span>🎨</span><b>Giao diện</b><small>10 theme sáng / tối</small></button>` : ""}</div>
     <div class="lbl">⏰ Menu tự mở theo giờ</div><div class="sub" style="font-size:12.5px">6h–7h: kiểm tra đồ trước khi đi · 7h–7h30: Tiền (cà phê) · 16h30–19h: chuẩn bị về + Tiền · sau 19h: về nhà lấy đồ + Tìm hiểu</div>`, s => {
     s.querySelectorAll("[data-mv]").forEach(b => b.onclick = () => { closeModal(); showMoreView(b.dataset.mv); });
     s.querySelector("[data-stat]").onclick = () => { closeModal(); $("#statBtn").click(); };
+    s.querySelectorAll("[data-pwbk]").forEach(x => x.onclick = () => { closeModal(); window.offPanel && offPanel(); });
   });
 }
 
