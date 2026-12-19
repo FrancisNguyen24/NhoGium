@@ -518,6 +518,7 @@ html[data-theme="tim"]{--bg:#15121f;--card:#1e1a2c;--ink:#eee9fb;--mute:#a39cba;
     return { app: "nhogium", kind: "backup", _t: Date.now(), state: d.state, sales: d.sales, money: d.money, research: d.research, notes: d.notes || [], sodoi: get(KEYS.so, []), loans: get(KEYS.loans, null) };
   }
   function restore(o){
+    if (o && o.kind === "loans" && o.loans && Array.isArray(o.loans.list)) { localStorage.setItem(KEYS.loans, JSON.stringify(o.loans)); return; }
     if (!o || !o.state || !o.money) throw new Error("bad");
     localStorage.setItem(KEYS.main, JSON.stringify({ state: o.state, sales: o.sales, money: o.money, research: o.research, notes: o.notes || [], cachedAt: Date.now() }));
     localStorage.setItem(KEYS.so, JSON.stringify(Array.isArray(o.sodoi) ? o.sodoi : []));
