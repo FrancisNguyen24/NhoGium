@@ -638,7 +638,13 @@ html[data-theme="suong"] h1{color:#24384a}
   document.addEventListener("DOMContentLoaded", () => {
     fab();
     const hasData = !!(get(KEYS.main, {}) || {}).money;
-    if (!hasData && !localStorage.getItem(KEYS.last)) setTimeout(() => panel(true), 600);
+    if (!hasData) {
+      const c = document.createElement("div");
+      c.className = "card"; c.style.cssText = "display:flex;align-items:center;gap:10px";
+      c.innerHTML = '<span style="font-size:22px">📂</span><div class="grow" style="font-size:14px"><b>Chưa có dữ liệu trên app này</b><br><span class="sub">Nhập 1 lần file NhoGium_data hoặc file backup – sau đó app tự nhớ.</span></div><button class="pri sm" id="pwFirst">Nhập</button>';
+      const host = document.getElementById("homeHero"); (host ? host.parentNode : document.querySelector("main")).insertBefore(c, host || null);
+      c.querySelector("#pwFirst").onclick = () => panel(true);
+    }
   });
 })();
 </script>
