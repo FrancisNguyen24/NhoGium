@@ -371,6 +371,20 @@ button.big{padding:14px;font-size:16px}
 .hbar:nth-child(odd) .hbv{background:linear-gradient(180deg,#a9c9e6,#5d8fbd)}.hbar:last-child .hbv{background:linear-gradient(180deg,#b9b6e3,#6f6bb5)}
 .hbar span{font-size:11px;color:var(--mute)}
 .hnote{padding:8px 0;border-top:1px solid var(--line);font-size:14px}.hnote:first-of-type{border-top:0}.hnote small{display:block;color:var(--mute);font-size:11.5px}
+
+/* ===== 💎 Tổng quan ===== */
+.ahero{border-radius:24px;padding:18px;margin:10px 0 14px;color:#fff6e8;background:linear-gradient(160deg,#7a2a2a,#5e1f22);box-shadow:0 8px 22px rgba(80,30,30,.28)}
+.ah-l{font-size:14px;font-weight:600;color:#e9c79a}.ah-v{font-size:30px;font-weight:800;letter-spacing:-.02em;margin:2px 0}.ah-s{font-size:13px;opacity:.85}.ah-s b{color:#ffe0a8}
+.ah-chips{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px}
+.ah-chip{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border-radius:16px;background:#fbf3e4;color:#4a2f22;border:0;box-shadow:inset 0 -3px 0 rgba(90,58,42,.18)}
+.ah-chip b{font-size:15px}.ah-chip span{font-size:11.5px;opacity:.75}
+.asec{font-weight:700;font-size:16px;margin:16px 4px 8px}
+.acard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px}
+.arow{display:flex;align-items:center;gap:10px;padding:8px 0;cursor:pointer}.acard .arow+.arow{border-top:1px solid var(--line)}
+.arow small{display:block;color:var(--mute);font-size:12px;margin-top:2px}.aval{font-size:16px;white-space:nowrap}
+.abar{height:7px;border-radius:9px;background:var(--line);margin:6px 0 2px;overflow:hidden}.abar i{display:block;height:100%;background:var(--acc);border-radius:9px}
+.agrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.agrid .acard{display:flex;flex-direction:column;gap:4px;padding:12px 10px}.agrid span{font-size:12px;color:var(--mute)}.agrid b{font-size:16px}
+.ac-in b{color:var(--green)}.ac-out b{color:var(--warn)}
 </style>
 <style id="pwaThemes">
 html[data-theme="kem"]{--bg:#f6f3ee;--card:#fffdf9;--ink:#23201c;--mute:#6f675d;--line:#e6dfd4;--acc:#1f6f5c;--acc2:#e3f0eb;--warn:#b4472e;--warn2:#f8e5df;--amber:#b7791f;--amber2:#fbf0db;--green:#1e9e45;color-scheme:light}
@@ -395,13 +409,55 @@ html[data-theme="suong"] .chip.on{background:linear-gradient(180deg,#5fb3ad,#3f8
 html[data-theme="suong"] input,html[data-theme="suong"] textarea,html[data-theme="suong"] select{background:rgba(255,255,255,.6);border-color:rgba(255,255,255,.75)}
 html[data-theme="suong"] .modal .sheet,html[data-theme="suong"] #sheet{background:#e3e9ef}
 html[data-theme="suong"] h1{color:#24384a}
+
+/* ===== Ấm (nâu kem, viền dày kiểu game) ===== */
+html[data-theme="am"]{--bg:#f3ebdf;--card:#fffaf1;--ink:#4a2f22;--mute:#8a6b58;--line:#e4d3bd;--acc:#3e8f86;--acc2:#e2f1ee;--warn:#b5413a;--warn2:#f9e3df;--amber:#b7791f;--amber2:#fbf0db;--green:#2f8a4e;--r:20px;color-scheme:light}
+html[data-theme="am"] body{background:#f3ebdf;font-family:ui-rounded,"SF Pro Rounded","Nunito",system-ui,sans-serif}
+html[data-theme="am"] .card,html[data-theme="am"] .acard,html[data-theme="am"] .hcard{border:2.5px solid #5a3a2a;box-shadow:0 5px 0 #5a3a2a;border-radius:22px}
+html[data-theme="am"] button.pri,html[data-theme="am"] .hh-btn{background:#3e8f86;border-radius:18px;box-shadow:0 4px 0 #2a5f59;color:#fff;font-weight:700}
+html[data-theme="am"] button.ghost{border:2px solid #5a3a2a;box-shadow:0 3px 0 #5a3a2a;border-radius:14px;color:#4a2f22;background:#fffaf1}
+html[data-theme="am"] .chip{border:2px solid #5a3a2a;background:#fffaf1;color:#4a2f22}
+html[data-theme="am"] .chip.on{background:#6e2626;color:#fbe9cf;border-color:#5a3a2a}
+html[data-theme="am"] .homehero,html[data-theme="am"] .ahero{background:#6e2626;border:3px solid #4a1d1d;box-shadow:0 6px 0 #4a1d1d}
+html[data-theme="am"] .hh-ks{background:rgba(255,240,215,.1);border-color:rgba(255,240,215,.2)}
+html[data-theme="am"] .htile{border:2.5px solid #5a3a2a;box-shadow:0 5px 0 #5a3a2a}
+html[data-theme="am"] .htile.t1{background:#fbf3e4}html[data-theme="am"] .htile.t2{background:#fbf3e4}html[data-theme="am"] .htile.t3{background:#fbf3e4}html[data-theme="am"] .htile.t4{background:#f3dccb}
+html[data-theme="am"] .hquick button{border:2px solid #5a3a2a;box-shadow:0 3px 0 #5a3a2a;background:#fffaf1}
+html[data-theme="am"] .tabs{background:#fffaf1;border-top:2.5px solid #5a3a2a}
+html[data-theme="am"] .tabs button{color:#8a6b58}html[data-theme="am"] .tabs button.on{color:#6e2626}
+html[data-theme="am"] .tabs button.on .ic{background:#f3dccb;border-radius:12px;padding:3px 10px}
+html[data-theme="am"] input,html[data-theme="am"] textarea,html[data-theme="am"] select{border:2px solid #d9c3a8;background:#fffdf8}
+html[data-theme="am"] .hbar .hbv{background:#6e2626}html[data-theme="am"] .hbar:nth-child(odd) .hbv{background:#3e8f86}
+/* ===== Mận (thẻ trắng nổi trên nền đỏ mận) ===== */
+html[data-theme="man"]{--bg:#f7eaf0;--card:#ffffff;--ink:#2d3142;--mute:#8b8fa3;--line:#efe3e9;--acc:#c2185b;--acc2:#fbe3ee;--warn:#c2185b;--warn2:#fde4ee;--amber:#b7791f;--amber2:#fbf0db;--green:#1e9e6a;--r:22px;color-scheme:light}
+html[data-theme="man"] body{background:linear-gradient(180deg,#a3134a 0,#b5174f 230px,#f7eaf0 230px) no-repeat,#f7eaf0}
+html[data-theme="man"] header h1,html[data-theme="man"] header .sub,html[data-theme="man"] header #sync,html[data-theme="man"] #todayLbl{color:#fff!important}
+html[data-theme="man"] .card,html[data-theme="man"] .acard,html[data-theme="man"] .hcard{border:0;border-radius:24px;box-shadow:0 10px 28px rgba(120,20,60,.10)}
+html[data-theme="man"] button.pri,html[data-theme="man"] .hh-btn{background:#c2185b;border-radius:16px;box-shadow:0 6px 14px rgba(194,24,91,.3);color:#fff}
+html[data-theme="man"] .hh-btn.alt{background:#fbe3ee;color:#c2185b;border:0;box-shadow:none}
+html[data-theme="man"] .chip.on{background:#c2185b;border-color:#c2185b;color:#fff}
+html[data-theme="man"] .homehero,html[data-theme="man"] .ahero{background:#fff;color:#2d3142;box-shadow:0 14px 34px rgba(120,20,60,.18)}
+html[data-theme="man"] .homehero:after{background:radial-gradient(circle,rgba(194,24,91,.12),transparent 70%)}
+html[data-theme="man"] .hh-ks{background:#fbf2f6;border-color:#f3dbe6}html[data-theme="man"] .hh-meta b{color:#c2185b}html[data-theme="man"] .hh-bad{color:#c2185b}
+html[data-theme="man"] .hh-orb{background:radial-gradient(circle at 35% 30%,#fff,#f8c6da 55%,#c2185b);color:#fff}
+html[data-theme="man"] .ah-l{color:#c2185b}html[data-theme="man"] .ah-s b{color:#c2185b}
+html[data-theme="man"] .ah-chip{background:#fbf2f6;color:#2d3142;box-shadow:none}
+html[data-theme="man"] .htile{background:#fff!important;border:0;box-shadow:0 10px 24px rgba(120,20,60,.10)}
+html[data-theme="man"] .htile .hti{background:#fbe3ee}
+html[data-theme="man"] .htile.t4{background:#c2185b!important;color:#fff}html[data-theme="man"] .htile.t4 .hti{background:rgba(255,255,255,.2)}
+html[data-theme="man"] .hquick button{background:#fbf2f6;border:0}
+html[data-theme="man"] .tabs{background:#fff;border-top:0;box-shadow:0 -6px 20px rgba(120,20,60,.08)}
+html[data-theme="man"] .tabs button.on{color:#c2185b}html[data-theme="man"] .tabs button.on .ic{background:#fbe3ee;border-radius:12px;padding:3px 10px}
+html[data-theme="man"] .hbar .hbv{background:#f3c2d6}html[data-theme="man"] .hbar:last-child .hbv{background:#c2185b}html[data-theme="man"] .hbar:nth-child(odd) .hbv{background:#e9a3c0}
+html[data-theme="man"] #topRow h1,html[data-theme="man"] #topRow .sub,html[data-theme="man"] #topRow #sync{color:#fff!important}
+html[data-theme="man"] #useBtn{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.3)}
 </style>
 <script>try{var _t=localStorage.getItem("nhogium_theme")||"suong";if(_t&&_t!=="auto")document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 </head>
 <body>
 <main>
   <div id="connBanner"></div>
-  <div class="row">
+  <div class="row" id="topRow">
     <div class="grow">
       <h1>🧠 Nhớ Giùm</h1>
       <div class="sub" id="today"></div>
@@ -410,6 +466,8 @@ html[data-theme="suong"] h1{color:#24384a}
   </div>
 
   <section class="view on" id="v-home"><div id="homeHero"></div><div id="homeBanners"></div><div id="homeRest"></div></section>
+
+  <section class="view" id="v-asset"><div id="assetArea"></div></section>
 
   <!-- ===== GHI NHANH ===== -->
   <div id="banners">
@@ -544,7 +602,7 @@ html[data-theme="suong"] h1{color:#24384a}
 
 
   const THEMES = [
-    ["suong","Sương","#c8d3de","#3f8f97"],["auto","Theo máy","#f6f3ee","#1f6f5c"],["kem","Kem","#f6f3ee","#1f6f5c"],["ios","iOS","#f2f2f7","#007aff"],
+    ["suong","Sương","#c8d3de","#3f8f97"],["am","Ấm","#f3ebdf","#6e2626"],["man","Mận","#f7eaf0","#c2185b"],["auto","Theo máy","#f6f3ee","#1f6f5c"],["kem","Kem","#f6f3ee","#1f6f5c"],["ios","iOS","#f2f2f7","#007aff"],
     ["pastel","Pastel","#fbf5fb","#8b5cf6"],["cam","Hoàng hôn","#fff7ed","#ea580c"],["bien","Biển","#eef6fb","#0e7490"],
     ["toi","Tối","#171513","#5fc2a5"],["den","Đen OLED","#000000","#0a84ff"],["rung","Rừng đêm","#0f1a16","#4ade80"],["tim","Tím đêm","#15121f","#c084fc"]
   ];
@@ -4336,13 +4394,13 @@ function showMoreView(v){
   document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x.dataset.v === "more"));
   document.querySelectorAll(".view").forEach(el => el.classList.toggle("on", el.id === "v-" + v));
   $("#banners").style.display = "none";
-  if (v === "check") renderCheck(); if (v === "todo") renderTodo(); if (v === "rem") renderRem(); if (v === "sodoi") renderSo(); if (v === "res") renderResearch();
+  if (v === "check") renderCheck(); if (v === "todo") renderTodo(); if (v === "rem") renderRem(); if (v === "sodoi") renderSo(); if (v === "res") renderResearch(); if (v === "asset") renderAsset();
   window.scrollTo(0, 0);
 }
 function openMore(){
   const tb = $("#todoBadge"), rb = $("#remBadge");
   openModal(`<h2 style="margin-top:0">⋯ Khác</h2><div class="moregrid">
-    ${[["check","🎒","Mang đồ","Checklist trước khi đi"],["todo","💐","Dặn dò", tb && !tb.hidden ? `còn ${tb.textContent} việc` : "Vợ dặn, đi chợ…"],["rem","⏰","Nhắc", rb && !rb.hidden ? `${rb.textContent} việc tới giờ` : "Lịch nhắc định kỳ"],["res","📚","Tìm hiểu","Nghiên cứu · Cửu tinh"],["sodoi","📖","Sổ Đời","Người & sự việc · backup"]].map(([v, ic, n, s]) => `<button class="moreb" data-mv="${v}"><span>${ic}</span><b>${n}</b><small>${esc(s)}</small></button>`).join("")}
+    ${[["check","🎒","Mang đồ","Checklist trước khi đi"],["todo","💐","Dặn dò", tb && !tb.hidden ? `còn ${tb.textContent} việc` : "Vợ dặn, đi chợ…"],["rem","⏰","Nhắc", rb && !rb.hidden ? `${rb.textContent} việc tới giờ` : "Lịch nhắc định kỳ"],["asset","💎","Tổng quan","Tài sản · dòng tiền"],["res","📚","Tìm hiểu","Nghiên cứu · Cửu tinh"],["sodoi","📖","Sổ Đời","Người & sự việc · backup"]].map(([v, ic, n, s]) => `<button class="moreb" data-mv="${v}"><span>${ic}</span><b>${n}</b><small>${esc(s)}</small></button>`).join("")}
     <button class="moreb" data-stat><span>📊</span><b>Xu hướng</b><small>Thống kê quên đồ</small></button>${window.pwBackupInfo ? `<button class="moreb" data-pwbk><span>💾</span><b>Sao lưu</b><small>${esc(pwBackupInfo())}</small></button><button class="moreb" data-pwbk><span>🎨</span><b>Giao diện</b><small>10 theme sáng / tối</small></button>` : ""}</div>
     <div class="lbl">⏰ Menu tự mở theo giờ</div><div class="sub" style="font-size:12.5px">6h–7h: Hôm nay + kiểm tra đồ trước khi đi · 7h–7h30: Tiền (cà phê) · 16h30–19h: chuẩn bị về + Tiền · sau 19h: Hôm nay + về nhà lấy đồ</div>`, s => {
     s.querySelectorAll("[data-mv]").forEach(b => b.onclick = () => { closeModal(); showMoreView(b.dataset.mv); });
@@ -5921,6 +5979,39 @@ function renderSoAuto(){
 
 // ---------- render all + clock ----------
 
+// ===== 💎 TỔNG QUAN TÀI SẢN =====
+function renderAsset(){
+  const A = $("#assetArea"); if (!A) return;
+  const now = Date.now(), d = new Date(now), m0 = new Date(d.getFullYear(), d.getMonth(), 1).getTime(), mN = d.getMonth() + 1;
+  const K = n => n == null ? "—" : fmtK(n);
+  let vi = 0, th = 0; try { vi = curBalance("vi") || 0; th = curBalance("the") || 0; } catch(e){}
+  const pk = pkList(), pkSum = pk.reduce((a, p) => a + (p.amt || 0), 0);
+  const spOpen = (money.sp || []).filter(k => !k.done), hold = spOpen.reduce((a, k) => a + Math.max(0, spLeft(k)), 0);
+  const unlocked = loanUnlocked && now - loanUnlocked < 5 * 60e3;
+  let lend = 0, lendN = 0; try { (loans.list || []).forEach(L => { const st = loanState(L); if (!st.closed && st.owe > 0) { lend += st.owe; lendN++; } }); } catch(e){}
+  const total = vi + th - hold + (unlocked ? lend : 0);
+  const free = vi + th - hold - pkSum;
+  // dòng tiền tháng
+  let inc = 0; (money.tx || []).forEach(x => { if (x.t >= m0 && x.kind === "in" && x.cat !== "adj" && x.cat !== "xfer" && !/tiết kiệm|tiet kiem|đáo hạn|dao han/i.test(x.note || "")) inc += x.amt; });
+  let out = 0; try { out = spendIn(m0, now + 1); } catch(e){}
+  const sf = (typeof salesFlow === "function") ? salesFlow(m0, now + 1) : { inc: 0, exp: 0 };
+  const qty = (sales.orders || []).filter(o => !o.old && o.status === "done" && o.tDeliver >= m0).reduce((a, o) => a + o.qty, 0);
+  const chips = [["👛", K(vi), "Ví tiền mặt"], ["💳", K(th), "Thẻ ngân hàng"], ["🔒", K(pkSum), `${pk.length} gói dự chi`], ["🤝", unlocked ? K(lend) : "🔒", unlocked ? `${lendN} khoản cho mượn` : "Cho mượn · chạm mở"]];
+  A.innerHTML = `<div class="ahero"><div class="ah-l">Giá trị ước tính</div><div class="ah-v">${fmtVND(total)}</div>
+      <div class="ah-s">Tự do chi tiêu: <b>${K(free)}</b>${hold ? ` · đang giữ hộ ${K(hold)}` : ""}${unlocked ? "" : " · chưa tính khoản cho mượn"}</div>
+      <div class="ah-chips">${chips.map((c, i) => `<button class="ah-chip" data-ac="${i}"><b>${c[0]} ${c[1]}</b><span>${esc(c[2])}</span></button>`).join("")}</div></div>
+    <div class="asec">Gói dự chi</div>
+    <div class="acard">${pk.length ? pk.map(p => { const g = p.goal || p.amt || 1, pc = Math.min(100, Math.round((p.amt || 0) / g * 100)); return `<div class="arow" data-apk="${p.id}"><div class="grow"><b>${esc(p.name)}</b><div class="abar"><i style="width:${pc}%"></i></div><small>${p.acc === "vi" ? "👛 Ví" : "💳 Thẻ"}${p.due ? " · hạn " + fmtDate(p.due) : ""} · ${pc}% mục tiêu</small></div><b class="aval">${K(p.amt)}</b></div>`; }).join("") : `<div class="sub">Chưa có gói nào. Vào Tiền → Gói dự chi để tạo.</div>`}</div>
+    <div class="asec">Dòng tiền tháng ${mN}</div>
+    <div class="agrid"><div class="acard ac-in"><span>⬆️ Thu <small style="font-size:10px">(trừ rút tiết kiệm)</small></span><b>${K(inc)}</b></div><div class="acard ac-out"><span>⬇️ Chi cá nhân</span><b>${K(out)}</b></div><div class="acard ac-net"><span>= Còn lại</span><b>${K(inc - out)}</b></div></div>
+    <div class="asec">Bánh 31 · tháng ${mN}</div>
+    <div class="acard arow" data-ago="ban"><div class="grow"><b>🍰 ${qty} ${esc((sales.product && sales.product.unit) || "cây")} đã giao</b><small>Doanh thu ${hideAll() ? "•••" : K(sf.inc)} · lãi ${hideAll() || hideLai() ? "•••" : K(sf.inc - sf.exp)}</small></div><span class="aval">›</span></div>
+    ${spOpen.length ? `<div class="asec">Đang giữ hộ</div><div class="acard">${spOpen.map(k => `<div class="arow" data-ago="tc"><div class="grow"><b>🎯 ${esc(k.purpose || "Mua giùm")}</b><small>${esc(k.from || "")} đưa ${K(k.amt)} · đã chi ${K(spSpent(k))}</small></div><b class="aval">${K(spLeft(k))}</b></div>`).join("")}</div>` : ""}`;
+  A.querySelectorAll("[data-ac]").forEach(b => b.onclick = () => { const i = +b.dataset.ac; if (i === 3) { if (typeof openLoans === "function") openLoans(); else toast("Chạm 5 lần vào chữ 🧠 Nhớ Giùm để mở Thu nợ"); } else { moneyMode = "tc"; goView("sale"); } });
+  A.querySelectorAll("[data-apk]").forEach(r => r.onclick = () => pkEdit(pkList().find(p => p.id === r.dataset.apk)));
+  A.querySelectorAll("[data-ago]").forEach(r => r.onclick = () => { moneyMode = r.dataset.ago; goView("sale"); });
+}
+
 // ===== 🏠 HÔM NAY (trang chủ kiểu dashboard) =====
 let homeMoved = false;
 function renderHome(){
@@ -5961,7 +6052,7 @@ function renderHome(){
   const notesR = (notes || []).slice().sort((a, b) => b.t - a.t).slice(0, 3);
   $("#homeRest").innerHTML = `<div class="hgrid">${tiles.map(t => `<button class="htile ${t[0]}" data-ht="${t[5]}"><span class="hti">${t[1]}</span><span class="htl">${t[2]}</span><b class="htv">${t[3]}</b><small>${esc(t[4])}</small></button>`).join("")}</div>
     <div class="hcard"><div class="row"><b class="grow">⚡ Lối tắt</b></div><div class="hquick">
-      ${[["check","🎒","Mang đồ"],["use","🤚","Đang dùng"],["rem","⏰","Nhắc"],["todo","💐","Dặn dò"],["sodoi","📖","Sổ Đời"],["res","📚","Tìm hiểu"]].map(q => `<button data-hq="${q[0]}"><span>${q[1]}</span>${q[2]}</button>`).join("")}</div></div>
+      ${[["check","🎒","Mang đồ"],["use","🤚","Đang dùng"],["rem","⏰","Nhắc"],["todo","💐","Dặn dò"],["sodoi","📖","Sổ Đời"],["asset","💎","Tổng quan"]].map(q => `<button data-hq="${q[0]}"><span>${q[1]}</span>${q[2]}</button>`).join("")}</div></div>
     <div class="hcard"><div class="row"><b class="grow">📊 Chi 7 ngày</b><small class="sub">hôm qua ${K(spYest)}</small></div>
       <div class="hbars">${days.map((x, i) => `<div class="hbar"><div class="hbv" style="height:${Math.max(4, Math.round(x.v / mx * 100))}%" title="${K(x.v)}"></div><span>${i === 6 ? "Nay" : x.l}</span></div>`).join("")}</div></div>
     <div class="hcard"><div class="row"><b class="grow">📝 Ghi gần đây</b><button class="sm ghost" data-hq="note">Xem hết</button></div>
