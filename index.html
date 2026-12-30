@@ -468,6 +468,7 @@ html[data-theme="man"] #useBtn{background:rgba(255,255,255,.18);border-color:rgb
   <section class="view on" id="v-home"><div id="homeHero"></div><div id="homeBanners"></div><div id="homeRest"></div></section>
 
   <section class="view" id="v-asset"><div id="assetArea"></div></section>
+  <section class="view" id="v-ct"><div id="ctArea"></div></section>
 
   <!-- ===== GHI NHANH ===== -->
   <div id="banners">
@@ -625,7 +626,7 @@ html[data-theme="man"] #useBtn{background:rgba(255,255,255,.18);border-color:rgb
   }
   function dump(){
     const d = get(KEYS.main, {});
-    return { app: "nhogium", kind: "backup", _t: Date.now(), state: d.state, sales: d.sales, money: d.money, research: d.research, notes: d.notes || [], sodoi: get(KEYS.so, []), loans: get(KEYS.loans, null), loanpics: get("nhogium_loanpics", {}) };
+    return { app: "nhogium", kind: "backup", _t: Date.now(), state: d.state, sales: d.sales, money: d.money, research: d.research, notes: d.notes || [], sodoi: get(KEYS.so, []), loans: get(KEYS.loans, null), loanpics: get("nhogium_loanpics", {}), ct: get("nhogium_ct", []) };
   }
   function restore(o){
     const putPics = p => { if (!p || typeof p !== "object") return; const m = get("nhogium_loanpics", {}); Object.assign(m, p);
@@ -636,12 +637,15 @@ html[data-theme="man"] #useBtn{background:rgba(255,255,255,.18);border-color:rgb
       d.cachedAt = Date.now(); localStorage.setItem(KEYS.main, JSON.stringify(d));
       if (Array.isArray(o.orders) && d.sales) { d.sales.orders = d.sales.orders || []; const oid = new Set(d.sales.orders.map(x => x.id)); o.orders.forEach(x => { if (!oid.has(x.id)) d.sales.orders.push(x); }); localStorage.setItem(KEYS.main, JSON.stringify(d)); }
       const so = get(KEYS.so, []), sid = new Set(so.map(x => x.id)); (o.sodoi || []).forEach(x => { if (!sid.has(x.id)) so.push(x); });
-      localStorage.setItem(KEYS.so, JSON.stringify(so)); return;
+      localStorage.setItem(KEYS.so, JSON.stringify(so));
+      if (Array.isArray(o.ct)) { const ct = get("nhogium_ct", []), cid = new Set(ct.map(x => x.id)); o.ct.forEach(x => { if (!cid.has(x.id)) ct.push(x); }); localStorage.setItem("nhogium_ct", JSON.stringify(ct)); }
+      return;
     }
     if (o && o.kind === "loans" && o.loans && Array.isArray(o.loans.list)) { localStorage.setItem(KEYS.loans, JSON.stringify(o.loans)); putPics(o.loanpics); return; }
     if (!o || !o.state || !o.money) throw new Error("bad");
     localStorage.setItem(KEYS.main, JSON.stringify({ state: o.state, sales: o.sales, money: o.money, research: o.research, notes: o.notes || [], cachedAt: Date.now() }));
     localStorage.setItem(KEYS.so, JSON.stringify(Array.isArray(o.sodoi) ? o.sodoi : []));
+    if (Array.isArray(o.ct)) localStorage.setItem("nhogium_ct", JSON.stringify(o.ct));
     if (o.loans) localStorage.setItem(KEYS.loans, JSON.stringify(o.loans));
     putPics(o.loanpics);
     localStorage.setItem(KEYS.last, String(o._t || Date.now()));
@@ -713,7 +717,7 @@ html[data-theme="man"] #useBtn{background:rgba(255,255,255,.18);border-color:rgb
   const SK = { url: "nhogium_sync_url", key: "nhogium_sync_key", hash: "nhogium_sync_hash", at: "nhogium_sync_at", mt: "nhogium_local_mt" };
   const sget = k => localStorage.getItem(k) || "";
   const hashStr = s => { let h = 0; for (let i = 0; i < s.length; i += 7) h = (h * 31 + s.charCodeAt(i)) | 0; return s.length + ":" + h; };
-  const curHash = () => hashStr((localStorage.getItem(KEYS.main) || "") + (localStorage.getItem(KEYS.so) || "") + (localStorage.getItem(KEYS.loans) || "") + (localStorage.getItem("nhogium_loanpics") || "").length);
+  const curHash = () => hashStr((localStorage.getItem(KEYS.main) || "") + (localStorage.getItem(KEYS.so) || "") + (localStorage.getItem(KEYS.loans) || "") + (localStorage.getItem("nhogium_ct") || "") + (localStorage.getItem("nhogium_loanpics") || "").length);
   let pushing = false, pushTimer = null;
   window.pwSyncState = "";
   async function drivePush(force){
@@ -4476,13 +4480,13 @@ function showMoreView(v){
   document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x.dataset.v === "more"));
   document.querySelectorAll(".view").forEach(el => el.classList.toggle("on", el.id === "v-" + v));
   $("#banners").style.display = "none";
-  if (v === "check") renderCheck(); if (v === "todo") renderTodo(); if (v === "rem") renderRem(); if (v === "sodoi") renderSo(); if (v === "res") renderResearch(); if (v === "asset") renderAsset();
+  if (v === "check") renderCheck(); if (v === "todo") renderTodo(); if (v === "rem") renderRem(); if (v === "sodoi") renderSo(); if (v === "res") renderResearch(); if (v === "asset") renderAsset(); if (v === "ct") renderCt();
   window.scrollTo(0, 0);
 }
 function openMore(){
   const tb = $("#todoBadge"), rb = $("#remBadge");
   openModal(`<h2 style="margin-top:0">⋯ Khác</h2><div class="moregrid">
-    ${[["check","🎒","Mang đồ","Checklist trước khi đi"],["todo","💐","Dặn dò", tb && !tb.hidden ? `còn ${tb.textContent} việc` : "Vợ dặn, đi chợ…"],["rem","⏰","Nhắc", rb && !rb.hidden ? `${rb.textContent} việc tới giờ` : "Lịch nhắc định kỳ"],["asset","💎","Tổng quan","Tài sản · dòng tiền"],["res","📚","Tìm hiểu","Nghiên cứu · Cửu tinh"],["sodoi","📖","Sổ Đời","Người & sự việc · backup"]].map(([v, ic, n, s]) => `<button class="moreb" data-mv="${v}"><span>${ic}</span><b>${n}</b><small>${esc(s)}</small></button>`).join("")}
+    ${[["check","🎒","Mang đồ","Checklist trước khi đi"],["todo","💐","Dặn dò", tb && !tb.hidden ? `còn ${tb.textContent} việc` : "Vợ dặn, đi chợ…"],["rem","⏰","Nhắc", rb && !rb.hidden ? `${rb.textContent} việc tới giờ` : "Lịch nhắc định kỳ"],["asset","💎","Tổng quan","Tài sản · dòng tiền"],["res","📚","Tìm hiểu","Nghiên cứu · Cửu tinh"],["sodoi","📖","Sổ Đời","Người & sự việc · backup"],["ct","🌱","Cải thiện","🔒 Riêng tư"]].map(([v, ic, n, s]) => `<button class="moreb" data-mv="${v}"><span>${ic}</span><b>${n}</b><small>${esc(s)}</small></button>`).join("")}
     <button class="moreb" data-stat><span>📊</span><b>Xu hướng</b><small>Thống kê quên đồ</small></button>${window.pwBackupInfo ? `<button class="moreb" data-pwbk><span>💾</span><b>Sao lưu</b><small>${esc(pwBackupInfo())}</small></button><button class="moreb" data-pwbk><span>🎨</span><b>Giao diện</b><small>10 theme sáng / tối</small></button>` : ""}</div>
     <div class="lbl">⏰ Menu tự mở theo giờ</div><div class="sub" style="font-size:12.5px">6h–7h: Hôm nay + kiểm tra đồ trước khi đi · 7h–7h30: Tiền (cà phê) · 16h30–19h: chuẩn bị về + Tiền · sau 19h: Hôm nay + về nhà lấy đồ</div>`, s => {
     s.querySelectorAll("[data-mv]").forEach(b => b.onclick = () => { closeModal(); showMoreView(b.dataset.mv); });
@@ -6042,6 +6046,69 @@ async function soImport(txt){
   }
   soMode = "list"; renderSo(); toast(`Đã nhập: ${add} mới, ${upd} cập nhật`);
 }
+// ===== 🌱 CẢI THIỆN (riêng tư, khóa chung mật khẩu Thu nợ) · localStorage "nhogium_ct" =====
+const CT_LS = "nhogium_ct";
+const ctGet = () => { try { return JSON.parse(localStorage.getItem(CT_LS) || "[]"); } catch(e){ return []; } };
+const ctSet = a => { localStorage.setItem(CT_LS, JSON.stringify(a)); try { localStorage.setItem("nhogium_local_mt", String(Date.now())); } catch(e){} };
+let ctEdit = null;
+const CT_MOOD = [["ngot","😊 Ngọt ngào"],["bt","😐 Thường"],["coc","😕 Cộc"]];
+const ctDay = t => { const d = new Date(t); return `${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")}`; };
+const ctISO = t => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
+function renderCt(){
+  const A = $("#ctArea");
+  if (!soOpenOK()) {
+    A.innerHTML = `<div class="card" style="text-align:center;padding:30px 14px"><div style="font-size:44px">🌱</div><b style="font-size:18px">Nhật ký cải thiện</b><div class="sub" style="margin:6px 0 14px">Mục riêng tư · dùng chung mật khẩu Thu nợ</div><button class="pri" id="ctOpen" style="width:100%">🔐 Mở khóa</button></div>`;
+    $("#ctOpen").onclick = () => soUnlockAsk(renderCt); return;
+  }
+  const L = ctGet().sort((a,b) => b.t - a.t), withMin = L.filter(x => x.min > 0);
+  const avg = withMin.length ? Math.round(withMin.reduce((s,x) => s + x.min, 0) / withMin.length) : 0;
+  const best = withMin.reduce((m,x) => Math.max(m, x.min), 0);
+  const sc = L.filter(x => x.score > 0), avgSc = sc.length ? (sc.reduce((s,x) => s + x.score, 0) / sc.length).toFixed(1) : "–";
+  const supA = withMin.filter(x => x.sup), supN = withMin.filter(x => !x.sup);
+  const av = a => a.length ? Math.round(a.reduce((s,x) => s + x.min, 0) / a.length) + "′" : "–";
+  const last = L[0], since = last ? Math.max(0, Math.round((new Date().setHours(0,0,0,0) - new Date(last.t).setHours(0,0,0,0)) / 864e5)) : null;
+  const chart = withMin.slice(0, 12).reverse();
+  const bars = chart.map(x => `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px"><small style="font-size:10px">${x.min}′</small><div style="width:70%;max-width:22px;height:${Math.max(6, x.min / best * 90)}px;border-radius:5px;background:${x.sup ? "var(--amber)" : "var(--green)"}"></div><small style="font-size:9.5px;color:var(--mute)">${ctDay(x.t)}</small></div>`).join("");
+  const E = ctEdit || { t: Date.now(), min: "", sup: false, score: 0, mood: "", note: "" };
+  A.innerHTML = `<div class="card" style="background:linear-gradient(135deg,color-mix(in srgb,var(--green) 14%,var(--card)),var(--card))">
+    <div class="row"><b class="grow" style="font-size:18px">🌱 Nhật ký cải thiện</b><button class="ghost sm" id="ctLock">🔒 Khóa</button></div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px;text-align:center">
+      <div><b style="font-size:20px">${L.length}</b><div class="sub" style="font-size:11px">lần</div></div>
+      <div><b style="font-size:20px">${avg ? avg + "′" : "–"}</b><div class="sub" style="font-size:11px">TB thời gian</div></div>
+      <div><b style="font-size:20px">${best ? best + "′" : "–"}</b><div class="sub" style="font-size:11px">dài nhất</div></div>
+      <div><b style="font-size:20px">${avgSc}</b><div class="sub" style="font-size:11px">điểm TB /5</div></div></div>
+    <div class="sub" style="font-size:12px;margin-top:8px">${since === null ? "Chưa có lần nào" : since === 0 ? "Lần gần nhất: hôm nay" : `Lần gần nhất: ${since} ngày trước`} · Có hỗ trợ: ${av(supA)} · Không: ${av(supN)}</div>
+  </div>
+  ${chart.length ? `<div class="card"><b>⏱️ Thời gian các lần gần đây</b><div style="display:flex;align-items:flex-end;gap:2px;height:120px;margin-top:8px">${bars}</div><div class="sub" style="font-size:11px;margin-top:4px">🟧 có dùng hỗ trợ · 🟩 không</div></div>` : ""}
+  <div class="card"><div class="row"><b class="grow">${ctEdit ? "✏️ Sửa lần này" : "✍️ Ghi lần mới"}</b><input type="date" id="ctD" value="${ctISO(E.t)}" style="width:auto"></div>
+    <div class="row" style="gap:8px;margin-top:8px"><input id="ctMin" type="number" inputmode="numeric" placeholder="Thời gian (phút)" value="${E.min || ""}" class="grow"><label class="chip ${E.sup ? "on" : ""}" id="ctSup" style="padding:7px 10px">💊 Hỗ trợ</label></div>
+    <div class="sub" style="margin-top:10px">Mức hài lòng</div>
+    <div class="row" style="gap:4px;margin-top:4px">${[1,2,3,4,5].map(n => `<span class="chip ${E.score === n ? "on" : ""}" data-cs="${n}" style="padding:6px 0;flex:1;text-align:center">${"★".repeat(n)}</span>`).join("")}</div>
+    <div class="sub" style="margin-top:10px">Vợ hôm sau</div>
+    <div class="row" style="gap:4px;margin-top:4px">${CT_MOOD.map(([k,n]) => `<span class="chip ${E.mood === k ? "on" : ""}" data-cm="${k}" style="padding:6px 8px;flex:1;text-align:center;font-size:13px">${n}</span>`).join("")}</div>
+    <textarea id="ctNote" rows="3" placeholder="Ghi chú: điều làm tốt, điều cần đổi lần sau…" style="margin-top:10px">${esc(E.note)}</textarea>
+    <div class="row" style="gap:6px;margin-top:8px"><button class="pri grow" id="ctSave">${ctEdit ? "💾 Lưu sửa" : "➕ Lưu"}</button>${ctEdit ? `<button class="ghost" id="ctCancel">Hủy</button>` : ""}</div></div>
+  <div class="card"><b>📋 Lịch sử</b>${L.length ? L.map(x => `<div style="border-top:1px solid var(--line);padding:8px 0;margin-top:6px">
+    <div class="row" style="gap:6px"><b class="grow">${ctDay(x.t)}${x.min ? ` · ${x.min}′` : ""}${x.sup ? " · 💊" : ""}${x.score ? ` · ${"★".repeat(x.score)}` : ""}</b><button class="ghost sm" data-ce="${x.id}">✏️</button><button class="ghost sm" data-cd="${x.id}">🗑</button></div>
+    ${x.mood ? `<div class="sub" style="font-size:12px">Vợ hôm sau: ${(CT_MOOD.find(m => m[0] === x.mood) || ["",""])[1]}</div>` : ""}
+    ${x.note ? `<div style="font-size:13.5px;white-space:pre-wrap;margin-top:3px">${esc(x.note)}</div>` : ""}</div>`).join("") : `<div class="sub" style="margin-top:6px">Chưa có ghi chép.</div>`}</div>
+  <div class="sub" style="font-size:11.5px;text-align:center;margin:6px 0 20px">Giáo trình chi tiết nằm trong Sổ Đời (nhãn 🌱). Tự khóa sau 5 phút.</div>`;
+  const cur = { sup: E.sup, score: E.score, mood: E.mood };
+  $("#ctLock").onclick = () => { loanUnlocked = 0; ctEdit = null; renderCt(); };
+  $("#ctSup").onclick = e => { cur.sup = !cur.sup; e.currentTarget.classList.toggle("on", cur.sup); };
+  A.querySelectorAll("[data-cs]").forEach(b => b.onclick = () => { const n = +b.dataset.cs; cur.score = cur.score === n ? 0 : n; A.querySelectorAll("[data-cs]").forEach(c => c.classList.toggle("on", +c.dataset.cs === cur.score)); });
+  A.querySelectorAll("[data-cm]").forEach(b => b.onclick = () => { cur.mood = cur.mood === b.dataset.cm ? "" : b.dataset.cm; A.querySelectorAll("[data-cm]").forEach(c => c.classList.toggle("on", c.dataset.cm === cur.mood)); });
+  const cc = $("#ctCancel"); if (cc) cc.onclick = () => { ctEdit = null; renderCt(); };
+  $("#ctSave").onclick = () => {
+    const dv = $("#ctD").value, base = dv ? new Date(dv + "T22:00:00").getTime() : Date.now();
+    const rec = { id: ctEdit ? ctEdit.id : "ct" + Date.now().toString(36), t: base, min: Math.max(0, Math.round(+$("#ctMin").value || 0)), sup: cur.sup, score: cur.score, mood: cur.mood, note: $("#ctNote").value.trim() };
+    if (!rec.min && !rec.note && !rec.score) { toast("Nhập thời gian hoặc ghi chú"); return; }
+    const a = ctGet().filter(x => x.id !== rec.id); a.push(rec); ctSet(a); loanUnlocked = Date.now(); ctEdit = null; toast("Đã lưu 🌱"); renderCt();
+  };
+  A.querySelectorAll("[data-ce]").forEach(b => b.onclick = () => { ctEdit = ctGet().find(x => x.id === b.dataset.ce) || null; loanUnlocked = Date.now(); renderCt(); window.scrollTo(0, 0); });
+  A.querySelectorAll("[data-cd]").forEach(b => b.onclick = () => { if (!confirm("Xóa lần này?")) return; ctSet(ctGet().filter(x => x.id !== b.dataset.cd)); renderCt(); });
+}
+
 function openSoDoi(){ showMoreView("sodoi"); }
 // ----- 📖 Tự thêm vào Sổ Đời khi ghi nhanh ở màn hình chính -----
 // chế độ: smart (mặc định – khi có [[liên kết]], nhắc tên người đã có trong Sổ Đời, hoặc bắt đầu bằng "#đời") · all (mọi ghi chú) · off
