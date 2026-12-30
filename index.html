@@ -347,7 +347,7 @@ button.big{padding:14px;font-size:16px}
 .homehero:after{content:"";position:absolute;right:-40px;top:-40px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(143,208,201,.35),transparent 70%)}
 .hh-top{display:flex;align-items:center;gap:10px}
 .hh-hi{font-size:21px;font-weight:700;letter-spacing:-.01em}
-.hh-sub{font-size:13px;opacity:.75;margin-top:2px}
+.hh-sub{font-size:13px;opacity:.75;margin-top:2px;display:flex;align-items:center;gap:5px}
 .hh-orb{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:700;color:#24384a;background:radial-gradient(circle at 35% 30%,#fff,#bfe3df 55%,#7fb8b4);box-shadow:0 6px 14px rgba(0,0,0,.25),inset 0 -3px 6px rgba(0,0,0,.12);z-index:1}
 .hh-ks{position:relative;z-index:1;margin-top:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:12px}
 .hh-stars{color:#f5c25b;font-size:17px;letter-spacing:2px}.hh-stars span{opacity:.25}
@@ -370,6 +370,12 @@ button.big{padding:14px;font-size:16px}
 .hbar .hbv{width:70%;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,#7cc3bb,#3f8f97);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
 .hbar:nth-child(odd) .hbv{background:linear-gradient(180deg,#a9c9e6,#5d8fbd)}.hbar:last-child .hbv{background:linear-gradient(180deg,#b9b6e3,#6f6bb5)}
 .hbar span{font-size:11px;color:var(--mute)}
+.ico{width:1em;height:1em;display:inline-block;vertical-align:-.15em}
+.tabs button .ic .ico{width:23px;height:23px}
+.htile .hti .ico{width:19px;height:19px}.hquick .qi .ico{width:24px;height:24px}.moreb .mi .ico{width:28px;height:28px}
+.hsec{display:flex;align-items:center;gap:7px}.hsec .ico{width:18px;height:18px;color:var(--acc)}
+.hquick button span.qi{font-size:inherit;display:grid;place-items:center;color:var(--acc)}.moreb span.mi{font-size:inherit;color:var(--acc)}
+.hprog{display:block;width:100%;height:4px;border-radius:4px;background:rgba(0,0,0,.08);margin-top:6px;overflow:hidden}.hprog i{display:block;height:100%;border-radius:4px;background:currentColor;opacity:.55}
 .hnote{padding:8px 0;border-top:1px solid var(--line);font-size:14px}.hnote:first-of-type{border-top:0}.hnote small{display:block;color:var(--mute);font-size:11.5px}
 
 /* ===== 💎 Tổng quan ===== */
@@ -451,6 +457,72 @@ html[data-theme="man"] .tabs button.on{color:#c2185b}html[data-theme="man"] .tab
 html[data-theme="man"] .hbar .hbv{background:#f3c2d6}html[data-theme="man"] .hbar:last-child .hbv{background:#c2185b}html[data-theme="man"] .hbar:nth-child(odd) .hbv{background:#e9a3c0}
 html[data-theme="man"] #topRow h1,html[data-theme="man"] #topRow .sub,html[data-theme="man"] #topRow #sync{color:#fff!important}
 html[data-theme="man"] #useBtn{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.3)}
+
+/* ===== Navy Planner ===== */
+html[data-theme="navy"]{--bg:#f3f5f9;--card:#ffffff;--ink:#14284b;--mute:#66758c;--line:#e1e7ef;--acc:#1f4e8c;--acc2:#e6eef8;--warn:#b4372e;--warn2:#fbe9e7;--amber:#a86a12;--amber2:#fbf1df;--green:#2b7a55;--r:12px;color-scheme:light}
+html[data-theme="navy"] body{background:#f3f5f9}
+html[data-theme="navy"] #topRow h1{font-weight:900;letter-spacing:-.02em;color:#13284b}
+html[data-theme="navy"] .card,html[data-theme="navy"] .hcard{border-radius:12px;box-shadow:none;border:1px solid #e1e7ef}
+html[data-theme="navy"] .hsec,html[data-theme="navy"] .card>b:first-child{text-transform:uppercase;letter-spacing:.06em;font-size:13px;color:#14284b}
+html[data-theme="navy"] .homehero{background:#fff;color:#14284b;border:1px solid #e1e7ef;box-shadow:none;border-radius:12px}
+html[data-theme="navy"] .homehero:after{display:none}
+html[data-theme="navy"] .hh-hi{font-size:26px;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;color:#13284b}
+html[data-theme="navy"] .hh-sub{color:#4a6a96;opacity:1;letter-spacing:.04em;text-transform:uppercase;font-size:12px;font-weight:600}
+html[data-theme="navy"] .hh-orb{background:#fff;color:#1f4e8c;border:2px solid #1f4e8c;box-shadow:none;font-size:22px}
+html[data-theme="navy"] .hh-ks{background:#f3f6fb;border:1px solid #e1e7ef}
+html[data-theme="navy"] .hh-stars{color:#1f4e8c}html[data-theme="navy"] .hh-meta b{color:#1f4e8c}html[data-theme="navy"] .hh-bad{color:#b4372e}
+html[data-theme="navy"] .hh-btn{background:#1f4e8c;box-shadow:none;border-radius:8px}
+html[data-theme="navy"] .hh-btn.alt{background:#fff;color:#1f4e8c;border:1px solid #c9d6e8}
+html[data-theme="navy"] .hgrid{gap:0;background:#fff;border:1px solid #e1e7ef;border-radius:12px;overflow:hidden}
+html[data-theme="navy"] .htile{background:#fff!important;color:#14284b;box-shadow:none;border:0;border-radius:0;border-right:1px solid #e9eef5;border-bottom:1px solid #e9eef5;padding:14px}
+html[data-theme="navy"] .htile:nth-child(2n){border-right:0}html[data-theme="navy"] .htile:nth-child(n+3){border-bottom:0}
+html[data-theme="navy"] .htile .hti{background:#fff;border:1.6px solid #1f4e8c;border-radius:50%;color:#1f4e8c;box-shadow:none}
+html[data-theme="navy"] .htile .htl{text-transform:uppercase;letter-spacing:.05em;font-size:11px;font-weight:700;opacity:1}
+html[data-theme="navy"] .htile .htv{font-size:22px;font-weight:600}
+html[data-theme="navy"] .hprog{background:#e3e9f2;height:5px}html[data-theme="navy"] .hprog i{background:#1f4e8c;opacity:1}
+html[data-theme="navy"] .hquick button{background:#fff;border:1px solid #e1e7ef;border-radius:10px;color:#14284b}
+html[data-theme="navy"] .hbar .hbv,html[data-theme="navy"] .hbar:nth-child(odd) .hbv{background:#a9bfdc;box-shadow:none;border-radius:3px 3px 0 0}
+html[data-theme="navy"] .hbar:last-child .hbv{background:#1f4e8c}
+html[data-theme="navy"] .moreb{background:#fff;border:1px solid #e1e7ef;border-radius:12px}
+html[data-theme="navy"] .tabs{background:#fff;border-top:1px solid #e1e7ef}
+html[data-theme="navy"] .tabs button.on{color:#1f4e8c}
+html[data-theme="navy"] button.pri{background:#1f4e8c;border-radius:8px}
+
+/* ===== Mềm (Neumorphism KPI) ===== */
+html[data-theme="neu"]{--bg:#eceff3;--card:#eceff3;--ink:#2b3445;--mute:#7d8796;--line:transparent;--acc:#3d8bd9;--acc2:#e2ebf5;--warn:#e0526f;--warn2:#f6e1e6;--amber:#e8962e;--amber2:#f6ecdc;--green:#22b49a;--r:20px;--nh:6px 6px 14px #cfd5dd,-6px -6px 14px #ffffff;--ni:inset 4px 4px 9px #d2d8e0,inset -4px -4px 9px #ffffff;color-scheme:light}
+html[data-theme="neu"] body{background:#eceff3}
+html[data-theme="neu"] #topRow h1{font-weight:300;letter-spacing:-.01em}
+html[data-theme="neu"] .card,html[data-theme="neu"] .hcard,html[data-theme="neu"] .moreb{background:#eceff3;border:0;box-shadow:var(--nh);border-radius:20px}
+html[data-theme="neu"] .hsec{font-weight:700}
+html[data-theme="neu"] .hcard .hsec:after{content:"";width:28px;height:6px;margin-left:4px;background:radial-gradient(circle,#e8587f 2.4px,transparent 3px) 0 0/9.5px 6px repeat-x;filter:drop-shadow(9.5px 0 0 #f2a83b) drop-shadow(9.5px 0 0 #2bbfa4);opacity:.95}
+html[data-theme="neu"] .homehero{background:#eceff3;color:#2b3445;box-shadow:var(--nh);border-radius:24px}
+html[data-theme="neu"] .homehero:after{display:none}
+html[data-theme="neu"] .hh-hi{font-weight:300;font-size:24px}html[data-theme="neu"] .hh-hi:first-line{font-weight:300}
+html[data-theme="neu"] .hh-orb{background:#eceff3;color:#2b3445;box-shadow:var(--nh);border:0;font-size:22px}
+html[data-theme="neu"] .hh-ks{background:#eceff3;border:0;box-shadow:var(--ni)}
+html[data-theme="neu"] .hh-stars{color:#f2a83b}html[data-theme="neu"] .hh-meta b{color:#3d8bd9}html[data-theme="neu"] .hh-bad{color:#e0526f}
+html[data-theme="neu"] .hh-btn{background:linear-gradient(135deg,#4aa3e8,#3d7fd9);box-shadow:4px 4px 10px #c9d0d9,-4px -4px 10px #fff}
+html[data-theme="neu"] .hh-btn.alt{background:#eceff3;color:#2b3445;border:0;box-shadow:var(--nh)}
+html[data-theme="neu"] .htile{background:#eceff3!important;color:#2b3445;border:0;box-shadow:var(--nh);border-radius:20px}
+html[data-theme="neu"] .htile .hti{border-radius:12px;color:#fff;box-shadow:3px 3px 7px #cdd3db,-3px -3px 7px #fff}
+html[data-theme="neu"] .htile.t1 .hti{background:linear-gradient(135deg,#f06e94,#e0526f)}html[data-theme="neu"] .htile.t1 .hprog i{background:linear-gradient(90deg,#f6a0b8,#e0526f)}
+html[data-theme="neu"] .htile.t2 .hti{background:linear-gradient(135deg,#f6b65a,#ea8f25)}html[data-theme="neu"] .htile.t2 .hprog i{background:linear-gradient(90deg,#f8cf8e,#ea8f25)}
+html[data-theme="neu"] .htile.t3 .hti{background:linear-gradient(135deg,#3fd1b6,#1fa88f)}html[data-theme="neu"] .htile.t3 .hprog i{background:linear-gradient(90deg,#8fe3d3,#1fa88f)}
+html[data-theme="neu"] .htile.t4 .hti{background:linear-gradient(135deg,#a48af0,#7b5fe0)}html[data-theme="neu"] .htile.t4 .hprog i{background:linear-gradient(90deg,#c8b8f6,#7b5fe0)}
+html[data-theme="neu"] .htile .htv{font-size:22px;font-weight:700}
+html[data-theme="neu"] .hprog{height:7px;background:#eceff3;box-shadow:var(--ni)}html[data-theme="neu"] .hprog i{opacity:1}
+html[data-theme="neu"] .hquick button{background:#eceff3;border:0;box-shadow:var(--nh);border-radius:16px}
+html[data-theme="neu"] .hquick button:nth-child(5n+1) .qi{color:#e0526f}html[data-theme="neu"] .hquick button:nth-child(5n+2) .qi{color:#ea8f25}html[data-theme="neu"] .hquick button:nth-child(5n+3) .qi{color:#1fa88f}html[data-theme="neu"] .hquick button:nth-child(5n+4) .qi{color:#3d8bd9}html[data-theme="neu"] .hquick button:nth-child(5n) .qi{color:#7b5fe0}
+html[data-theme="neu"] .moreb:nth-child(5n+1) .mi{color:#e0526f}html[data-theme="neu"] .moreb:nth-child(5n+2) .mi{color:#ea8f25}html[data-theme="neu"] .moreb:nth-child(5n+3) .mi{color:#1fa88f}html[data-theme="neu"] .moreb:nth-child(5n+4) .mi{color:#3d8bd9}html[data-theme="neu"] .moreb:nth-child(5n) .mi{color:#7b5fe0}
+html[data-theme="neu"] .hbar .hbv{border-radius:8px;box-shadow:none;background:linear-gradient(180deg,#f6a0b8,#e0526f)}
+html[data-theme="neu"] .hbar:nth-child(3n+2) .hbv{background:linear-gradient(180deg,#f8cf8e,#ea8f25)}html[data-theme="neu"] .hbar:nth-child(3n) .hbv{background:linear-gradient(180deg,#8fe3d3,#1fa88f)}html[data-theme="neu"] .hbar:last-child .hbv{background:linear-gradient(180deg,#9cc8f3,#3d7fd9)}
+html[data-theme="neu"] .tabs{background:#eceff3;border-top:0;box-shadow:0 -6px 16px #d5dbe2}
+html[data-theme="neu"] .tabs button.on .ic{color:#3d8bd9;filter:drop-shadow(0 2px 3px rgba(61,139,217,.35))}
+html[data-theme="neu"] input,html[data-theme="neu"] textarea,html[data-theme="neu"] select{background:#eceff3;border:0;box-shadow:var(--ni)}
+html[data-theme="neu"] .chip{background:#eceff3;border:0;box-shadow:3px 3px 7px #d0d6de,-3px -3px 7px #fff}
+html[data-theme="neu"] .chip.on{box-shadow:var(--ni);color:#3d8bd9}
+html[data-theme="neu"] button.pri{background:linear-gradient(135deg,#4aa3e8,#3d7fd9);box-shadow:4px 4px 10px #c9d0d9,-4px -4px 10px #fff}
+html[data-theme="neu"] button.ghost{background:#eceff3;border:0;box-shadow:3px 3px 7px #d0d6de,-3px -3px 7px #fff}
 </style>
 <script>try{var _t=localStorage.getItem("nhogium_theme")||"suong";if(_t&&_t!=="auto")document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 </head>
@@ -462,7 +534,7 @@ html[data-theme="man"] #useBtn{background:rgba(255,255,255,.18);border-color:rgb
       <h1>🧠 Nhớ Giùm</h1>
       <div class="sub" id="today"></div>
     </div>
-    <div style="text-align:right"><button class="hbtn sm" id="useBtn" title="Đồ đang dùng">🤚</button><button id="statBtn" hidden style="display:none"></button><div class="status" id="sync" style="margin-top:4px">Đang tải…</div></div>
+    <div style="text-align:right"><button class="hbtn sm" id="useBtn" title="Đồ đang dùng"><svg class="ico" style="width:20px;height:20px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V6a1.5 1.5 0 013 0v5M11 11V4.5a1.5 1.5 0 013 0V11M14 11V6a1.5 1.5 0 013 0v7c0 4-2.5 7-6 7-2.5 0-4-1.2-5.5-3.5L4 13.8a1.5 1.5 0 012.4-1.8L8 14"/></svg></button><button id="statBtn" hidden style="display:none"></button><div class="status" id="sync" style="margin-top:4px">Đang tải…</div></div>
   </div>
 
   <section class="view on" id="v-home"><div id="homeHero"></div><div id="homeBanners"></div><div id="homeRest"></div></section>
@@ -610,7 +682,7 @@ html[data-theme="man"] #useBtn{background:rgba(255,255,255,.18);border-color:rgb
 
 
   const THEMES = [
-    ["suong","Sương","#c8d3de","#3f8f97"],["am","Ấm","#f3ebdf","#6e2626"],["man","Mận","#f7eaf0","#c2185b"],["auto","Theo máy","#f6f3ee","#1f6f5c"],["kem","Kem","#f6f3ee","#1f6f5c"],["ios","iOS","#f2f2f7","#007aff"],
+    ["navy","Navy","#f3f5f9","#1f4e8c"],["neu","Mềm","#eceff3","#e0526f"],["suong","Sương","#c8d3de","#3f8f97"],["am","Ấm","#f3ebdf","#6e2626"],["man","Mận","#f7eaf0","#c2185b"],["auto","Theo máy","#f6f3ee","#1f6f5c"],["kem","Kem","#f6f3ee","#1f6f5c"],["ios","iOS","#f2f2f7","#007aff"],
     ["pastel","Pastel","#fbf5fb","#8b5cf6"],["cam","Hoàng hôn","#fff7ed","#ea580c"],["bien","Biển","#eef6fb","#0e7490"],
     ["toi","Tối","#171513","#5fc2a5"],["den","Đen OLED","#000000","#0a84ff"],["rung","Rừng đêm","#0f1a16","#4ade80"],["tim","Tím đêm","#15121f","#c084fc"]
   ];
@@ -798,6 +870,34 @@ html[data-theme="man"] #useBtn{background:rgba(255,255,255,.18);border-color:rgb
 // ---------- helpers ----------
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// ---------- bộ icon nét (SVG) ----------
+const ICO = {
+  home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+  bag:'<path d="M6 8h12l1 12H5z"/><path d="M9 8V6a3 3 0 016 0v2"/><path d="M9 12h6"/>',
+  wallet:'<rect x="3" y="6" width="18" height="14" rx="2.5"/><path d="M3 10h18"/><circle cx="16.5" cy="15" r="1.2"/><path d="M6 6l9-3 2 3"/>',
+  note:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',
+  more:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/>',
+  card:'<rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19M6 15h4"/>',
+  spend:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+  pin:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  check:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>',
+  hand:'<path d="M8 13V6a1.5 1.5 0 013 0v5M11 11V4.5a1.5 1.5 0 013 0V11M14 11V6a1.5 1.5 0 013 0v7c0 4-2.5 7-6 7-2.5 0-4-1.2-5.5-3.5L4 13.8a1.5 1.5 0 012.4-1.8L8 14"/>',
+  clock:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/>',
+  list:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>',
+  book:'<path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5M8 7h7"/>',
+  gem:'<path d="M6 4h12l3 5-9 11L3 9z"/><path d="M3 9h18M9 4l3 16M15 4l-3 16"/>',
+  sprout:'<path d="M12 21v-9"/><path d="M12 12C12 7 8.5 5 4 5c0 4.5 3 7 8 7z"/><path d="M12 14c0-4 3-6.5 8-6.5 0 4-3 6.5-8 6.5z"/>',
+  chart:'<path d="M4 20h16"/><rect x="5.5" y="11" width="3" height="7" rx="1"/><rect x="10.5" y="6" width="3" height="12" rx="1"/><rect x="15.5" y="13" width="3" height="5" rx="1"/>',
+  bolt:'<path d="M13 3L5 13h6l-1 8 8-10h-6z"/>',
+  bulb:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/>',
+  compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+  save:'<path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/>',
+  palette:'<path d="M12 3a9 9 0 100 18c1.2 0 1.8-.8 1.8-1.7 0-1.2-1-1.6-1-2.7 0-1 .8-1.6 1.8-1.6H17a4 4 0 004-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7" r="1.2"/>',
+  lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>'
+};
+const ic = (n, cls) => `<svg class="ico${cls ? " " + cls : ""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[n] || ""}</svg>`;
+try { const TI = { home:"home", find:"bag", sale:"wallet", note:"note", more:"more" }; document.querySelectorAll(".tabs [data-v]").forEach(b => { const x = b.querySelector(".ic"); if (x && TI[b.dataset.v]) x.innerHTML = ic(TI[b.dataset.v]); }); } catch(e){}
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const DAY = 864e5;
 const WD = ["CN","T2","T3","T4","T5","T6","T7"];
@@ -4486,8 +4586,8 @@ function showMoreView(v){
 function openMore(){
   const tb = $("#todoBadge"), rb = $("#remBadge");
   openModal(`<h2 style="margin-top:0">⋯ Khác</h2><div class="moregrid">
-    ${[["check","🎒","Mang đồ","Checklist trước khi đi"],["todo","💐","Dặn dò", tb && !tb.hidden ? `còn ${tb.textContent} việc` : "Vợ dặn, đi chợ…"],["rem","⏰","Nhắc", rb && !rb.hidden ? `${rb.textContent} việc tới giờ` : "Lịch nhắc định kỳ"],["asset","💎","Tổng quan","Tài sản · dòng tiền"],["res","📚","Tìm hiểu","Nghiên cứu · Cửu tinh"],["sodoi","📖","Sổ Đời","Người & sự việc · backup"],["ct","🌱","Cải thiện","🔒 Riêng tư"]].map(([v, ic, n, s]) => `<button class="moreb" data-mv="${v}"><span>${ic}</span><b>${n}</b><small>${esc(s)}</small></button>`).join("")}
-    <button class="moreb" data-stat><span>📊</span><b>Xu hướng</b><small>Thống kê quên đồ</small></button>${window.pwBackupInfo ? `<button class="moreb" data-pwbk><span>💾</span><b>Sao lưu</b><small>${esc(pwBackupInfo())}</small></button><button class="moreb" data-pwbk><span>🎨</span><b>Giao diện</b><small>10 theme sáng / tối</small></button>` : ""}</div>
+    ${[["check","check","Mang đồ","Checklist trước khi đi"],["todo","list","Dặn dò", tb && !tb.hidden ? `còn ${tb.textContent} việc` : "Vợ dặn, đi chợ…"],["rem","clock","Nhắc", rb && !rb.hidden ? `${rb.textContent} việc tới giờ` : "Lịch nhắc định kỳ"],["asset","gem","Tổng quan","Tài sản · dòng tiền"],["res","bulb","Tìm hiểu","Nghiên cứu · Cửu tinh"],["sodoi","book","Sổ Đời","Người & sự việc · backup"],["ct","sprout","Cải thiện","Riêng tư · có khóa"]].map(([v, icn, n, s]) => `<button class="moreb" data-mv="${v}"><span class="mi">${ic(icn)}</span><b>${n}</b><small>${esc(s)}</small></button>`).join("")}
+    <button class="moreb" data-stat><span class="mi">${ic("chart")}</span><b>Xu hướng</b><small>Thống kê quên đồ</small></button>${window.pwBackupInfo ? `<button class="moreb" data-pwbk><span class="mi">${ic("save")}</span><b>Sao lưu</b><small>${esc(pwBackupInfo())}</small></button><button class="moreb" data-pwbk><span class="mi">${ic("palette")}</span><b>Giao diện</b><small>15 giao diện · Navy, Mềm…</small></button>` : ""}</div>
     <div class="lbl">⏰ Menu tự mở theo giờ</div><div class="sub" style="font-size:12.5px">6h–7h: Hôm nay + kiểm tra đồ trước khi đi · 7h–7h30: Tiền (cà phê) · 16h30–19h: chuẩn bị về + Tiền · sau 19h: Hôm nay + về nhà lấy đồ</div>`, s => {
     s.querySelectorAll("[data-mv]").forEach(b => b.onclick = () => { closeModal(); showMoreView(b.dataset.mv); });
     s.querySelector("[data-stat]").onclick = () => { closeModal(); $("#statBtn").click(); };
@@ -6194,8 +6294,8 @@ function renderHome(){
   } catch(e){}
   const sl = timeSlot();
   const ctx = sl === "out" ? ["check", "🎒 Kiểm tra đồ"] : sl === "leave" ? ["leave", "🏃 Chuẩn bị về"] : sl === "home" ? ["arrive", "🏠 Về nhà lấy đồ"] : null;
-  hero.innerHTML = `<div class="homehero"><div class="hh-top"><div class="grow"><div class="hh-hi">${greet}, Quân!</div><div class="hh-sub">🔮 Cửu tinh hôm nay</div></div><div class="hh-orb">九</div></div>${ks}
-    <div class="row wrap" style="gap:8px;margin-top:12px"><button class="hh-btn" data-hks>🔮 Xem chi tiết</button>${ctx ? `<button class="hh-btn alt" data-hctx="${ctx[0]}">${ctx[1]}</button>` : ""}</div></div>`;
+  hero.innerHTML = `<div class="homehero"><div class="hh-top"><div class="grow"><div class="hh-hi">${greet}, Quân!</div><div class="hh-sub">${ic("compass")} Cửu tinh hôm nay</div></div><div class="hh-orb">九</div></div>${ks}
+    <div class="row wrap" style="gap:8px;margin-top:12px"><button class="hh-btn" data-hks>${ic("compass")} Xem chi tiết</button>${ctx ? `<button class="hh-btn alt" data-hctx="${ctx[0]}">${ctx[1]}</button>` : ""}</div></div>`;
   hero.querySelector("[data-hks]").onclick = () => { goView("res"); kyuseiView(new Date()); };
   const hc = hero.querySelector("[data-hctx]"); if (hc) hc.onclick = () => { const v = hc.dataset.hctx; if (v === "check") showMoreView("check"); else if (v === "arrive") arriveHome(); else { moneyMode = "tc"; goView("sale"); } };
   // số liệu
@@ -6207,21 +6307,23 @@ function renderHome(){
   const waits = due + td + pend;
   const K = n => n == null ? "—" : fmtK(n);
   const tiles = [
-    ["t1", "👛", "Ví tiền mặt", K(vi), "chạm để ghi chi", "vi"],
-    ["t2", "💳", "Thẻ ngân hàng", K(th), "BIDV + MoMo", "the"],
-    ["t3", "💸", "Chi hôm nay", K(spToday), `tháng này ${K(spMonth)}`, "spend"],
-    ["t4", "📌", "Việc đang chờ", String(waits), [due ? `${due} nhắc` : "", td ? `${td} dặn dò` : "", pend ? `${pend} đơn bánh` : ""].filter(Boolean).join(" · ") || "không có gì 🎉", "wait"]
+    ["t1", ic("wallet"), "Ví tiền mặt", K(vi), "chạm để ghi chi", "vi"],
+    ["t2", ic("card"), "Thẻ ngân hàng", K(th), "BIDV + MoMo", "the"],
+    ["t3", ic("spend"), "Chi hôm nay", K(spToday), `tháng này ${K(spMonth)}`, "spend"],
+    ["t4", ic("target"), "Việc đang chờ", String(waits), [due ? `${due} nhắc` : "", td ? `${td} dặn dò` : "", pend ? `${pend} đơn bánh` : ""].filter(Boolean).join(" · ") || "không có gì 🎉", "wait"]
   ];
   // 7 ngày
   const days = []; for (let i = 6; i >= 0; i--) { const a = s0 - i * DAY; days.push({ a, v: spendIn(a, a + DAY), l: WD[new Date(a).getDay()] }); }
   const mx = Math.max(1, ...days.map(x => x.v));
   const notesR = (notes || []).slice().sort((a, b) => b.t - a.t).slice(0, 3);
-  $("#homeRest").innerHTML = `<div class="hgrid">${tiles.map(t => `<button class="htile ${t[0]}" data-ht="${t[5]}"><span class="hti">${t[1]}</span><span class="htl">${t[2]}</span><b class="htv">${t[3]}</b><small>${esc(t[4])}</small></button>`).join("")}</div>
-    <div class="hcard"><div class="row"><b class="grow">⚡ Lối tắt</b></div><div class="hquick">
-      ${[["check","🎒","Mang đồ"],["use","🤚","Đang dùng"],["rem","⏰","Nhắc"],["todo","💐","Dặn dò"],["sodoi","📖","Sổ Đời"],["asset","💎","Tổng quan"]].map(q => `<button data-hq="${q[0]}"><span>${q[1]}</span>${q[2]}</button>`).join("")}</div></div>
-    <div class="hcard"><div class="row"><b class="grow">📊 Chi 7 ngày</b><small class="sub">hôm qua ${K(spYest)}</small></div>
+  const tot = Math.max(1, (vi || 0) + (th || 0)), avgDay = Math.max(1, spMonth / Math.max(1, d.getDate()));
+  const pv = { t1: (vi || 0) / tot, t2: (th || 0) / tot, t3: Math.min(1, spToday / (avgDay * 2)), t4: Math.min(1, waits / 8) };
+  $("#homeRest").innerHTML = `<div class="hgrid">${tiles.map(t => `<button class="htile ${t[0]}" data-ht="${t[5]}"><span class="hti">${t[1]}</span><span class="htl">${t[2]}</span><b class="htv">${t[3]}</b><small>${esc(t[4])}</small><i class="hprog"><i style="width:${Math.round(Math.max(.04, pv[t[0]] || 0) * 100)}%"></i></i></button>`).join("")}</div>
+    <div class="hcard"><div class="row"><b class="grow hsec">${ic("bolt")} Lối tắt</b></div><div class="hquick">
+      ${[["check","check","Mang đồ"],["use","hand","Đang dùng"],["rem","clock","Nhắc"],["todo","list","Dặn dò"],["sodoi","book","Sổ Đời"],["asset","gem","Tổng quan"]].map(q => `<button data-hq="${q[0]}"><span class="qi">${ic(q[1])}</span>${q[2]}</button>`).join("")}</div></div>
+    <div class="hcard"><div class="row"><b class="grow hsec">${ic("chart")} Chi 7 ngày</b><small class="sub">hôm qua ${K(spYest)}</small></div>
       <div class="hbars">${days.map((x, i) => `<div class="hbar"><div class="hbv" style="height:${Math.max(4, Math.round(x.v / mx * 100))}%" title="${K(x.v)}"></div><span>${i === 6 ? "Nay" : x.l}</span></div>`).join("")}</div></div>
-    <div class="hcard"><div class="row"><b class="grow">📝 Ghi gần đây</b><button class="sm ghost" data-hq="note">Xem hết</button></div>
+    <div class="hcard"><div class="row"><b class="grow hsec">${ic("note")} Ghi gần đây</b><button class="sm ghost" data-hq="note">Xem hết</button></div>
       ${notesR.map(n => `<div class="hnote">${n.done ? "✅" : n.type === "todo" ? "☐" : "📍"} ${esc(String(n.text || "").slice(0, 90))}<small>${fmtWhen(n.t)}</small></div>`).join("") || `<div class="sub">Chưa có ghi chú.</div>`}</div>`;
   const R = $("#homeRest");
   R.querySelectorAll("[data-ht]").forEach(b => b.onclick = () => { const v = b.dataset.ht; if (v === "wait") { if (due) goView("rem"); else if (td) goView("todo"); else { moneyMode = "ban"; goView("sale"); } } else { moneyMode = "tc"; goView("sale"); } });
