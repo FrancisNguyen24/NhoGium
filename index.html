@@ -623,6 +623,13 @@ html[data-theme="man"] #useBtn{background:rgba(255,255,255,.18);border-color:rgb
   function restore(o){
     const putPics = p => { if (!p || typeof p !== "object") return; const m = get("nhogium_loanpics", {}); Object.assign(m, p);
       try { localStorage.setItem("nhogium_loanpics", JSON.stringify(m)); } catch(e){ alert("Máy hết chỗ lưu ảnh – ảnh thu nợ chưa nhập được (số liệu vẫn nhập)."); } };
+    if (o && o.kind === "append") {
+      const d = get(KEYS.main, null); if (!d || !d.money) throw new Error("nodata");
+      const ids = new Set((d.money.tx || []).map(x => x.id)); (o.tx || []).forEach(x => { if (!ids.has(x.id)) d.money.tx.push(x); });
+      d.cachedAt = Date.now(); localStorage.setItem(KEYS.main, JSON.stringify(d));
+      const so = get(KEYS.so, []), sid = new Set(so.map(x => x.id)); (o.sodoi || []).forEach(x => { if (!sid.has(x.id)) so.push(x); });
+      localStorage.setItem(KEYS.so, JSON.stringify(so)); return;
+    }
     if (o && o.kind === "loans" && o.loans && Array.isArray(o.loans.list)) { localStorage.setItem(KEYS.loans, JSON.stringify(o.loans)); putPics(o.loanpics); return; }
     if (!o || !o.state || !o.money) throw new Error("bad");
     localStorage.setItem(KEYS.main, JSON.stringify({ state: o.state, sales: o.sales, money: o.money, research: o.research, notes: o.notes || [], cachedAt: Date.now() }));
@@ -661,6 +668,7 @@ html[data-theme="man"] #useBtn{background:rgba(255,255,255,.18);border-color:rgb
    <div style="opacity:.8;font-size:13px;margin:6px 0 4px">${first
       ? "App chưa có dữ liệu. Bấm <b>Nhập file dữ liệu</b> và chọn file <b>NhoGium_data_….json</b> Claude gửi (hoặc file backup gần nhất)."
       : `Dữ liệu chỉ nằm trên máy này. Lần sao lưu gần nhất: <b>${last ? new Date(last).toLocaleString("vi-VN") : "chưa có"}</b>. Nên sao lưu vài ngày một lần → <b>Lưu vào Tệp</b> (iCloud / Drive).`}</div>
+   ${first ? "" : B("pwDrive", "#1a73e8", localStorage.getItem("nhogium_sync_url") ? "☁️ Google Drive: đã kết nối" : "☁️ Lưu lên Google Drive (khuyên dùng)")}
    ${first ? "" : B("pwSave", "#2e9e6b", "💾 Sao lưu ra file")}
    ${B("pwOpen", first ? "#2e9e6b" : "#3a4256", "📂 Nhập file dữ liệu / backup" + (first ? "" : " (ghi đè)"))}
    ${first ? "" : B("pwCopy", "#4f7cff", "📋 Sao chép dữ liệu (gửi Claude gộp về tài khoản)")}
@@ -674,6 +682,7 @@ html[data-theme="man"] #useBtn{background:rgba(255,255,255,.18);border-color:rgb
     $("#pwClose").onclick = () => { if (first) localStorage.setItem(KEYS.last, "1"); close(); };
     $("#pwBg").onclick = e => { if (e.target.id === "pwBg" && !first) close(); };
     w.querySelectorAll("[data-th]").forEach(b => b.onclick = () => { setTheme(b.dataset.th); w.querySelectorAll("[data-th]").forEach(x => x.style.borderColor = x === b ? "#fff" : "#444"); });
+    if ($("#pwDrive")) $("#pwDrive").onclick = () => { close(); syncPanel(); };
     if ($("#pwSave")) $("#pwSave").onclick = e => backup(e.currentTarget);
     $("#pwOpen").onclick = () => pickFile(t => { if (first || confirm("Ghi đè dữ liệu trên máy bằng file này?")) doRestore(t); });
     $("#pwImp").onclick = () => { const t = $("#pwTxt").value.trim(); if (t && (first || confirm("Ghi đè dữ liệu trên máy?"))) doRestore(t); };
@@ -685,12 +694,77 @@ html[data-theme="man"] #useBtn{background:rgba(255,255,255,.18);border-color:rgb
   }
   const daysSince = () => { const l = Number(localStorage.getItem(KEYS.last) || 0); return l > 1 ? Math.floor((Date.now() - l) / 86400000) : null; };
   window.pwBackupInfo = () => { const d = daysSince(); return d === null ? "Chưa sao lưu lần nào" : d === 0 ? "Đã sao lưu hôm nay" : `Lần cuối ${d} ngày trước`; };
-  window.pwSyncText = () => { const d = daysSince(); return d === null || d > 3 ? `⚠️ ${d === null ? "Chưa" : d + " ngày chưa"} sao lưu` : "📱 Trên máy · đã sao lưu"; };
+  window.pwSyncText = () => { if (window.pwSyncState) return window.pwSyncState; if (localStorage.getItem("nhogium_sync_url")) { const a = Number(localStorage.getItem("nhogium_sync_at") || 0); return a ? "☁️ Drive · " + new Date(a).toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" }) : "☁️ Drive · chưa lưu"; } const d = daysSince(); return d === null || d > 3 ? `⚠️ ${d === null ? "Chưa" : d + " ngày chưa"} sao lưu` : "📱 Trên máy · đã sao lưu"; };
   function fab(){
     const el = document.getElementById("sync"); if (!el) return;
     el.textContent = window.pwSyncText(); const d = daysSince();
-    el.style.color = d === null || d > 3 ? "var(--warn)" : ""; el.style.cursor = "pointer"; el.onclick = () => panel(false);
+    el.style.color = window.pwSyncState && window.pwSyncState.startsWith("⚠️") ? "var(--warn)" : (localStorage.getItem("nhogium_sync_url") ? "" : (d === null || d > 3 ? "var(--warn)" : "")); el.style.cursor = "pointer"; el.onclick = () => panel(false);
   }
+
+  // ===== ☁️ Đồng bộ Google Drive (qua Apps Script của chính bạn) =====
+  const SK = { url: "nhogium_sync_url", key: "nhogium_sync_key", hash: "nhogium_sync_hash", at: "nhogium_sync_at", mt: "nhogium_local_mt" };
+  const sget = k => localStorage.getItem(k) || "";
+  const hashStr = s => { let h = 0; for (let i = 0; i < s.length; i += 7) h = (h * 31 + s.charCodeAt(i)) | 0; return s.length + ":" + h; };
+  const curHash = () => hashStr((localStorage.getItem(KEYS.main) || "") + (localStorage.getItem(KEYS.so) || "") + (localStorage.getItem(KEYS.loans) || "") + (localStorage.getItem("nhogium_loanpics") || "").length);
+  let pushing = false, pushTimer = null;
+  window.pwSyncState = "";
+  async function drivePush(force){
+    const url = sget(SK.url), key = sget(SK.key); if (!url || !key || pushing) return false;
+    const h = curHash(); if (!force && h === sget(SK.hash)) return true;
+    pushing = true; window.pwSyncState = "⏳ Đang lưu Drive…"; fab();
+    try {
+      const data = dump(); data._t = Number(sget(SK.mt)) || Date.now();
+      const r = await fetch(url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ key, data }) });
+      const j = await r.json(); if (!j.ok) throw new Error(j.err || "lỗi");
+      localStorage.setItem(SK.hash, h); localStorage.setItem(SK.at, String(Date.now())); localStorage.setItem(KEYS.last, String(Date.now()));
+      window.pwSyncState = ""; fab(); return true;
+    } catch(e){ window.pwSyncState = "⚠️ Chưa lưu được lên Drive"; fab(); return false; }
+    finally { pushing = false; }
+  }
+  async function drivePull(){
+    const url = sget(SK.url), key = sget(SK.key); if (!url || !key) return;
+    try {
+      const r = await fetch(url + (url.includes("?") ? "&" : "?") + "key=" + encodeURIComponent(key)); const j = await r.json();
+      if (!j.ok || !j.data || !j.data.money) return;
+      const localDirty = curHash() !== sget(SK.hash), localMt = Number(sget(SK.mt)) || 0, hasLocal = !!(get(KEYS.main, {}) || {}).money;
+      if (!hasLocal || (!localDirty && (j.data._t || 0) > localMt) || (localDirty && (j.data._t || 0) > localMt + 60000)) {
+        if (sessionStorage.getItem("ng_pulled") === String(j.data._t)) return;
+        restore(j.data); localStorage.setItem(SK.mt, String(j.data._t || Date.now())); localStorage.setItem(SK.hash, curHash());
+        sessionStorage.setItem("ng_pulled", String(j.data._t)); location.reload();
+      }
+    } catch(e){}
+  }
+  function watchChanges(){
+    const h = curHash();
+    if (h !== sget(SK.hash) && sget(SK.url)) { localStorage.setItem(SK.mt, String(Date.now())); clearTimeout(pushTimer); pushTimer = setTimeout(() => drivePush(false), 4000); }
+  }
+  setInterval(watchChanges, 15000);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) { if (curHash() !== sget(SK.hash)) { localStorage.setItem(SK.mt, String(Date.now())); drivePush(false); } } else drivePull(); });
+  window.addEventListener("load", () => { setTimeout(drivePull, 800); });
+  function syncPanel(){
+    const w = document.createElement("div");
+    w.innerHTML = `<div id="syBg" style="position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99999;display:flex;align-items:flex-end;justify-content:center"><div style="background:#1f2430;color:#eee;width:100%;max-width:520px;border-radius:16px 16px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));font:15px system-ui">
+      <b>☁️ Lưu dữ liệu lên Google Drive</b><div style="opacity:.8;font-size:13px;margin:6px 0 8px">Dán địa chỉ Web app (Apps Script) và mã bí mật. Sau đó app tự lưu lên Drive mỗi khi có thay đổi, mở trên máy khác sẽ tự tải về.</div>
+      <input id="syU" placeholder="https://script.google.com/macros/s/…/exec" value="${esc(sget(SK.url))}" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid #444;background:#11151d;color:#ddd">
+      <input id="syK" placeholder="Mã bí mật (ng-…)" value="${esc(sget(SK.key))}" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid #444;background:#11151d;color:#ddd;margin-top:8px">
+      <div id="syMsg" style="font-size:13px;margin-top:8px;opacity:.85">${sget(SK.at) ? "Lần lưu Drive gần nhất: " + new Date(+sget(SK.at)).toLocaleString("vi-VN") : "Chưa kết nối"}</div>
+      <button id="syGo" style="width:100%;padding:12px;border-radius:10px;border:0;background:#2e9e6b;color:#fff;font-weight:600;margin-top:8px">🔗 Kết nối & lưu lên Drive ngay</button>
+      <button id="syPull" style="width:100%;padding:10px;border-radius:10px;border:1px solid #555;background:none;color:#eee;margin-top:6px">⬇️ Tải dữ liệu từ Drive về máy này</button>
+      <button id="syX" style="width:100%;padding:10px;border-radius:10px;border:0;background:#333;color:#eee;margin-top:6px">Đóng</button></div></div>`;
+    document.body.appendChild(w); const $ = s => w.querySelector(s), msg = t => $("#syMsg").textContent = t;
+    $("#syX").onclick = () => w.remove(); $("#syBg").onclick = e => { if (e.target.id === "syBg") w.remove(); };
+    $("#syGo").onclick = async () => {
+      const u = $("#syU").value.trim(), k2 = $("#syK").value.trim();
+      if (!/^https:\/\/script\.google(usercontent)?\.com\//.test(u) || !k2) { msg("Địa chỉ hoặc mã chưa đúng"); return; }
+      localStorage.setItem(SK.url, u); localStorage.setItem(SK.key, k2); msg("⏳ Đang kiểm tra Drive…");
+      try { const r = await fetch(u + (u.includes("?") ? "&" : "?") + "key=" + encodeURIComponent(k2)); const j = await r.json(); if (!j.ok) { msg("❌ Mã bí mật không khớp với script"); return; }
+        if (j.data && j.data.money && !(get(KEYS.main, {}) || {}).money) { restore(j.data); location.reload(); return; }
+      } catch(e){ msg("❌ Không gọi được script – kiểm tra Deploy ‘Anyone’"); return; }
+      localStorage.setItem(SK.mt, String(Date.now())); const ok = await drivePush(true); msg(ok ? "✅ Đã lưu lên Drive lúc " + new Date().toLocaleTimeString("vi-VN") : "❌ Lưu thất bại");
+    };
+    $("#syPull").onclick = async () => { if (!confirm("Ghi đè dữ liệu trên máy bằng bản trên Drive?")) return; localStorage.setItem(SK.mt, "0"); localStorage.setItem(SK.hash, curHash()); sessionStorage.removeItem("ng_pulled"); await drivePull(); msg("Không có bản mới hơn trên Drive"); };
+  }
+  window.ngSync = syncPanel;
   window.offPanel = () => panel(false);
   window.nhoTheme = () => panel(false);
   document.addEventListener("DOMContentLoaded", () => {
@@ -5788,14 +5862,30 @@ function soFiltered(){
   }).sort((a,b) => b.t - a.t || (b.ct||0) - (a.ct||0));
 }
 function soBackupAge(){ try { const t = +localStorage.getItem(SO_BK) || 0; return t ? Math.floor((Date.now() - t) / DAY) : null; } catch(e){ return null; } }
+// ----- 🔐 Khóa chi tiết Sổ Đời (dùng chung mật khẩu Thu nợ) -----
+const soOpenOK = () => loanUnlocked && Date.now() - loanUnlocked < 5 * 60e3;
+function soUnlockAsk(then){
+  openModal(`<div style="text-align:center"><div style="font-size:40px">🔐</div><h2 style="margin:4px 0">Mở nhật ký chi tiết</h2><div class="sub">Dùng chung mật khẩu với mục Thu nợ</div>
+    <input id="suIn" type="password" inputmode="numeric" autocomplete="off" style="font-size:24px;text-align:center;margin-top:12px;letter-spacing:6px">
+    <button class="pri" id="suGo" style="width:100%;margin-top:10px">Mở</button></div>`, s => {
+    const inp = s.querySelector("#suIn"); setTimeout(() => inp.focus(), 50);
+    const go = async () => { if (await checkPass(inp.value)) { loanUnlocked = Date.now(); closeModal(); (then || renderSo)(); } else { inp.value = ""; inp.style.borderColor = "var(--warn)"; toast("Sai mật khẩu"); } };
+    s.querySelector("#suGo").onclick = go; inp.onkeydown = e => { if (e.key === "Enter") go(); };
+  });
+}
+document.addEventListener("click", e => {
+  const u = e.target.closest("[data-sounlock]"); if (u) { soUnlockAsk(); return; }
+  const l = e.target.closest("[data-solock]"); if (l) { loanUnlocked = 0; renderSo(); }
+});
 function soCard(e){
+  const open = soOpenOK();
   const links = soLinks(e).filter(l => !(e.people||[]).some(p => norm(p) === norm(l)));
   return `<div class="note" data-se="${e.id}"><div class="grow" style="min-width:0">
     <div class="row" style="gap:6px"><span class="meta">${soFmtDay(e.t)}</span>${e.star ? "⭐" : ""}</div>
     <div style="font-weight:700;margin-top:2px">${esc(e.title || "(không tiêu đề)")}</div>
     ${(e.people||[]).length || (e.tags||[]).length || links.length ? `<div class="row wrap" style="gap:4px;margin-top:4px">${(e.people||[]).map(p => `<span class="tag" data-gp="${esc(p)}" style="cursor:pointer">👤 ${esc(p)}</span>`).join("")}${links.map(p => `<span class="tag" data-gp="${esc(p)}" style="cursor:pointer;background:color-mix(in srgb,#9b5de5 16%,var(--card));color:#9b5de5">🔗 ${esc(p)}</span>`).join("")}${(e.tags||[]).map(t => `<span class="tag place">${esc(t)}</span>`).join("")}</div>` : ""}
-    ${e.text ? `<div style="margin-top:4px;white-space:pre-wrap;word-break:break-word;font-size:14.5px">${soRich(e.text)}</div>` : ""}
-    <div class="row" style="margin-top:6px"><button class="ghost sm" data-ed>✏️</button><button class="ghost sm" data-del>🗑</button></div>
+    ${e.text ? (open ? `<div style="margin-top:4px;white-space:pre-wrap;word-break:break-word;font-size:14.5px">${soRich(e.text)}</div>` : `<div class="sub" style="margin-top:4px;font-size:12.5px;cursor:pointer" data-sounlock>🔒 Chi tiết đã khóa – chạm để mở</div>`) : ""}
+    ${open ? `<div class="row" style="margin-top:6px"><button class="ghost sm" data-ed>✏️</button><button class="ghost sm" data-del>🗑</button></div>` : ""}
   </div></div>`;
 }
 function renderSo(){
@@ -5807,7 +5897,7 @@ function renderSo(){
   const pplChips = soForm.people.map(p => `<span class="chip on" data-rp="${esc(p)}" style="padding:5px 10px;font-size:13px">👤 ${esc(p)} ✕</span>`).join("");
   const pplSug = ppl.filter(x => !soForm.people.some(p => norm(p) === norm(x.name))).slice(0, 12).map(x => `<span class="chip" data-ap="${esc(x.name)}" style="padding:5px 10px;font-size:13px">+ ${esc(x.name)}</span>`).join("");
   let h = `<div class="card" style="background:linear-gradient(135deg,color-mix(in srgb,#9b5de5 14%,var(--card)),var(--card))">
-    <div class="row"><b class="grow" style="font-size:18px">📖 Sổ Đời</b><span class="sub">${soList.length} ghi chép · ${ppl.length} người</span></div>
+    <div class="row"><b class="grow" style="font-size:18px">📖 Sổ Đời</b>${soOpenOK() ? `<button class="ghost sm" data-solock>🔒 Khóa</button>` : `<button class="ghost sm" data-sounlock>🔐 Mở chi tiết</button>`}<span class="sub">${soList.length} ghi chép · ${ppl.length} người</span></div>
     <div class="sub" style="font-size:12.5px">Ghi lại người & sự việc trong đời bạn. Lưu trên tài khoản + xuất backup về máy / Drive / USB.</div>
   </div>
   ${age === null && soList.length ? `<div class="hint">💾 Chưa backup lần nào – bấm <b>⬇️ Xuất backup</b> bên dưới rồi lưu vào Drive/USB.</div>` : age !== null && age >= 7 && soList.length ? `<div class="hint">💾 Đã <b>${age} ngày</b> chưa backup Sổ Đời – nên xuất 1 bản mới.</div>` : ""}
@@ -5898,8 +5988,8 @@ function renderSo(){
   el.querySelectorAll("[data-se]").forEach(r => {
     const e = soList.find(x => x.id === r.dataset.se); if (!e) return;
     r.querySelectorAll("[data-gp],[data-wl]").forEach(t => t.onclick = ev => { ev.stopPropagation(); soPage = t.dataset.gp || t.dataset.wl; renderSo(); window.scrollTo(0, 0); });
-    r.querySelector("[data-ed]").onclick = () => { soForm = { id: e.id, day: isoDay(e.t), people: (e.people||[]).slice(), tags: (e.tags||[]).slice(), star: !!e.star }; renderSo(); $("#soForm").scrollIntoView({ behavior: "smooth", block: "start" }); };
-    r.querySelector("[data-del]").onclick = () => confirmBox("Xóa ghi chép này?", "Xóa", async () => { await soDel(e.id); renderSo(); toast("Đã xóa"); });
+    const edB = r.querySelector("[data-ed]"); if (edB) edB.onclick = () => { soForm = { id: e.id, day: isoDay(e.t), people: (e.people||[]).slice(), tags: (e.tags||[]).slice(), star: !!e.star }; renderSo(); $("#soForm").scrollIntoView({ behavior: "smooth", block: "start" }); };
+    const dlB = r.querySelector("[data-del]"); if (dlB) dlB.onclick = () => confirmBox("Xóa ghi chép này?", "Xóa", async () => { await soDel(e.id); renderSo(); toast("Đã xóa"); });
   });
   // ---- backup ----
   const ej = $("#soExJson"); if (ej) ej.onclick = () => soExport("json");
@@ -5917,6 +6007,7 @@ async function soSaveFile(name, text, mime){
   toast("Không xuất được – thử mở app trong Claude rồi bấm lại"); return false;
 }
 async function soExport(kind){
+  if (!soOpenOK()) { soUnlockAsk(() => soExport(kind)); return; }
   if (!soList.length) { toast("Chưa có ghi chép để xuất"); return; }
   const stamp = isoDay(Date.now()).replace(/-/g, "");
   let ok;
