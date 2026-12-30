@@ -634,6 +634,7 @@ html[data-theme="man"] #useBtn{background:rgba(255,255,255,.18);border-color:rgb
       const d = get(KEYS.main, null); if (!d || !d.money) throw new Error("nodata");
       const ids = new Set((d.money.tx || []).map(x => x.id)); (o.tx || []).forEach(x => { if (!ids.has(x.id)) d.money.tx.push(x); });
       d.cachedAt = Date.now(); localStorage.setItem(KEYS.main, JSON.stringify(d));
+      if (Array.isArray(o.orders) && d.sales) { d.sales.orders = d.sales.orders || []; const oid = new Set(d.sales.orders.map(x => x.id)); o.orders.forEach(x => { if (!oid.has(x.id)) d.sales.orders.push(x); }); localStorage.setItem(KEYS.main, JSON.stringify(d)); }
       const so = get(KEYS.so, []), sid = new Set(so.map(x => x.id)); (o.sodoi || []).forEach(x => { if (!sid.has(x.id)) so.push(x); });
       localStorage.setItem(KEYS.so, JSON.stringify(so)); return;
     }
