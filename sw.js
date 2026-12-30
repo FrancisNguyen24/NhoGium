@@ -1,15 +1,31 @@
-// Nhớ Giùm service worker – chạy offline, mở nhanh
-const CACHE = "nhogium-v9-20261230";
+// Nhớ Giùm service worker – ưu tiên bản mới khi có mạng, offline thì dùng bản đã lưu
+const CACHE = "nhogium-v10-20261230";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
-self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
-self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener("install", e => {
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()));
+});
+self.addEventListener("activate", e => {
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+});
 self.addEventListener("fetch", e => {
   const req = e.request; if (req.method !== "GET") return;
-  // mở từ cache ngay (nhanh), đồng thời tải bản mới về cho lần sau
-  e.respondWith(caches.open(CACHE).then(async c => {
-    const key = req.mode === "navigate" ? "./index.html" : req;
-    const hit = await c.match(key, { ignoreSearch: req.mode === "navigate" });
-    const net = fetch(req).then(r => { if (r && (r.ok || r.type === "opaque")) c.put(key, r.clone()); return r; }).catch(() => hit);
-    return hit || net;
-  }));
+  const url = new URL(req.url);
+  if (req.mode === "navigate" || (url.origin === location.origin && url.pathname.endsWith(".html"))) {
+    // trang chính: lấy bản mới trước (tối đa 4 giây), lỗi/offline thì dùng bản đã lưu
+    e.respondWith((async () => {
+      const c = await caches.open(CACHE);
+      try {
+        const net = await Promise.race([fetch(req, { cache: "no-store" }), new Promise((_, rj) => setTimeout(() => rj("timeout"), 4000))]);
+        if (net && net.ok) { e.waitUntil(c.put("./index.html", net.clone())); return net; }
+      } catch (err) {}
+      return (await c.match("./index.html")) || fetch(req);
+    })());
+    return;
+  }
+  e.respondWith((async () => {
+    const c = await caches.open(CACHE); const hit = await c.match(req);
+    const net = fetch(req).then(r => { if (r && (r.ok || r.type === "opaque")) return c.put(req, r.clone()).then(() => r); return r; }).catch(() => hit);
+    if (hit) { e.waitUntil(net); return hit; }
+    return net;
+  })());
 });

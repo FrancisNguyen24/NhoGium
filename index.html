@@ -596,7 +596,14 @@ html[data-theme="man"] #useBtn{background:rgba(255,255,255,.18);border-color:rgb
 
   // service worker + xin giữ bộ nhớ lâu dài
   if ("serviceWorker" in navigator && location.protocol === "https:") {
-    window.addEventListener("load", () => { navigator.serviceWorker.register("./sw.js").catch(() => {}); });
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).then(reg => {
+        const chk = () => { try { reg.update(); } catch(e){} };
+        chk(); document.addEventListener("visibilitychange", () => { if (!document.hidden) chk(); });
+      }).catch(() => {});
+      let reloaded = false;
+      navigator.serviceWorker.addEventListener("controllerchange", () => { if (reloaded) return; reloaded = true; location.reload(); });
+    });
   }
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch(e){}
 
