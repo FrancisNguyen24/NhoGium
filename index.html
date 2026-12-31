@@ -400,6 +400,16 @@ button.big{padding:14px;font-size:16px}
 .cy-tld{font-size:11.5px;font-weight:700;color:#7d8796;margin:10px 0 4px -16px;padding-left:16px;text-transform:uppercase;letter-spacing:.04em}
 .cy-tli{position:relative;display:flex;align-items:center;gap:7px;padding:8px 10px;margin:5px 0;border-radius:12px;background:var(--nb);box-shadow:3px 3px 8px #d3d9e0,-3px -3px 8px #fff;font-size:13.5px}
 .cy-tli .cy-dot{position:absolute;left:-16px;box-shadow:0 0 0 3px var(--nb)}.cy-tlic .ico{width:17px;height:17px}.cy-tli small{color:#7d8796}.cy-tlt{margin-left:auto}
+.ringwrap{background:#232323;color:#ddd;border-radius:24px;padding:16px 12px 14px;margin:10px -4px 12px;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.rg-h1{font-size:20px;font-weight:800;color:#eee;letter-spacing:.01em}.rg-sub{font-size:9.5px;color:#8a8a8a;letter-spacing:1.5px;margin-top:3px}
+.rg-sw{background:#2e2e2e;color:#ccc;border:1px solid #444;border-radius:999px;padding:6px 11px;font-size:12px}
+.rg-sec{font-size:11px;font-weight:700;letter-spacing:1.5px;color:#d8d2c4;margin:10px 4px 0;padding-bottom:6px;border-bottom:1px solid #4fb3b0}
+.rg-badges{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:10px}.rg-badges button{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:5px}
+.rg-badges span{width:52px;height:52px;border-radius:50%;border:2.3px solid;display:grid;place-items:center;font-size:12.5px;font-weight:700;color:#eee;background:#2a2a2a}.rg-badges small{font-size:9.5px;text-align:center;line-height:1.2}
+.rg-tl{position:relative;margin:8px 0 0 6px;padding-left:16px}.rg-tl:before{content:"";position:absolute;left:4px;top:6px;bottom:6px;width:2px;background:#3a3a3a}
+.rg-tl div{position:relative;display:flex;gap:10px;align-items:baseline;padding:5px 0;font-size:13px;color:#ddd}.rg-tl i{position:absolute;left:-16px;top:9px;width:9px;height:9px;border-radius:50%}.rg-tl small{color:#8a8a8a;font-size:11px;flex:none}
+.rg-more{margin-top:10px;width:100%;background:#2e2e2e;color:#e2c35b;border:1px solid #444;border-radius:12px;padding:9px;font-size:13px}
+#homeRest.ringon .hgrid,#homeRest.ringon .hcard:nth-of-type(n+3){display:none}
 .ico{width:1em;height:1em;display:inline-block;vertical-align:-.15em}
 .tabs button .ic .ico{width:23px;height:23px}
 .htile .hti .ico{width:19px;height:19px}.hquick .qi .ico{width:24px;height:24px}.moreb .mi .ico{width:28px;height:28px}
@@ -6377,6 +6387,79 @@ function cyEdit(id){
   });
 }
 
+// ===== ◎ TỔNG QUAN DẠNG TRÒN (trang Hôm nay) =====
+const RING_LS = "nhogium_homemode";
+const ringMode = () => { try { return localStorage.getItem(RING_LS) || "ring"; } catch(e){ return "ring"; } };
+function ringSVG(){
+  const cx = 195, cy = 215, now = Date.now(), s0 = startOfDay(now), d = new Date(now), m0 = new Date(d.getFullYear(), d.getMonth(), 1).getTime();
+  const P = (r, a) => [cx + r * Math.sin(a * Math.PI / 180), cy - r * Math.cos(a * Math.PI / 180)];
+  const arc = (r, a0, a1, col, w, cap = "round") => { const [x0, y0] = P(r, a0), [x1, y1] = P(r, a1); return `<path d="M${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 ${(a1 - a0) > 180 ? 1 : 0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="${cap}"/>`; };
+  const T = (x, y, s, sz = 9, col = "#cfcfcf", anc = "middle", wt = 400, ls = 0) => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="${sz}" fill="${col}" text-anchor="${anc}" font-weight="${wt}" letter-spacing="${ls}">${s}</text>`;
+  const C = { tien: "#e9a36b", viec: "#4fb3b0", chu: "#9bbd5a", do: "#e2c35b" };
+  const O = [];
+  // dữ liệu
+  let vi = 0, th = 0; try { vi = curBalance("vi"); th = curBalance("the"); } catch(e){}
+  const days = []; for (let i = 6; i >= 0; i--) { const a = s0 - i * DAY; days.push({ l: i ? WD[new Date(a).getDay()] : "Nay", v: spendIn(a, a + DAY) }); }
+  const due = state.reminders.filter(r => r.next <= now).length, td = todoPending(), pend = (sales.orders || []).filter(o => o.status !== "done" && o.status !== "cancel").length;
+  const nNew = (notes || []).filter(n => n.t > now - 7 * DAY && !n.done).length;
+  let CY = []; try { CY = cyItems().filter(x => x.ev.length).sort((a, b) => (a.left ?? 999) - (b.left ?? 999)).slice(0, 6); } catch(e){}
+  const pl = state.places || [], outN = pl.filter(p => p.out).length, fg = (state.forgets || []).slice(-1)[0];
+  // dải 4 múi + nhãn cong
+  const Q = [["tien", "TIỀN", 270, 360, "sale"], ["viec", "VIỆC", 0, 90, "rem"], ["chu", "CHU KỲ", 90, 180, "cyc"], ["do", "ĐỒ ĐẠC", 180, 270, "find"]];
+  Q.forEach(([k, lab, a0, a1, go], i) => {
+    O.push(arc(78, a0 + 2, a1 - 2, "#2e2e2e", 30, "butt"), arc(94, a0 + 2, a1 - 2, C[k], 2.4, "butt"));
+    const bot = (a0 + a1) / 2 > 90 && (a0 + a1) / 2 < 270, r = 75;
+    const [x0, y0] = P(r, bot ? a1 - 6 : a0 + 6), [x1, y1] = P(r, bot ? a0 + 6 : a1 - 6);
+    O.push(`<path id="rgl${i}" d="M${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 0 ${bot ? 0 : 1} ${x1.toFixed(1)} ${y1.toFixed(1)}" fill="none"/><text font-size="10.5" font-weight="700" fill="${C[k]}" letter-spacing="2"><textPath href="#rgl${i}" startOffset="50%" text-anchor="middle">${lab}</textPath></text>`);
+  });
+  // tâm
+  let ks = { st: 0, vt: "" }; try { const I = ksInfo(new Date()); ks = { st: I.st, vt: I.P.vt }; } catch(e){}
+  O.push(`<circle cx="${cx}" cy="${cy}" r="60" fill="#2b2b2b" stroke="#454545" stroke-width="1.5"/>`, T(cx, cy - 20, WD[d.getDay()] === "CN" ? "CHỦ NHẬT" : "THỨ " + ["", "HAI", "BA", "TƯ", "NĂM", "SÁU", "BẢY"][d.getDay()], 8, "#8f8f8f", "middle", 400, 2),
+    T(cx, cy + 6, `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}`, 25, "#ece6da", "middle", 800),
+    T(cx, cy + 22, `${"★".repeat(ks.st)}<tspan fill="#555">${"★".repeat(5 - ks.st)}</tspan>`, 10.5, "#e2c35b"), T(cx, cy + 35, esc(String(ks.vt).slice(0, 26)), 7.2, "#9a9a9a"));
+  // TIỀN: cột tỏa 7 ngày
+  const mx = Math.max(1, ...days.map(x => x.v));
+  days.forEach((x, j) => { const a = 280 + j * 11.5, L = 7 + x.v / mx * 46, [x0, y0] = P(102, a), [x1, y1] = P(102 + L, a), [xl, yl] = P(102 + L + 11, a);
+    O.push(`<line x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}" stroke="${j === 6 ? "#f3c99f" : C.tien}" stroke-width="6.5" stroke-linecap="round" opacity="${x.v ? 1 : .35}"/>`, T(xl, yl + 3, x.v ? fmtK(x.v).replace("đ", "") : "0", 7, "#b9a28c")); });
+  O.push(T(14, 22, "Ví", 8, "#b9a28c", "start"), T(14, 37, fmtK(vi), 14, "#f3c99f", "start", 800), T(14, 55, "Thẻ", 8, "#b9a28c", "start"), T(14, 70, fmtK(th), 14, "#f3c99f", "start", 800));
+  // VIỆC
+  const V = [["Nhắc tới giờ", due], ["Dặn dò", td], ["Đơn bánh chờ", pend], ["Ghi chú mới", nNew]], vm = Math.max(4, ...V.map(x => x[1]));
+  V.forEach(([lab, v], i) => { const r = 108 + i * 12; O.push(arc(r, 8, 82, "#2f2f2f", 7)); if (v) O.push(arc(r, 8, 8 + 74 * v / vm, C.viec, 7)); O.push(T(376, 18 + i * 13, `${lab} · <tspan font-weight="700" fill="#eee">${v}</tspan>`, 8.3, C.viec, "end")); });
+  // CHU KỲ
+  CY.forEach((it, i) => { const r = 106 + i * 10.5; O.push(arc(r, 98, 172, "#2f2f2f", 6.5));
+    if (it.target) O.push(arc(r, 98, 98 + 74 * Math.max(.04, Math.min(1, it.pct)), it.color, 6.5)); else { const [x, y] = P(r, 98); O.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.6" fill="${it.color}"/>`); }
+    O.push(T(376, 352 + i * 12, `${esc(it.name)} · ${it.since ?? "–"}/${it.target || "–"}n`, 8.2, it.color, "end")); });
+  // ĐỒ ĐẠC: ma trận chấm
+  let k = 0; const rows = [6, 7, 8, 9];
+  for (let ri = 0; ri < 4 && k < pl.length; ri++) { const r = 106 + ri * 12, n = rows[ri];
+    for (let j = 0; j < n && k < pl.length; j++, k++) { const p = pl[k], hot = !!p.out, [x, y] = P(r, 188 + j * (74 / (n - 1)));
+      O.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${hot ? 4.3 : 3.4}" fill="${hot ? C.do : "#5a5446"}"/>`); } }
+  O.push(T(14, 362, `${pl.length} món · ${outN} đang mang`, 8.3, C.do, "start", 600), T(14, 375, fg ? `Hay quên: ${esc(String(fg.what).slice(0, 18))}` : "", 7.8, "#a89c78", "start"));
+  O.push(`<circle cx="${cx}" cy="${cy}" r="165" fill="none" stroke="#333" stroke-dasharray="2 5"/>`);
+  // vùng chạm
+  Q.forEach(([k, , a0, a1, go]) => { const [x0, y0] = P(165, a0), [x1, y1] = P(165, a1); O.push(`<path data-rgo="${go}" d="M${cx} ${cy} L${x0.toFixed(1)} ${y0.toFixed(1)} A165 165 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)} Z" fill="transparent" style="cursor:pointer"/>`); });
+  return `<svg viewBox="0 0 390 392" width="100%" font-family="Avenir Next, -apple-system, Helvetica, Arial, sans-serif" style="display:block">${O.join("")}</svg>`;
+}
+function renderRing(host){
+  const now = Date.now(), s0 = startOfDay(now), d = new Date(now), m0 = new Date(d.getFullYear(), d.getMonth(), 1).getTime();
+  let spT = 0, spM = 0; try { spT = spendIn(s0, s0 + DAY); spM = spendIn(m0, now + 1); } catch(e){}
+  const pend = (sales.orders || []).filter(o => o.status !== "done" && o.status !== "cancel").length, due = state.reminders.filter(r => r.next <= now).length;
+  let CY = []; try { CY = cyItems(); } catch(e){}
+  const nx = CY.filter(x => x.next).sort((a, b) => a.left - b.left)[0];
+  const B = [[fmtK(spT).replace("đ", "") || "0", "Chi hôm nay", "#e9a36b", "sale"], [fmtK(spM).replace("đ", ""), "Chi tháng", "#e9a36b", "sale"], [String(pend), "Đơn chờ", "#4fb3b0", "sale"], [nx ? String(Math.max(0, nx.left)) : "–", nx ? "Ngày tới " + nx.name.replace("Bánh ", "") : "Chu kỳ", "#9bbd5a", "cyc"], [String(due), "Nhắc", "#4fb3b0", "rem"]];
+  const TL = []; CY.forEach(it => it.ev.forEach(e => TL.push({ t: e.t, s: it.name + (!it.priv && e.note ? " · " + e.note : ""), c: "#9bbd5a" })));
+  (money.tx || []).filter(x => (x.kind === "out" || x.kind === "in") && !["adj", "xfer"].includes(x.cat) && x.t <= now).slice(-40).forEach(x => TL.push({ t: x.t, s: `${esc(String(x.note || x.cat).slice(0, 26))} · ${fmtK(x.amt)}`, c: x.kind === "in" ? "#6fbf8f" : "#e9a36b" }));
+  TL.sort((a, b) => b.t - a.t);
+  host.innerHTML = `<div class="ringwrap"><div class="row" style="align-items:flex-start"><div class="grow"><div class="rg-h1">${["Chào buổi sáng","Chào buổi trưa","Chào buổi chiều","Chào buổi tối"][d.getHours() < 11 ? 0 : d.getHours() < 14 ? 1 : d.getHours() < 18 ? 2 : 3]}, Quân</div><div class="rg-sub">TỔNG QUAN · CHẠM VÀO MÚI ĐỂ MỞ</div></div><button class="rg-sw" data-rgmode>☰ Kiểu thẻ</button></div>
+    ${ringSVG()}
+    <div class="rg-sec">HÔM NAY</div><div class="rg-badges">${B.map(b => `<button data-rgo="${b[3]}"><span style="border-color:${b[2]}">${esc(b[0])}</span><small style="color:${b[2]}">${esc(b[1])}</small></button>`).join("")}</div>
+    <div class="rg-sec">GẦN ĐÂY</div><div class="rg-tl">${TL.slice(0, 7).map(x => `<div><i style="background:${x.c}"></i><small>${fmtDate ? (() => { const q = new Date(x.t); return `${String(q.getDate()).padStart(2, "0")}/${String(q.getMonth() + 1).padStart(2, "0")}`; })() : ""}</small><span>${esc(x.s)}</span></div>`).join("") || `<div class="sub">Chưa có hoạt động.</div>`}</div>
+    <button class="rg-more" data-hks>Cửu tinh hôm nay ›</button></div>`;
+  host.querySelectorAll("[data-rgo]").forEach(b => b.onclick = () => { const v = b.dataset.rgo; if (v === "sale") { moneyMode = "tc"; goView("sale"); } else goView(v); });
+  host.querySelector("[data-rgmode]").onclick = () => { try { localStorage.setItem(RING_LS, "card"); } catch(e){} renderHome(); };
+  host.querySelector("[data-hks]").onclick = () => { goView("res"); kyuseiView(new Date()); };
+}
+
 function openSoDoi(){ showMoreView("sodoi"); }
 // ----- 📖 Tự thêm vào Sổ Đời khi ghi nhanh ở màn hình chính -----
 // chế độ: smart (mặc định – khi có [[liên kết]], nhắc tên người đã có trong Sổ Đời, hoặc bắt đầu bằng "#đời") · all (mọi ghi chú) · off
@@ -6466,6 +6549,9 @@ function renderHome(){
     <div class="row wrap" style="gap:8px;margin-top:12px"><button class="hh-btn" data-hks>${ic("compass")} Xem chi tiết</button>${ctx ? `<button class="hh-btn alt" data-hctx="${ctx[0]}">${ctx[1]}</button>` : ""}</div></div>`;
   hero.querySelector("[data-hks]").onclick = () => { goView("res"); kyuseiView(new Date()); };
   const hc = hero.querySelector("[data-hctx]"); if (hc) hc.onclick = () => { const v = hc.dataset.hctx; if (v === "check") showMoreView("check"); else if (v === "arrive") arriveHome(); else { moneyMode = "tc"; goView("sale"); } };
+  const ringOn = ringMode() === "ring";
+  if (ringOn) renderRing(hero);
+  else { const sw = document.createElement("button"); sw.className = "hh-btn alt"; sw.textContent = "◎ Vòng tròn"; sw.style.marginLeft = "auto"; sw.onclick = () => { try { localStorage.setItem(RING_LS, "ring"); } catch(e){} renderHome(); }; const rw = hero.querySelector(".homehero .row.wrap"); if (rw) rw.appendChild(sw); }
   // số liệu
   const now = Date.now(), s0 = startOfDay(now), d = new Date(now), m0 = new Date(d.getFullYear(), d.getMonth(), 1).getTime();
   let vi = null, th = null, spToday = 0, spMonth = 0, spYest = 0;
@@ -6493,7 +6579,7 @@ function renderHome(){
       <div class="hbars">${days.map((x, i) => `<div class="hbar"><div class="hbv" style="height:${Math.max(4, Math.round(x.v / mx * 100))}%" title="${K(x.v)}"></div><span>${i === 6 ? "Nay" : x.l}</span></div>`).join("")}</div></div>
     <div class="hcard"><div class="row"><b class="grow hsec">${ic("note")} Ghi gần đây</b><button class="sm ghost" data-hq="note">Xem hết</button></div>
       ${notesR.map(n => `<div class="hnote">${n.done ? "✅" : n.type === "todo" ? "☐" : "📍"} ${esc(String(n.text || "").slice(0, 90))}<small>${fmtWhen(n.t)}</small></div>`).join("") || `<div class="sub">Chưa có ghi chú.</div>`}</div>`;
-  const R = $("#homeRest");
+  const R = $("#homeRest"); R.classList.toggle("ringon", ringOn);
   R.querySelectorAll("[data-ht]").forEach(b => b.onclick = () => { const v = b.dataset.ht; if (v === "wait") { if (due) goView("rem"); else if (td) goView("todo"); else { moneyMode = "ban"; goView("sale"); } } else { moneyMode = "tc"; goView("sale"); } });
   R.querySelectorAll("[data-hq]").forEach(b => b.onclick = () => { const v = b.dataset.hq; if (v === "use") openUseModal(); else goView(v); });
 }
