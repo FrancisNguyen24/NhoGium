@@ -370,6 +370,36 @@ button.big{padding:14px;font-size:16px}
 .hbar .hbv{width:70%;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,#7cc3bb,#3f8f97);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
 .hbar:nth-child(odd) .hbv{background:linear-gradient(180deg,#a9c9e6,#5d8fbd)}.hbar:last-child .hbv{background:linear-gradient(180deg,#b9b6e3,#6f6bb5)}
 .hbar span{font-size:11px;color:var(--mute)}
+.cyneu{--nb:#eceff3;--nh:6px 6px 14px #cfd5dd,-6px -6px 14px #ffffff;--ni:inset 4px 4px 9px #d2d8e0,inset -4px -4px 9px #ffffff;background:var(--nb);color:#2b3445;margin:6px -12px 0;padding:10px 14px 24px;border-radius:24px}
+.cy-head{display:flex;align-items:center;justify-content:space-between;padding:6px 2px 10px}
+.cy-dots{display:flex;gap:6px;margin-bottom:6px}.cy-dots i{width:10px;height:10px;border-radius:3px;background:#e8587f}.cy-dots i:nth-child(2){background:#f2a83b}.cy-dots i:nth-child(3){background:#2bbfa4}
+.cy-title{font-size:27px;font-weight:300;letter-spacing:-.01em}.cy-title b{font-weight:800}.cy-sub{font-size:12px;color:#7d8796}
+.cy-badge{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:800;box-shadow:var(--nh),inset 0 0 0 7px var(--nb),inset 2px 2px 8px #d2d8e0}
+.cy-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 12px}
+.cy-k{background:var(--nb);box-shadow:var(--nh);border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:2px}.cy-k b{font-size:22px}.cy-k small{font-size:11px;color:#7d8796}
+.cy-ki{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;color:#fff;box-shadow:2px 2px 6px #cdd3db}.cy-ki .ico{width:16px;height:16px}
+.cy-card{background:var(--nb);box-shadow:var(--nh);border-radius:20px;padding:14px;margin:0 0 14px}
+.cy-h{font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.cy-3{width:24px;height:6px;background:radial-gradient(circle,#e8587f 2.6px,transparent 3px) 0 0/8px 6px no-repeat,radial-gradient(circle,#f2a83b 2.6px,transparent 3px) 8px 0/8px 6px no-repeat,radial-gradient(circle,#2bbfa4 2.6px,transparent 3px) 16px 0/8px 6px no-repeat}
+.cy-rings{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cy-rc{background:var(--nb);box-shadow:var(--nh);border-radius:16px;padding:8px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;color:#2b3445;border:0}
+.cy-rc b{font-size:12px;line-height:1.2;text-align:center}.cy-rc small{font-size:10px;color:#7d8796;text-align:center;line-height:1.25}
+.cy-ring{width:64px;height:64px;filter:drop-shadow(2px 2px 3px #d0d6de)}
+.cy-gauges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.cy-gc{background:var(--nb);box-shadow:var(--nh);border-radius:16px;padding:8px 6px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.cy-gc small{font-size:11px;font-weight:700;line-height:1.2;min-height:26px}.cy-gc b{font-size:12.5px}.cy-gauge{width:100%;max-width:96px}
+.cy-row{display:flex;align-items:center;gap:8px;padding:8px 2px;border-top:1px solid #dde2e8;font-size:13.5px;margin-top:6px}.cy-row small{color:#7d8796}
+.cy-dot{width:9px;height:9px;border-radius:50%;flex:none}
+.cy-wks{display:flex;align-items:flex-end;gap:4px;height:130px;padding:8px;border-radius:14px;box-shadow:var(--ni)}
+.cy-wk{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;gap:4px}.cy-wk span{font-size:9px;color:#7d8796}
+.cy-wkb{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:2px}.cy-wkb i{width:5px;border-radius:4px}
+.cy-leg{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;font-size:11.5px;color:#5b6575}.cy-leg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.cy-chips{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px}.cy-chips .chip{white-space:nowrap;padding:5px 11px;font-size:12.5px;background:var(--nb);border:0;box-shadow:3px 3px 7px #d0d6de,-3px -3px 7px #fff}.cy-chips .chip.on{box-shadow:var(--ni);color:#3d8bd9}
+.cy-line{width:100%;border-radius:14px;box-shadow:var(--ni);padding:4px}
+.cy-quick{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.cy-quick button{background:var(--nb);box-shadow:var(--nh);border:0;border-radius:14px;padding:10px 4px;font-size:12px;font-weight:600;color:#2b3445;display:flex;flex-direction:column;align-items:center;gap:4px;-webkit-user-select:none;user-select:none}.cy-quick .ico{width:22px;height:22px}
+.cy-tl{position:relative;padding-left:16px}.cy-tl:before{content:"";position:absolute;left:4px;top:4px;bottom:4px;width:2px;border-radius:2px;background:#d6dce3}
+.cy-tld{font-size:11.5px;font-weight:700;color:#7d8796;margin:10px 0 4px -16px;padding-left:16px;text-transform:uppercase;letter-spacing:.04em}
+.cy-tli{position:relative;display:flex;align-items:center;gap:7px;padding:8px 10px;margin:5px 0;border-radius:12px;background:var(--nb);box-shadow:3px 3px 8px #d3d9e0,-3px -3px 8px #fff;font-size:13.5px}
+.cy-tli .cy-dot{position:absolute;left:-16px;box-shadow:0 0 0 3px var(--nb)}.cy-tlic .ico{width:17px;height:17px}.cy-tli small{color:#7d8796}.cy-tlt{margin-left:auto}
 .ico{width:1em;height:1em;display:inline-block;vertical-align:-.15em}
 .tabs button .ic .ico{width:23px;height:23px}
 .htile .hti .ico{width:19px;height:19px}.hquick .qi .ico{width:24px;height:24px}.moreb .mi .ico{width:28px;height:28px}
@@ -541,6 +571,7 @@ html[data-theme="neu"] button.ghost{background:#eceff3;border:0;box-shadow:3px 3
 
   <section class="view" id="v-asset"><div id="assetArea"></div></section>
   <section class="view" id="v-ct"><div id="ctArea"></div></section>
+  <section class="view" id="v-cyc"><div id="cycArea"></div></section>
 
   <!-- ===== GHI NHANH ===== -->
   <div id="banners">
@@ -698,7 +729,7 @@ html[data-theme="neu"] button.ghost{background:#eceff3;border:0;box-shadow:3px 3
   }
   function dump(){
     const d = get(KEYS.main, {});
-    return { app: "nhogium", kind: "backup", _t: Date.now(), state: d.state, sales: d.sales, money: d.money, research: d.research, notes: d.notes || [], sodoi: get(KEYS.so, []), loans: get(KEYS.loans, null), loanpics: get("nhogium_loanpics", {}), ct: get("nhogium_ct", []) };
+    return { app: "nhogium", kind: "backup", _t: Date.now(), state: d.state, sales: d.sales, money: d.money, research: d.research, notes: d.notes || [], sodoi: get(KEYS.so, []), loans: get(KEYS.loans, null), loanpics: get("nhogium_loanpics", {}), ct: get("nhogium_ct", []), cyc: get("nhogium_cyc", null) };
   }
   function restore(o){
     const putPics = p => { if (!p || typeof p !== "object") return; const m = get("nhogium_loanpics", {}); Object.assign(m, p);
@@ -711,6 +742,10 @@ html[data-theme="neu"] button.ghost{background:#eceff3;border:0;box-shadow:3px 3
       const so = get(KEYS.so, []), sid = new Set(so.map(x => x.id)); (o.sodoi || []).forEach(x => { if (!sid.has(x.id)) so.push(x); });
       localStorage.setItem(KEYS.so, JSON.stringify(so));
       if (Array.isArray(o.ct)) { const ct = get("nhogium_ct", []), cid = new Set(ct.map(x => x.id)); o.ct.forEach(x => { if (!cid.has(x.id)) ct.push(x); }); localStorage.setItem("nhogium_ct", JSON.stringify(ct)); }
+      if (o.cyc && Array.isArray(o.cyc.ev)) { const c = get("nhogium_cyc", null) || { items: [], ev: [] }; c.items = c.items || []; c.ev = c.ev || [];
+        if (!c.items.length && Array.isArray(o.cycDefault)) c.items = o.cycDefault;
+        const ii = new Set(c.items.map(x => x.id)); (o.cyc.items || []).forEach(x => { if (!ii.has(x.id)) c.items.push(x); });
+        const ei = new Set(c.ev.map(x => x.id)); o.cyc.ev.forEach(x => { if (!ei.has(x.id)) c.ev.push(x); }); localStorage.setItem("nhogium_cyc", JSON.stringify(c)); }
       return;
     }
     if (o && o.kind === "loans" && o.loans && Array.isArray(o.loans.list)) { localStorage.setItem(KEYS.loans, JSON.stringify(o.loans)); putPics(o.loanpics); return; }
@@ -718,6 +753,7 @@ html[data-theme="neu"] button.ghost{background:#eceff3;border:0;box-shadow:3px 3
     localStorage.setItem(KEYS.main, JSON.stringify({ state: o.state, sales: o.sales, money: o.money, research: o.research, notes: o.notes || [], cachedAt: Date.now() }));
     localStorage.setItem(KEYS.so, JSON.stringify(Array.isArray(o.sodoi) ? o.sodoi : []));
     if (Array.isArray(o.ct)) localStorage.setItem("nhogium_ct", JSON.stringify(o.ct));
+    if (o.cyc && Array.isArray(o.cyc.items)) localStorage.setItem("nhogium_cyc", JSON.stringify(o.cyc));
     if (o.loans) localStorage.setItem(KEYS.loans, JSON.stringify(o.loans));
     putPics(o.loanpics);
     localStorage.setItem(KEYS.last, String(o._t || Date.now()));
@@ -789,7 +825,7 @@ html[data-theme="neu"] button.ghost{background:#eceff3;border:0;box-shadow:3px 3
   const SK = { url: "nhogium_sync_url", key: "nhogium_sync_key", hash: "nhogium_sync_hash", at: "nhogium_sync_at", mt: "nhogium_local_mt" };
   const sget = k => localStorage.getItem(k) || "";
   const hashStr = s => { let h = 0; for (let i = 0; i < s.length; i += 7) h = (h * 31 + s.charCodeAt(i)) | 0; return s.length + ":" + h; };
-  const curHash = () => hashStr((localStorage.getItem(KEYS.main) || "") + (localStorage.getItem(KEYS.so) || "") + (localStorage.getItem(KEYS.loans) || "") + (localStorage.getItem("nhogium_ct") || "") + (localStorage.getItem("nhogium_loanpics") || "").length);
+  const curHash = () => hashStr((localStorage.getItem(KEYS.main) || "") + (localStorage.getItem(KEYS.so) || "") + (localStorage.getItem(KEYS.loans) || "") + (localStorage.getItem("nhogium_ct") || "") + (localStorage.getItem("nhogium_cyc") || "") + (localStorage.getItem("nhogium_loanpics") || "").length);
   let pushing = false, pushTimer = null;
   window.pwSyncState = "";
   async function drivePush(force){
@@ -894,6 +930,13 @@ const ICO = {
   target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
   save:'<path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/>',
   palette:'<path d="M12 3a9 9 0 100 18c1.2 0 1.8-.8 1.8-1.7 0-1.2-1-1.6-1-2.7 0-1 .8-1.6 1.8-1.6H17a4 4 0 004-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7" r="1.2"/>',
+  repeat:'<path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 014-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 01-4 4H4"/>',
+  scissors:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/>',
+  drop:'<path d="M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.5 6-11 6-11z"/>',
+  pill:'<rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-35 12 12)"/><path d="M9.5 8.3l5 6.9" transform="rotate(0)"/>',
+  moon:'<path d="M20 14.5A8 8 0 119.5 4a6.5 6.5 0 0010.5 10.5z"/>',
+  cake:'<path d="M4 21h16v-8H4z"/><path d="M4 16c2 1.5 4 1.5 5.3 0 1.4 1.5 4 1.5 5.4 0 1.3 1.5 3.3 1.5 5.3 0"/><path d="M12 13V9M12 6.5a1.2 1.2 0 01-1.2-1.2C10.8 4.4 12 3 12 3s1.2 1.4 1.2 2.3A1.2 1.2 0 0112 6.5z"/>',
+  star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
   lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>'
 };
 const ic = (n, cls) => `<svg class="ico${cls ? " " + cls : ""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[n] || ""}</svg>`;
@@ -4580,13 +4623,13 @@ function showMoreView(v){
   document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x.dataset.v === "more"));
   document.querySelectorAll(".view").forEach(el => el.classList.toggle("on", el.id === "v-" + v));
   $("#banners").style.display = "none";
-  if (v === "check") renderCheck(); if (v === "todo") renderTodo(); if (v === "rem") renderRem(); if (v === "sodoi") renderSo(); if (v === "res") renderResearch(); if (v === "asset") renderAsset(); if (v === "ct") renderCt();
+  if (v === "check") renderCheck(); if (v === "todo") renderTodo(); if (v === "rem") renderRem(); if (v === "sodoi") renderSo(); if (v === "res") renderResearch(); if (v === "asset") renderAsset(); if (v === "ct") renderCt(); if (v === "cyc") renderCyc();
   window.scrollTo(0, 0);
 }
 function openMore(){
   const tb = $("#todoBadge"), rb = $("#remBadge");
   openModal(`<h2 style="margin-top:0">⋯ Khác</h2><div class="moregrid">
-    ${[["check","check","Mang đồ","Checklist trước khi đi"],["todo","list","Dặn dò", tb && !tb.hidden ? `còn ${tb.textContent} việc` : "Vợ dặn, đi chợ…"],["rem","clock","Nhắc", rb && !rb.hidden ? `${rb.textContent} việc tới giờ` : "Lịch nhắc định kỳ"],["asset","gem","Tổng quan","Tài sản · dòng tiền"],["res","bulb","Tìm hiểu","Nghiên cứu · Cửu tinh"],["sodoi","book","Sổ Đời","Người & sự việc · backup"],["ct","sprout","Cải thiện","Riêng tư · có khóa"]].map(([v, icn, n, s]) => `<button class="moreb" data-mv="${v}"><span class="mi">${ic(icn)}</span><b>${n}</b><small>${esc(s)}</small></button>`).join("")}
+    ${[["check","check","Mang đồ","Checklist trước khi đi"],["todo","list","Dặn dò", tb && !tb.hidden ? `còn ${tb.textContent} việc` : "Vợ dặn, đi chợ…"],["rem","clock","Nhắc", rb && !rb.hidden ? `${rb.textContent} việc tới giờ` : "Lịch nhắc định kỳ"],["asset","gem","Tổng quan","Tài sản · dòng tiền"],["res","bulb","Tìm hiểu","Nghiên cứu · Cửu tinh"],["sodoi","book","Sổ Đời","Người & sự việc · backup"],["cyc","repeat","Chu kỳ","Việc lặp lại · timeline"],["ct","sprout","Cải thiện","Riêng tư · có khóa"]].map(([v, icn, n, s]) => `<button class="moreb" data-mv="${v}"><span class="mi">${ic(icn)}</span><b>${n}</b><small>${esc(s)}</small></button>`).join("")}
     <button class="moreb" data-stat><span class="mi">${ic("chart")}</span><b>Xu hướng</b><small>Thống kê quên đồ</small></button>${window.pwBackupInfo ? `<button class="moreb" data-pwbk><span class="mi">${ic("save")}</span><b>Sao lưu</b><small>${esc(pwBackupInfo())}</small></button><button class="moreb" data-pwbk><span class="mi">${ic("palette")}</span><b>Giao diện</b><small>15 giao diện · Navy, Mềm…</small></button>` : ""}</div>
     <div class="lbl">⏰ Menu tự mở theo giờ</div><div class="sub" style="font-size:12.5px">6h–7h: Hôm nay + kiểm tra đồ trước khi đi · 7h–7h30: Tiền (cà phê) · 16h30–19h: chuẩn bị về + Tiền · sau 19h: Hôm nay + về nhà lấy đồ</div>`, s => {
     s.querySelectorAll("[data-mv]").forEach(b => b.onclick = () => { closeModal(); showMoreView(b.dataset.mv); });
@@ -6209,6 +6252,131 @@ function renderCt(){
   A.querySelectorAll("[data-cd]").forEach(b => b.onclick = () => { if (!confirm("Xóa lần này?")) return; ctSet(ctGet().filter(x => x.id !== b.dataset.cd)); renderCt(); });
 }
 
+// ===== 🔁 CHU KỲ · việc lặp lại + timeline (localStorage "nhogium_cyc") =====
+const CY_LS = "nhogium_cyc";
+const CY_COL = ["#e0526f","#ea8f25","#1fa88f","#3d8bd9","#7b5fe0","#e06fb0","#2bb3c9","#8aa43a"];
+const CY_ICONS = ["repeat","scissors","drop","pill","moon","cake","star","home","bag","wallet","book","sprout"];
+const cyDef = () => ({ items: [
+  { id: "cg", name: "CG", icon: "moon", col: 4, every: 0, priv: true, src: "ct" },
+  { id: "toc_ba", name: "Cắt tóc cho ba", icon: "scissors", col: 3, every: 30 },
+  { id: "goi", name: "Gội đầu", icon: "drop", col: 6, every: 0 },
+  { id: "dtht", name: "Đông trùng hạ thảo", icon: "pill", col: 2, every: 75 }
+], ev: [] });
+const cyGet = () => { try { const o = JSON.parse(localStorage.getItem(CY_LS) || "null"); if (o && Array.isArray(o.items)) { o.ev = o.ev || []; return o; } } catch(e){} return cyDef(); };
+const cySet = o => { localStorage.setItem(CY_LS, JSON.stringify(o)); try { localStorage.setItem("nhogium_local_mt", String(Date.now())); } catch(e){} };
+const cyD0 = t => { const d = new Date(t); d.setHours(0,0,0,0); return d.getTime(); };
+const cyDays = (a, b) => Math.round((cyD0(b) - cyD0(a)) / 864e5);
+const cyDM = t => { const d = new Date(t); return `${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")}`; };
+let cySel = null, cyAll = false;
+function cyItems(){
+  const C = cyGet(), out = [];
+  C.items.forEach(it => {
+    let ev;
+    if (it.src === "ct") ev = (typeof ctGet === "function" ? ctGet() : []).map(x => ({ id: x.id, t: x.t, ro: "ct" }));
+    else ev = C.ev.filter(e => e.item === it.id).map(e => ({ id: e.id, t: e.t, note: e.note }));
+    out.push(Object.assign({}, it, { ev }));
+  });
+  try { (sales.customers || []).forEach((c, i) => {
+    const ev = (sales.orders || []).filter(o => o.cust === c.id && o.status !== "cancel").map(o => ({ id: o.id, t: o.tDeliver || o.tPick || o.tOrder, ro: "order", note: `${o.qty} cây` })).filter(e => e.t);
+    if (ev.length) out.push({ id: "b_" + c.id, name: "Bánh " + c.name, icon: "cake", col: (i + 1) % CY_COL.length, every: 0, src: "order", ev });
+  }); } catch(e){}
+  out.forEach(it => {
+    it.ev.sort((a, b) => a.t - b.t);
+    const ds = []; for (let i = 1; i < it.ev.length; i++) { const g = cyDays(it.ev[i-1].t, it.ev[i].t); if (g > 0) ds.push(g); }
+    it.gaps = ds; const rec = ds.slice(-6);
+    it.avg = rec.length ? rec.reduce((s, x) => s + x, 0) / rec.length : 0;
+    it.target = it.every || Math.round(it.avg) || 0;
+    it.last = it.ev.length ? it.ev[it.ev.length - 1].t : null;
+    it.since = it.last ? cyDays(it.last, Date.now()) : null;
+    it.next = it.last && it.target ? cyD0(it.last) + it.target * 864e5 : null;
+    it.left = it.next ? cyDays(Date.now(), it.next) : null;
+    it.pct = it.target && it.since != null ? Math.min(1.25, it.since / it.target) : 0;
+    it.color = CY_COL[it.col % CY_COL.length];
+  });
+  return out;
+}
+const cyRing = (it) => { const r = 27, c = 2 * Math.PI * r, p = Math.min(1, it.pct || 0);
+  return `<svg viewBox="0 0 70 70" class="cy-ring"><circle cx="35" cy="35" r="${r}" fill="none" stroke="#dfe4ea" stroke-width="7"/><circle cx="35" cy="35" r="${r}" fill="none" stroke="${it.color}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(c*p).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 35 35)"/>
+  <text x="35" y="34" text-anchor="middle" font-size="15" font-weight="700" fill="#2b3445">${it.since == null ? "–" : it.since}</text><text x="35" y="46" text-anchor="middle" font-size="8.5" fill="#7d8796">${it.since == null ? "chưa có" : "ngày"}</text></svg>`; };
+const cyGauge = (it) => { const p = Math.max(0, Math.min(1, it.pct || 0)), a = Math.PI * (1 - p), x = 50 + 34 * Math.cos(a), y = 52 - 34 * Math.sin(a);
+  return `<svg viewBox="0 0 100 62" class="cy-gauge"><path d="M12 52 A38 38 0 0 1 88 52" fill="none" stroke="#dfe4ea" stroke-width="11" stroke-linecap="round"/><path d="M12 52 A38 38 0 0 1 88 52" fill="none" stroke="${it.color}" stroke-width="11" stroke-linecap="round" pathLength="100" stroke-dasharray="${(p*100).toFixed(1)} 100"/><line x1="50" y1="52" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#2b3445" stroke-width="2.6" stroke-linecap="round"/><circle cx="50" cy="52" r="4.5" fill="#2b3445"/></svg>`; };
+function renderCyc(){
+  const A = $("#cycArea"); if (!A) return;
+  const I = cyItems(), now = new Date();
+  if (!cySel || !I.some(x => x.id === cySel)) cySel = (I.find(x => x.gaps.length) || I[0] || {}).id;
+  const due = I.filter(x => x.next).sort((a, b) => a.left - b.left);
+  const nTotal = I.reduce((s, x) => s + x.ev.length, 0), m0 = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+  const nMonth = I.reduce((s, x) => s + x.ev.filter(e => e.t >= m0).length, 0), overdue = due.filter(x => x.left < 0).length;
+  // tuần
+  const w0 = cyD0(Date.now()) - ((now.getDay() + 6) % 7) * 864e5, W = [];
+  for (let i = 7; i >= 0; i--) { const a = w0 - i * 7 * 864e5; W.push({ a, l: cyDM(a), c: I.map(it => it.ev.filter(e => e.t >= a && e.t < a + 7 * 864e5).length) }); }
+  const top = I.map((it, k) => [k, it.ev.length]).sort((a, b) => b[1] - a[1]).slice(0, 4).map(x => x[0]);
+  const wMax = Math.max(1, ...W.map(w => Math.max(...top.map(k => w.c[k]))));
+  const wBars = W.map(w => `<div class="cy-wk"><div class="cy-wkb">${top.map(k => `<i style="height:${Math.max(w.c[k] ? 6 : 0, w.c[k] / wMax * 100)}%;background:linear-gradient(180deg,${I[k].color}88,${I[k].color})"></i>`).join("")}</div><span>${w.l}</span></div>`).join("");
+  // line khoảng cách
+  const S = I.find(x => x.id === cySel), g = S ? S.gaps.slice(-10) : [];
+  let line = `<div class="sub" style="padding:24px 0;text-align:center">Cần ít nhất 2 lần để vẽ</div>`;
+  if (g.length) { const mx = Math.max(...g, S.target || 0) * 1.15, Wd = 300, H = 110, px = i => 14 + (g.length === 1 ? (Wd - 28) / 2 : i * (Wd - 28) / (g.length - 1)), py = v => H - 12 - v / mx * (H - 26);
+    const pts = g.map((v, i) => `${px(i).toFixed(1)},${py(v).toFixed(1)}`).join(" ");
+    line = `<svg viewBox="0 0 ${Wd} ${H}" class="cy-line">${S.target ? `<line x1="8" x2="${Wd-8}" y1="${py(S.target)}" y2="${py(S.target)}" stroke="#b8c0cb" stroke-dasharray="4 4"/><text x="${Wd-8}" y="${py(S.target)-4}" text-anchor="end" font-size="9" fill="#7d8796">mục tiêu ${S.target}n</text>` : ""}
+      <polygon points="${px(0)},${H-12} ${pts} ${px(g.length-1)},${H-12}" fill="${S.color}22"/><polyline points="${pts}" fill="none" stroke="${S.color}" stroke-width="2.4" stroke-linejoin="round"/>
+      ${g.map((v, i) => `<circle cx="${px(i)}" cy="${py(v)}" r="3.6" fill="#fff" stroke="${S.color}" stroke-width="2"/><text x="${px(i)}" y="${py(v)-8}" text-anchor="middle" font-size="9.5" fill="#2b3445">${v}</text>`).join("")}</svg>`; }
+  // timeline
+  const TL = []; I.forEach(it => it.ev.forEach(e => TL.push({ it, e })));
+  TL.sort((a, b) => b.e.t - a.e.t); const tl = cyAll ? TL.slice(0, 120) : TL.slice(0, 14);
+  let lastDay = ""; const tlH = tl.map(({ it, e }) => { const dl = cyDM(e.t), d = new Date(e.t), wd = WD[d.getDay()], head = dl !== lastDay ? `<div class="cy-tld">${wd} · ${dl}</div>` : ""; lastDay = dl;
+    return `${head}<div class="cy-tli" ${!e.ro ? `data-cydel="${e.id}"` : ""}><span class="cy-dot" style="background:${it.color}"></span><span class="cy-tlic" style="color:${it.color}">${ic(it.icon || "repeat")}</span><b>${esc(it.name)}</b>${!it.priv && e.note ? `<small> · ${esc(e.note)}</small>` : ""}<small class="cy-tlt">${d.getHours() || d.getMinutes() ? `${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}` : ""}</small></div>`; }).join("");
+  A.innerHTML = `<div class="cyneu">
+  <div class="cy-head"><div><div class="cy-dots"><i></i><i></i><i></i></div><div class="cy-title">Chu kỳ <b>Dashboard</b></div><div class="cy-sub">Việc lặp lại · nhịp · timeline</div></div><div class="cy-badge">${now.getDate()}</div></div>
+  <div class="cy-kpis"><div class="cy-k"><span class="cy-ki" style="background:linear-gradient(135deg,#f06e94,#e0526f)">${ic("repeat")}</span><b>${nTotal}</b><small>tổng lần</small></div><div class="cy-k"><span class="cy-ki" style="background:linear-gradient(135deg,#f6b65a,#ea8f25)">${ic("chart")}</span><b>${nMonth}</b><small>tháng này</small></div><div class="cy-k"><span class="cy-ki" style="background:linear-gradient(135deg,#3fd1b6,#1fa88f)">${ic("clock")}</span><b>${overdue}</b><small>quá hạn</small></div></div>
+  <div class="cy-card"><div class="cy-h">Nhịp hiện tại<i class="cy-3"></i></div><div class="cy-rings">${I.map(it => `<button class="cy-rc" data-cysel="${it.id}">${cyRing(it)}<b style="color:${it.color}">${esc(it.name)}</b><small>${it.target ? `TB ${it.avg ? Math.round(it.avg * 10) / 10 : it.target}n · ${it.left == null ? "" : it.left < 0 ? `trễ ${-it.left}n` : it.left === 0 ? "hôm nay" : `còn ${it.left}n`}` : it.ev.length ? `${it.ev.length} lần` : "chưa ghi"}</small></button>`).join("")}</div></div>
+  ${due.length ? `<div class="cy-card"><div class="cy-h">Sắp tới<i class="cy-3"></i></div><div class="cy-gauges">${due.slice(0, 3).map(it => `<div class="cy-gc"><small>${esc(it.name)}</small>${cyGauge(it)}<b>${it.left < 0 ? `Trễ ${-it.left} ngày` : it.left === 0 ? "Hôm nay" : `${cyDM(it.next)}`}</b></div>`).join("")}</div>
+    ${due.slice(3).map(it => `<div class="cy-row"><span class="cy-dot" style="background:${it.color}"></span><span class="grow">${esc(it.name)}</span><small>${it.left < 0 ? `trễ ${-it.left}n` : `${cyDM(it.next)} · còn ${it.left}n`}</small></div>`).join("")}</div>` : ""}
+  <div class="cy-card"><div class="cy-h">Số lần mỗi tuần<i class="cy-3"></i></div><div class="cy-wks">${wBars}</div><div class="cy-leg">${top.map(k => `<span><i style="background:${I[k].color}"></i>${esc(I[k].name)}</span>`).join("")}</div></div>
+  <div class="cy-card"><div class="cy-h">Khoảng cách giữa các lần<i class="cy-3"></i></div><div class="cy-chips">${I.filter(x => x.ev.length).map(it => `<span class="chip ${it.id === cySel ? "on" : ""}" data-cysel="${it.id}">${esc(it.name)}</span>`).join("")}</div>${line}</div>
+  <div class="cy-card"><div class="row"><div class="cy-h grow">Ghi nhanh<i class="cy-3"></i></div><button class="ghost sm" id="cyAdd">＋ Việc mới</button></div><div class="cy-quick">${I.filter(x => x.src !== "order").map(it => `<button data-cylog="${it.id}"><span style="color:${it.color}">${ic(it.icon || "repeat")}</span>${esc(it.name)}</button>`).join("")}</div><div class="sub" style="font-size:11.5px;margin-top:6px">Đơn bánh tự lấy từ mục Tiền → Bán. Nhấn giữ một việc để sửa.</div></div>
+  <div class="cy-card"><div class="cy-h">Timeline<i class="cy-3"></i></div><div class="cy-tl">${tlH || `<div class="sub">Chưa có sự kiện.</div>`}</div>${TL.length > 14 ? `<button class="ghost sm" id="cyMore" style="width:100%;margin-top:8px">${cyAll ? "Thu gọn" : `Xem thêm (${TL.length})`}</button>` : ""}</div>
+  </div>`;
+  A.querySelectorAll("[data-cysel]").forEach(b => b.onclick = () => { cySel = b.dataset.cysel; renderCyc(); });
+  A.querySelectorAll("[data-cylog]").forEach(b => { let tm; b.onclick = () => cyLog(b.dataset.cylog); b.oncontextmenu = e => { e.preventDefault(); cyEdit(b.dataset.cylog); };
+    b.ontouchstart = () => { tm = setTimeout(() => { tm = "x"; cyEdit(b.dataset.cylog); }, 600); }; b.ontouchend = e => { if (tm === "x") e.preventDefault(); else clearTimeout(tm); }; });
+  A.querySelectorAll("[data-cydel]").forEach(b => b.onclick = () => { if (!confirm("Xóa lần này khỏi timeline?")) return; const C = cyGet(); C.ev = C.ev.filter(e => e.id !== b.dataset.cydel); cySet(C); renderCyc(); });
+  const mb = $("#cyMore"); if (mb) mb.onclick = () => { cyAll = !cyAll; renderCyc(); };
+  $("#cyAdd").onclick = () => cyEdit(null);
+}
+function cyLog(id){
+  const C = cyGet(), it = C.items.find(x => x.id === id); if (!it) return;
+  const d = new Date(), iso = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`, hm = `${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;
+  openModal(`<h2 style="margin-top:0">Ghi: ${esc(it.name)}</h2><div class="row" style="gap:8px"><input type="date" id="cyD" value="${iso}" class="grow"><input type="time" id="cyT" value="${hm}" style="width:auto"></div>
+    ${it.priv ? `<div class="sub" style="margin-top:8px;font-size:12px">Chỉ lưu ngày giờ. Chi tiết ghi trong 🌱 Cải thiện (có khóa).</div>` : `<input id="cyN" placeholder="Ghi chú (tùy chọn)" style="margin-top:8px">`}
+    <button class="pri" id="cyOk" style="width:100%;margin-top:10px">Lưu</button>`, s => {
+    s.querySelector("#cyOk").onclick = () => {
+      const t = new Date(`${s.querySelector("#cyD").value}T${s.querySelector("#cyT").value || "12:00"}:00`).getTime() || Date.now();
+      if (it.src === "ct") { const a = ctGet(); a.push({ id: "ct" + Date.now().toString(36), t, min: 0, sup: false, score: 0, mood: "", note: "" }); ctSet(a); }
+      else { const n = s.querySelector("#cyN"); C.ev.push({ id: "cy" + Date.now().toString(36), item: id, t, note: n ? n.value.trim() : "" }); cySet(C); }
+      closeModal(); toast("Đã ghi"); renderCyc();
+    };
+  });
+}
+function cyEdit(id){
+  const C = cyGet(), it = id ? C.items.find(x => x.id === id) : { id: "c" + Date.now().toString(36), name: "", icon: "repeat", col: C.items.length % CY_COL.length, every: 0 };
+  if (!it) return; const f = Object.assign({}, it);
+  const draw = s => { s.querySelector("#cyIcons").innerHTML = CY_ICONS.map(n => `<span class="chip ${f.icon === n ? "on" : ""}" data-ci="${n}" style="padding:7px 9px;font-size:18px">${ic(n)}</span>`).join("");
+    s.querySelector("#cyCols").innerHTML = CY_COL.map((c, i) => `<span data-cc="${i}" style="width:30px;height:30px;border-radius:50%;background:${c};display:inline-block;border:3px solid ${f.col === i ? "#2b3445" : "transparent"}"></span>`).join("");
+    s.querySelectorAll("[data-ci]").forEach(b => b.onclick = () => { f.icon = b.dataset.ci; draw(s); });
+    s.querySelectorAll("[data-cc]").forEach(b => b.onclick = () => { f.col = +b.dataset.cc; draw(s); }); };
+  openModal(`<h2 style="margin-top:0">${id ? "Sửa việc" : "Việc lặp lại mới"}</h2>
+    <input id="cyName" placeholder="Tên (vd: Thay dầu xe, Cắt tóc…)" value="${esc(f.name)}"><div class="sub" style="margin-top:4px;font-size:12px">Muốn kín đáo thì đặt tên viết tắt.</div>
+    <div class="row" style="gap:8px;margin-top:8px"><span class="grow">Mục tiêu mỗi</span><input id="cyEv" type="number" inputmode="numeric" value="${f.every || ""}" placeholder="tự tính" style="width:90px"><span>ngày</span></div>
+    <div class="row wrap" id="cyIcons" style="gap:6px;margin-top:10px"></div><div class="row wrap" id="cyCols" style="gap:8px;margin-top:10px"></div>
+    <div class="row" style="gap:6px;margin-top:12px"><button class="pri grow" id="cySv">Lưu</button>${id && !it.src ? `<button class="ghost" id="cyRm">🗑</button>` : ""}</div>`, s => {
+    draw(s);
+    s.querySelector("#cySv").onclick = () => { f.name = s.querySelector("#cyName").value.trim(); if (!f.name) { toast("Nhập tên"); return; } f.every = Math.max(0, +s.querySelector("#cyEv").value || 0);
+      const i = C.items.findIndex(x => x.id === f.id); if (i >= 0) C.items[i] = f; else C.items.push(f); cySet(C); closeModal(); renderCyc(); };
+    const rm = s.querySelector("#cyRm"); if (rm) rm.onclick = () => { if (!confirm("Xóa việc này và các lần đã ghi?")) return; C.items = C.items.filter(x => x.id !== f.id); C.ev = C.ev.filter(e => e.item !== f.id); cySet(C); closeModal(); renderCyc(); };
+  });
+}
+
 function openSoDoi(){ showMoreView("sodoi"); }
 // ----- 📖 Tự thêm vào Sổ Đời khi ghi nhanh ở màn hình chính -----
 // chế độ: smart (mặc định – khi có [[liên kết]], nhắc tên người đã có trong Sổ Đời, hoặc bắt đầu bằng "#đời") · all (mọi ghi chú) · off
@@ -6320,7 +6488,7 @@ function renderHome(){
   const pv = { t1: (vi || 0) / tot, t2: (th || 0) / tot, t3: Math.min(1, spToday / (avgDay * 2)), t4: Math.min(1, waits / 8) };
   $("#homeRest").innerHTML = `<div class="hgrid">${tiles.map(t => `<button class="htile ${t[0]}" data-ht="${t[5]}"><span class="hti">${t[1]}</span><span class="htl">${t[2]}</span><b class="htv">${t[3]}</b><small>${esc(t[4])}</small><i class="hprog"><i style="width:${Math.round(Math.max(.04, pv[t[0]] || 0) * 100)}%"></i></i></button>`).join("")}</div>
     <div class="hcard"><div class="row"><b class="grow hsec">${ic("bolt")} Lối tắt</b></div><div class="hquick">
-      ${[["check","check","Mang đồ"],["use","hand","Đang dùng"],["rem","clock","Nhắc"],["todo","list","Dặn dò"],["sodoi","book","Sổ Đời"],["asset","gem","Tổng quan"]].map(q => `<button data-hq="${q[0]}"><span class="qi">${ic(q[1])}</span>${q[2]}</button>`).join("")}</div></div>
+      ${[["check","check","Mang đồ"],["use","hand","Đang dùng"],["rem","clock","Nhắc"],["cyc","repeat","Chu kỳ"],["sodoi","book","Sổ Đời"],["asset","gem","Tổng quan"]].map(q => `<button data-hq="${q[0]}"><span class="qi">${ic(q[1])}</span>${q[2]}</button>`).join("")}</div></div>
     <div class="hcard"><div class="row"><b class="grow hsec">${ic("chart")} Chi 7 ngày</b><small class="sub">hôm qua ${K(spYest)}</small></div>
       <div class="hbars">${days.map((x, i) => `<div class="hbar"><div class="hbv" style="height:${Math.max(4, Math.round(x.v / mx * 100))}%" title="${K(x.v)}"></div><span>${i === 6 ? "Nay" : x.l}</span></div>`).join("")}</div></div>
     <div class="hcard"><div class="row"><b class="grow hsec">${ic("note")} Ghi gần đây</b><button class="sm ghost" data-hq="note">Xem hết</button></div>
