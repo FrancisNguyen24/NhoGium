@@ -440,6 +440,27 @@ html[data-theme="bx"] .cyneu,html[data-theme="bxs"] .cyneu{--nb:var(--card);--nh
 html[data-theme="bx"] .cy-card,html[data-theme="bx"] .cy-k,html[data-theme="bx"] .cy-rc,html[data-theme="bx"] .cy-gc,html[data-theme="bx"] .cy-quick button,html[data-theme="bx"] .cy-tli,html[data-theme="bxs"] .cy-card,html[data-theme="bxs"] .cy-k,html[data-theme="bxs"] .cy-rc,html[data-theme="bxs"] .cy-gc,html[data-theme="bxs"] .cy-quick button,html[data-theme="bxs"] .cy-tli{border:1px solid var(--line);color:var(--ink)}
 html[data-theme="bx"] .cy-rc b,html[data-theme="bx"] .cy-ring text{fill:var(--ink)}
 html[data-theme="bx"] .cy-wks,html[data-theme="bx"] .cy-line,html[data-theme="bxs"] .cy-wks,html[data-theme="bxs"] .cy-line{border:1px solid var(--line)}
+#v-home{overflow-x:hidden;overflow-x:clip}
+.tl-flt{display:flex;gap:6px;overflow-x:auto;margin:10px 0 4px;scrollbar-width:none}.tl-flt::-webkit-scrollbar{display:none}
+.tl-flt span{flex:none;font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid var(--c);color:var(--c);user-select:none}.tl-flt span.off{opacity:.3;border-style:dashed}
+.tl-main{position:relative;padding:6px 0 30px;margin:0 -4px}
+.tl-main:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--line)}
+.tl-sec{position:relative;text-align:center;margin:22px 0 12px;z-index:2}.tl-sec b{display:inline-block;font-size:10.5px;letter-spacing:.16em;padding:5px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--mute)}
+.tl-ev{position:relative;width:50%;padding:0 16px 0 6px;margin:0 0 14px;opacity:0;transform:translateX(-60px) rotate(-6deg) scale(.86);transition:transform .7s cubic-bezier(.2,.9,.25,1.2),opacity .5s}
+.tl-ev.r{margin-left:50%;padding:0 6px 0 16px;transform:translateX(60px) rotate(6deg) scale(.86)}
+.tl-ev.in{opacity:1;transform:none}.tl-ev.past.in{opacity:.6}
+.tl-ev:after{content:"";position:absolute;top:16px;right:-6px;width:11px;height:11px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px var(--bg),0 0 12px var(--c)}.tl-ev.r:after{right:auto;left:-6px}
+.tl-card{background:var(--card);border-radius:16px;padding:10px 11px;border:1px solid var(--line);border-top:3px solid var(--c);cursor:pointer}
+.tl-t{font-size:10.5px;color:var(--mute);display:flex;justify-content:space-between;gap:4px}.tl-n{font-size:14px;font-weight:700;margin-top:3px}.tl-x{font-size:11.5px;color:var(--mute);margin-top:3px}.tl-big{font-size:20px;font-weight:800;color:var(--c)}
+.tl-more{max-height:0;overflow:hidden;transition:max-height .3s}.tl-card.open .tl-more{max-height:60px}.tl-more button{margin-top:8px;width:100%;border:0;border-radius:10px;padding:7px;font-weight:700;font-size:12px;background:var(--c);color:#15171c}
+.tl-today{position:relative;z-index:3;margin:8px 2px 18px;border-radius:22px;padding:14px;background:var(--card);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;transform:scale(.85) translateY(30px);transition:transform .8s cubic-bezier(.2,.9,.25,1.15),opacity .5s}
+.tl-today.in{opacity:1;transform:none}.tl-hd{display:flex;justify-content:space-between;align-items:center}.tl-hd h2{margin:0;font-size:20px}
+.tl-now{font-size:10.5px;letter-spacing:.14em;background:var(--ink);color:var(--bg);padding:4px 9px;border-radius:999px;font-weight:800}
+.tl-mini{font-size:12px;color:var(--mute);margin-top:4px}
+.tl-bento{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}.tl-bento div{background:var(--bg);border-radius:13px;padding:9px 10px;border-left:3px solid var(--c);font-size:13px;line-height:1.6}
+.tl-bento small{display:block;font-size:11px;color:var(--mute)}.tl-bento b{font-size:19px}.tl-bento em{display:block;font-style:normal;font-size:11px;color:var(--mute)}.tl-bento .w2{grid-column:span 2}
+.tl-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:6px}
+.tl-fab{position:fixed;right:14px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:40;border:0;border-radius:999px;padding:10px 14px;font-weight:800;font-size:13px;background:var(--ink);color:var(--bg);box-shadow:0 8px 24px rgba(0,0,0,.35);transform:translateY(160px);transition:transform .3s}.tl-fab.on{transform:none}
 .ico{width:1em;height:1em;display:inline-block;vertical-align:-.15em}
 .tabs button .ic .ico{width:23px;height:23px}
 .htile .hti .ico{width:19px;height:19px}.hquick .qi .ico{width:24px;height:24px}.moreb .mi .ico{width:28px;height:28px}
@@ -804,7 +825,7 @@ html[data-theme="bxs"] button.pri{background:#2f8f8c;border-radius:12px}
         if (!c.items.length && Array.isArray(o.cycDefault)) c.items = o.cycDefault;
         const ii = new Set(c.items.map(x => x.id)); (o.cyc.items || []).forEach(x => { if (!ii.has(x.id)) c.items.push(x); });
         const ei = new Set(c.ev.map(x => x.id)); o.cyc.ev.forEach(x => { if (!ei.has(x.id)) c.ev.push(x); }); localStorage.setItem("nhogium_cyc", JSON.stringify(c)); }
-      if (o.lich) { const l = get("nhogium_lich", null) || { work: {}, ev: [] }; l.work = Object.assign(l.work || {}, o.lich.work || {}); l.ev = l.ev || []; const li = new Set(l.ev.map(x => x.id)); (o.lich.ev || []).forEach(x => { if (!li.has(x.id)) l.ev.push(x); }); localStorage.setItem("nhogium_lich", JSON.stringify(l)); }
+      if (o.lich) { const l = get("nhogium_lich", null) || { work: {}, ev: [] }; l.work = Object.assign(l.work || {}, o.lich.work || {}); l.note = Object.assign(l.note || {}, o.lich.note || {}); l.prod = Object.assign(l.prod || {}, o.lich.prod || {}); l.ev = l.ev || []; const li = new Set(l.ev.map(x => x.id)); (o.lich.ev || []).forEach(x => { if (!li.has(x.id)) l.ev.push(x); }); localStorage.setItem("nhogium_lich", JSON.stringify(l)); }
       return;
     }
     if (o && o.kind === "loans" && o.loans && Array.isArray(o.loans.list)) { localStorage.setItem(KEYS.loans, JSON.stringify(o.loans)); putPics(o.loanpics); return; }
@@ -6614,7 +6635,7 @@ function lichEvOn(t){ const L = lichGet(), k = ymd(t), md = k.slice(5); return L
 function avgSpend30(){ const s0 = startOfDay(Date.now()); let s = 0; try { s = spendIn(s0 - 30 * DAY, s0); } catch(e){} return s / 30; }
 function dayInfo(t){
   const a = startOfDay(t), b = a + DAY, L = lichGet(), k = ymd(a), cats = [], items = [];
-  const w = L.work[k]; if (w) cats.push(w);
+  const w = L.work[k]; if (w) cats.push(w); const nt0 = (L.note || {})[k]; if (nt0 && !/Thứ 7/.test(nt0)) items.push({ ic: "🎉", s: nt0, c: LC.nghi });
   lichEvOn(a).forEach(e => { cats.push("sn"); items.push({ ic: (EVT[e.type] || EVT.khac)[0], s: e.name, c: LC.sn }); });
   const od = (sales.orders || []).flatMap(o => hasParts(o) && o.status !== "cancel" ? o.parts.map(p => Object.assign({}, o, { qty: p.qty, tDeliver: p.t })).concat(leftQ(o) ? [Object.assign({}, o, { qty: leftQ(o), tDeliver: 0 })] : []) : [o]).filter(o => o.status !== "cancel" && ((o.tDeliver && o.tDeliver >= a && o.tDeliver < b) || (!o.tDeliver && o.tDue && o.tDue >= a && o.tDue < b)));
   if (od.length) { cats.push("banh"); od.forEach(o => { const c = (sales.customers || []).find(x => x.id === o.cust); items.push({ ic: "🧁", s: `${o.tDeliver ? "Giao" : "Cần giao"} ${o.qty} cây ${c ? c.name : o.cust}`, c: LC.banh, due: !o.tDeliver }); }); }
@@ -6709,6 +6730,7 @@ function lichNext(){ const L = lichGet(), s0 = startOfDay(Date.now()), out = [];
 function lichDay(t, addMode){
   const L = lichGet(), k = ymd(t), I = dayInfo(t), evs = lichEvOn(t);
   openModal(`<h2 style="margin-top:0">${WD[new Date(t).getDay()]} ${dm2(t)}/${new Date(t).getFullYear()}</h2>
+    ${(L.note || {})[k] ? `<div class="sub" style="margin-bottom:8px">🏢 Office: ${esc(L.note[k])}${(L.prod || {})[k] ? ` · 🏭 Sản xuất: ${L.prod[k] === "lam" ? "đi làm" : "nghỉ"}` : ""}</div>` : ((L.prod || {})[k] ? `<div class="sub" style="margin-bottom:8px">🏭 Sản xuất: ${L.prod[k] === "lam" ? "đi làm" : "nghỉ"}</div>` : "")}
     <div class="row" style="gap:6px">${[["lam","💼 Đi làm"],["nghi","🏖️ Nghỉ"],["","Bỏ"]].map(([v, l]) => `<span class="chip ${(L.work[k] || "") === v ? "on" : ""}" data-lw="${v}" style="flex:1;justify-content:center">${l}</span>`).join("")}</div>
     ${I.items.length ? `<div class="lbl" style="margin-top:12px">Trong ngày</div>${I.items.map(x => `<div class="st-it"><span class="st-ic">${x.ic}</span>${esc(x.s)}</div>`).join("")}` : ""}
     ${evs.map(e => `<div class="st-it"><span class="st-ic">${(EVT[e.type] || EVT.khac)[0]}</span><span class="grow">${esc(e.name)}</span><button class="ghost sm" data-lx="${e.id}">🗑</button></div>`).join("")}
@@ -6730,6 +6752,72 @@ function lichDay(t, addMode){
 // ---------- nút Tổng quan / Xu hướng trong trang Tiền ----------
 try { const sv = $("#v-sale"); if (sv && !$("#saleXtra")) { sv.insertAdjacentHTML("afterbegin", `<div class="row" id="saleXtra" style="gap:6px;margin-top:8px"><button class="ghost sm grow" data-sx="asset">💎 Tổng quan tài sản</button><button class="ghost sm grow" data-sx="stat">📈 Xu hướng</button></div>`);
   sv.querySelectorAll("[data-sx]").forEach(b => b.onclick = () => { if (b.dataset.sx === "asset") showMoreView("asset"); else $("#statBtn").click(); }); } } catch(e){}
+
+// ===== 🕘 TIMELINE trang chính (vuốt dọc, sự kiện bay vào) =====
+const TLC = { tien: ["💰","Tiền","#e9a36b"], banh: ["🧁","Bánh","#f07f6e"], sn: ["🎂","Kỷ niệm","#ec8fb0"], le: ["🎉","Lễ","#e2c35b"], viec: ["⏰","Việc","#4fb3b0"], chu: ["🔁","Chu kỳ","#9bbd5a"], lam: ["💼","Làm/nghỉ","#7f95b8"], cg: ["🌙","CG","#b49be6"] };
+let tlOff = new Set(); try { tlOff = new Set(JSON.parse(localStorage.getItem("nhogium_tloff") || "[]")); } catch(e){}
+function tlEventsForDay(t){
+  const a = startOfDay(t), b = a + DAY, s0 = startOfDay(Date.now()), past = a < s0, L = lichGet(), k = ymd(a), out = [];
+  const cname = id => { const c = (sales.customers || []).find(x => x.id === id); return c ? c.name : id; };
+  lichEvOn(a).forEach(e => out.push({ c: e.type === "le" ? "le" : "sn", n: e.name, x: e.type === "le" ? "Ngày lễ" : (EVT[e.type] || EVT.khac)[1], go: "lich" }));
+  const nt = (L.note || {})[k]; if (nt && !lichEvOn(a).some(e => e.name === nt) && !/Thứ 7/.test(nt)) out.push({ c: "lam", n: nt, x: "Office nghỉ" + ((L.prod || {})[k] === "lam" ? " · sản xuất vẫn làm" : ""), go: "lich" });
+  if (past) {
+    let sp = 0; try { sp = spendIn(a, b); } catch(e){}
+    const tx = (money.tx || []).filter(x => x.t >= a && x.t < b && x.cat !== "adj" && x.cat !== "xfer");
+    const ins = tx.filter(x => x.kind === "in"); ins.forEach(x => out.push({ c: "tien", n: x.note || "Tiền vào", big: "+" + fmtK(x.amt), x: x.acc === "the" ? "vào thẻ" : "tiền mặt", go: "sale" }));
+    if (sp > 0) { const top = tx.filter(x => x.kind === "out").sort((p, q) => q.amt - p.amt).slice(0, 2).map(x => `${esc(String(x.note || x.cat).split(" – ")[0]).slice(0, 22)} ${fmtK(x.amt)}`).join(" · "); out.push({ c: "tien", n: "Chi tiêu", big: fmtK(sp), x: top, go: "sale", raw: 1 }); }
+    const od = soldRows().filter(o => o.tDeliver && o.tDeliver >= a && o.tDeliver < b); if (od.length) out.push({ c: "banh", n: "Giao " + od.map(o => `${o.qty} cây ${cname(o.cust)}`).join(", "), x: od.some(o => /CK|chuyển khoản/i.test(o.note || "")) ? "Chuyển khoản" : "", go: "sale" });
+    try { const C = cyGet(); C.ev.filter(e => e.t >= a && e.t < b).forEach(e => { const it = C.items.find(i => i.id === e.item); if (it && !it.priv) out.push({ c: "chu", n: it.name, x: e.note || "", go: "cyc" }); }); } catch(e){}
+    try { if (ctGet().some(x => x.t >= a && x.t < b)) out.push({ c: "cg", n: "CG", x: "", go: "ct" }); } catch(e){}
+  } else {
+    (sales.orders || []).filter(o => o.status !== "done" && o.status !== "cancel" && o.tDue && o.tDue < b && (o.tDue >= a || a === s0)).forEach(o => out.push({ c: "banh", n: `Giao ${leftQ(o) || o.qty} cây ${cname(o.cust)}`, x: hasParts(o) ? `đã giao ${delvQ(o)}/${o.qty}` : (o.note ? esc(o.note).slice(0, 40) : "Đơn đang chờ"), hot: 1, go: "sale", raw: 1 }));
+    try { cyItems().forEach(it => { if (it.next && it.next >= a && it.next < b && it.src !== "ct" && !(a === s0 && it.left < 0)) out.push({ c: it.src === "order" ? "banh" : "chu", n: it.src === "order" ? `${it.name} có thể lấy` : it.name, x: it.src === "order" ? `nhịp ~${Math.round(it.avg || it.target)} ngày · dự đoán` : `mỗi ${it.target} ngày`, go: it.src === "order" ? "sale" : "cyc" }); }); } catch(e){}
+    (state.reminders || []).filter(r => r.next && r.next >= a && r.next < b).forEach(r => { const d = new Date(r.next); out.push({ c: "viec", n: r.title, x: `${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`, go: "rem" }); });
+    const w = L.work[k], wp = L.work[ymd(a - DAY)], wpp = L.work[ymd(a - 2 * DAY)], w3 = L.work[ymd(a - 3 * DAY)];
+    if (w === "lam" && wp === "nghi" && wpp === "nghi" && w3 === "nghi" && a > s0) out.push({ c: "lam", n: "Đi làm lại", x: "Office", go: "lich" });
+  }
+  return out;
+}
+function renderTL(host){
+  const s0 = startOfDay(Date.now()), L = lichGet(), O = [];
+  const secOf = i => i === -2 ? "HÔM KIA" : i === -1 ? "HÔM QUA" : i === 1 ? "NGÀY MAI" : i <= 7 ? "TUẦN NÀY" : "THÁNG " + (new Date(s0 + i * DAY).getMonth() + 1);
+  let side = 0, lastSec = "";
+  const card = (e, t, past) => { const c = TLC[e.c] || TLC.viec, r = side++ % 2, d = new Date(t), dd = Math.round((t - s0) / DAY);
+    return `<div class="tl-ev ${r ? "r" : ""} ${past ? "past" : ""}" data-c="${e.c}" style="--c:${c[2]}${tlOff.has(e.c) ? ";display:none" : ""}"><div class="tl-card" data-go="${e.go || ""}"><div class="tl-t"><span>${WD[d.getDay()]} ${dm2(t)}${dd > 1 ? ` · còn ${dd} ngày` : ""}</span><span>${c[0]}</span></div>
+      <div class="tl-n">${e.raw ? e.n : esc(e.n)}</div>${e.big ? `<div class="tl-big">${e.big}</div>` : ""}${e.x ? `<div class="tl-x">${e.raw ? e.x : esc(e.x)}</div>` : ""}
+      <div class="tl-more"><button data-tlgo="${e.go || ""}">Mở ›</button></div></div></div>`; };
+  for (let i = -2; i <= 75; i++) { if (i === 0) { O.push(`<div id="tlToday"></div>`); continue; }
+    const t = s0 + i * DAY, evs = tlEventsForDay(t); if (!evs.length) continue;
+    const sec = secOf(i); if (sec !== lastSec) { O.push(`<div class="tl-sec"><b>${sec}${i === -1 || i === -2 || i === 1 ? " · " + dm2(t) : ""}</b></div>`); lastSec = sec; }
+    evs.forEach(e => O.push(card(e, t, i < 0))); }
+  host.innerHTML = `<div class="tl-flt">${Object.entries(TLC).map(([k, v]) => `<span data-tlk="${k}" class="${tlOff.has(k) ? "off" : ""}" style="--c:${v[2]}">${v[0]} ${v[1]}</span>`).join("")}</div><div class="tl-main">${O.join("")}</div><button class="tl-fab" id="tlFab">⬤ Về hôm nay</button>`;
+  // thẻ hôm nay (dashboard)
+  const td = dayInfo(s0), w = L.work[ymd(s0)], nt = (L.note || {})[ymd(s0)];
+  let vi = 0; try { vi = curBalance("vi"); } catch(e){}
+  const pend = (sales.orders || []).filter(o => o.status !== "done" && o.status !== "cancel").reduce((s, o) => s + (leftQ(o) || 0), 0);
+  const nx = lichNext()[0]; let ks = ""; try { const I = ksInfo(new Date()); ks = `<span style="color:#e2c35b">${"★".repeat(I.st)}</span><span style="opacity:.35">${"★".repeat(5 - I.st)}</span> ${esc(String(I.P.vt).slice(0, 44))}`; } catch(e){}
+  const todayEv = tlEventsForDay(s0);
+  const pct = td.av ? Math.round((td.sp / td.av - 1) * 100) : 0;
+  $("#tlToday").outerHTML = `<section class="tl-today" id="tlTodayCard"><div class="tl-hd"><h2>Hôm nay · ${WD[new Date(s0).getDay()]} ${dm2(s0)}</h2><span class="tl-now">BÂY GIỜ</span></div>
+    <div class="tl-mini">${w ? (w === "lam" ? "💼 Đi làm" : "🏖️ " + (nt || "Nghỉ")) : ""} · ${ks}</div>
+    <div class="tl-bento">
+      <div style="--c:#e9a36b" data-tlgo="sale"><small>Chi hôm nay</small><b>${fmtK(td.sp)}</b><em>${!td.sp ? "chưa chi" : td.av ? (pct <= -10 ? `ít hơn TB ${-pct}%` : pct >= 10 ? `nhiều hơn TB ${pct}%` : "xấp xỉ TB") : ""}</em></div>
+      <div style="--c:#e9a36b" data-tlgo="sale"><small>Ví tiền mặt</small><b>${fmtK(vi)}</b></div>
+      <div style="--c:#f07f6e" data-tlgo="sale"><small>Bánh cần giao</small><b>${pend ? pend + " cây" : "0"}</b></div>
+      <div style="--c:#ec8fb0" data-tlgo="lich"><small>${nx ? esc(nx.name).slice(0, 18) : "Kỷ niệm"}</small><b>${nx ? (nx.left === 0 ? "Hôm nay" : nx.left + " ngày") : "–"}</b></div>
+      <div class="w2" style="--c:#4fb3b0"><small>Việc hôm nay</small>${todayEv.length ? todayEv.map(e => `<span class="tl-dot" style="--c:${(TLC[e.c] || TLC.viec)[2]}"></span>${e.raw ? e.n : esc(e.n)}`).join("<br>") : "Không có việc nào"}</div>
+    </div></section>`;
+  // bay vào
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) en.target.classList.add("in"); else if (en.boundingClientRect.top > 0) en.target.classList.remove("in"); }), { threshold: .12, rootMargin: "0px 0px -6% 0px" });
+  host.querySelectorAll(".tl-ev,.tl-today").forEach(el => io.observe(el));
+  host.querySelector(".tl-flt").onclick = e => { const s = e.target.closest("[data-tlk]"); if (!s) return; const k = s.dataset.tlk; tlOff.has(k) ? tlOff.delete(k) : tlOff.add(k); s.classList.toggle("off"); try { localStorage.setItem("nhogium_tloff", JSON.stringify([...tlOff])); } catch(e){} host.querySelectorAll(".tl-ev").forEach(el => el.style.display = tlOff.has(el.dataset.c) ? "none" : ""); };
+  const go = v => { if (!v) return; if (v === "sale") { moneyMode = "tc"; goView("sale"); } else if (v === "ct" || v === "cyc" || v === "rem") showMoreView(v); else goView(v); };
+  host.addEventListener("click", e => { const b = e.target.closest("[data-tlgo]"); if (b) { e.stopPropagation(); go(b.dataset.tlgo); return; } const c = e.target.closest(".tl-card"); if (c) c.classList.toggle("open"); });
+  const tc = $("#tlTodayCard"), fab = $("#tlFab");
+  requestAnimationFrame(() => { const r = tc.getBoundingClientRect(); window.scrollTo(0, Math.max(0, r.top + scrollY - 110)); });
+  fab.onclick = () => tc.scrollIntoView({ behavior: "smooth", block: "center" });
+  if (!window.__tlScroll) { window.__tlScroll = 1; addEventListener("scroll", () => { const t = $("#tlTodayCard"), f = $("#tlFab"); if (!t || !f || curView !== "home") { if (f) f.classList.remove("on"); return; } const r = t.getBoundingClientRect(); f.classList.toggle("on", r.bottom < 60 || r.top > innerHeight - 80); }, { passive: true }); }
+}
 
 function openSoDoi(){ showMoreView("sodoi"); }
 // ----- 📖 Tự thêm vào Sổ Đời khi ghi nhanh ở màn hình chính -----
@@ -6822,7 +6910,7 @@ function renderHome(){
   const hc = hero.querySelector("[data-hctx]"); if (hc) hc.onclick = () => { const v = hc.dataset.hctx; if (v === "check") showMoreView("check"); else if (v === "arrive") arriveHome(); else { moneyMode = "tc"; goView("sale"); } };
   const ringOn = ringMode() === "ring";
   $("#v-home").classList.toggle("ringon", ringOn);
-  if (ringOn) { hero.innerHTML = `<div id="hStory"></div><div id="hRing"></div>`; renderStory($("#hStory")); renderRing($("#hRing")); }
+  if (ringOn) { hero.innerHTML = `<div id="hTL"></div><div id="hRing"></div>`; renderTL($("#hTL")); renderRing($("#hRing")); }
   else { const sw = document.createElement("button"); sw.className = "hh-btn alt"; sw.textContent = "◎ Vòng tròn"; sw.style.marginLeft = "auto"; sw.onclick = () => { try { localStorage.setItem(RING_LS, "ring"); } catch(e){} renderHome(); }; const rw = hero.querySelector(".homehero .row.wrap"); if (rw) rw.appendChild(sw); }
   // số liệu
   const now = Date.now(), s0 = startOfDay(now), d = new Date(now), m0 = new Date(d.getFullYear(), d.getMonth(), 1).getTime();
