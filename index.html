@@ -445,6 +445,8 @@ html[data-theme="bx"] .cy-wks,html[data-theme="bx"] .cy-line,html[data-theme="bx
 .tl-flt span{flex:none;font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid var(--c);color:var(--c);user-select:none}.tl-flt span.off{opacity:.3;border-style:dashed}
 .tl-main{position:relative;padding:6px 0 30px;margin:0 -4px}
 .tl-main:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--line)}
+.tl-day{position:relative;z-index:2;text-align:center;margin:14px 0 8px}.tl-day span{display:inline-block;font-size:11.5px;font-weight:700;padding:4px 11px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.tl-day.lam span{border-color:#7f95b8;color:#aebbd3}.tl-day.nghi span{border-color:#4fb3b0;color:#4fb3b0;background:rgba(79,179,176,.1)}.tl-day.past{opacity:.6}
 .tl-sec{position:relative;text-align:center;margin:22px 0 12px;z-index:2}.tl-sec b{display:inline-block;font-size:10.5px;letter-spacing:.16em;padding:5px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--mute)}
 .tl-ev{position:relative;width:50%;padding:0 16px 0 6px;margin:0 0 14px;opacity:0;transform:translateX(-60px) rotate(-6deg) scale(.86);transition:transform .7s cubic-bezier(.2,.9,.25,1.2),opacity .5s}
 .tl-ev.r{margin-left:50%;padding:0 6px 0 16px;transform:translateX(60px) rotate(6deg) scale(.86)}
@@ -6760,7 +6762,6 @@ function tlEventsForDay(t){
   const a = startOfDay(t), b = a + DAY, s0 = startOfDay(Date.now()), past = a < s0, L = lichGet(), k = ymd(a), out = [];
   const cname = id => { const c = (sales.customers || []).find(x => x.id === id); return c ? c.name : id; };
   lichEvOn(a).forEach(e => out.push({ c: e.type === "le" ? "le" : "sn", n: e.name, x: e.type === "le" ? "Ngày lễ" : (EVT[e.type] || EVT.khac)[1], go: "lich" }));
-  const nt = (L.note || {})[k]; if (nt && !lichEvOn(a).some(e => e.name === nt) && !/Thứ 7/.test(nt)) out.push({ c: "lam", n: nt, x: "Office nghỉ" + ((L.prod || {})[k] === "lam" ? " · sản xuất vẫn làm" : ""), go: "lich" });
   if (past) {
     let sp = 0; try { sp = spendIn(a, b); } catch(e){}
     const tx = (money.tx || []).filter(x => x.t >= a && x.t < b && x.cat !== "adj" && x.cat !== "xfer");
@@ -6770,26 +6771,28 @@ function tlEventsForDay(t){
     try { const C = cyGet(); C.ev.filter(e => e.t >= a && e.t < b).forEach(e => { const it = C.items.find(i => i.id === e.item); if (it && !it.priv) out.push({ c: "chu", n: it.name, x: e.note || "", go: "cyc" }); }); } catch(e){}
     try { if (ctGet().some(x => x.t >= a && x.t < b)) out.push({ c: "cg", n: "CG", x: "", go: "ct" }); } catch(e){}
   } else {
-    (sales.orders || []).filter(o => o.status !== "done" && o.status !== "cancel" && o.tDue && o.tDue < b && (o.tDue >= a || a === s0)).forEach(o => out.push({ c: "banh", n: `Giao ${leftQ(o) || o.qty} cây ${cname(o.cust)}`, x: hasParts(o) ? `đã giao ${delvQ(o)}/${o.qty}` : (o.note ? esc(o.note).slice(0, 40) : "Đơn đang chờ"), hot: 1, go: "sale", raw: 1 }));
-    try { cyItems().forEach(it => { if (it.next && it.next >= a && it.next < b && it.src !== "ct" && !(a === s0 && it.left < 0)) out.push({ c: it.src === "order" ? "banh" : "chu", n: it.src === "order" ? `${it.name} có thể lấy` : it.name, x: it.src === "order" ? `nhịp ~${Math.round(it.avg || it.target)} ngày · dự đoán` : `mỗi ${it.target} ngày`, go: it.src === "order" ? "sale" : "cyc" }); }); } catch(e){}
+    (sales.orders || []).filter(o => o.status !== "done" && o.status !== "cancel" && ((o.tDue && o.tDue >= a && o.tDue < b) || (a === s0 && (!o.tDue || o.tDue < a)))).forEach(o => { const late = o.tDue && o.tDue < s0, d = o.tDue ? new Date(o.tDue) : null; out.push({ c: "banh", n: `Giao ${leftQ(o) || o.qty} cây ${cname(o.cust)}`, x: [d ? (late ? "trễ hẹn " + dm2(o.tDue) : `${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`) : "chưa hẹn giờ", hasParts(o) ? `đã giao ${delvQ(o)}/${o.qty}` : "", o.status === "order" ? "chưa lấy hàng" : "đã lấy hàng"].filter(Boolean).join(" · "), hot: 1, go: "sale" }); });
+    try { const pendC = new Set((sales.orders || []).filter(o => o.status !== "done" && o.status !== "cancel").map(o => "b_" + o.cust)); cyItems().forEach(it => { if (it.next && it.next >= a && it.next < b && it.src !== "ct" && !pendC.has(it.id) && !(a === s0 && it.left < 0)) out.push({ c: it.src === "order" ? "banh" : "chu", n: it.src === "order" ? `${it.name} có thể lấy` : it.name, x: it.src === "order" ? `nhịp ~${Math.round(it.avg || it.target)} ngày · dự đoán` : `mỗi ${it.target} ngày`, go: it.src === "order" ? "sale" : "cyc" }); }); } catch(e){}
     (state.reminders || []).filter(r => r.next && r.next >= a && r.next < b).forEach(r => { const d = new Date(r.next); out.push({ c: "viec", n: r.title, x: `${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`, go: "rem" }); });
-    const w = L.work[k], wp = L.work[ymd(a - DAY)], wpp = L.work[ymd(a - 2 * DAY)], w3 = L.work[ymd(a - 3 * DAY)];
-    if (w === "lam" && wp === "nghi" && wpp === "nghi" && w3 === "nghi" && a > s0) out.push({ c: "lam", n: "Đi làm lại", x: "Office", go: "lich" });
   }
   return out;
 }
 function renderTL(host){
   const s0 = startOfDay(Date.now()), L = lichGet(), O = [];
-  const secOf = i => i === -2 ? "HÔM KIA" : i === -1 ? "HÔM QUA" : i === 1 ? "NGÀY MAI" : i <= 7 ? "TUẦN NÀY" : "THÁNG " + (new Date(s0 + i * DAY).getMonth() + 1);
+  const secOf = i => i < -7 ? "THÁNG " + (new Date(s0 + i * DAY).getMonth() + 1) + " · ĐÃ QUA" : i < -2 ? "TUẦN TRƯỚC" : i === -2 ? "HÔM KIA" : i === -1 ? "HÔM QUA" : i === 1 ? "NGÀY MAI" : i <= 7 ? "TUẦN NÀY" : "THÁNG " + (new Date(s0 + i * DAY).getMonth() + 1);
   let side = 0, lastSec = "";
   const card = (e, t, past) => { const c = TLC[e.c] || TLC.viec, r = side++ % 2, d = new Date(t), dd = Math.round((t - s0) / DAY);
-    return `<div class="tl-ev ${r ? "r" : ""} ${past ? "past" : ""}" data-c="${e.c}" style="--c:${c[2]}${tlOff.has(e.c) ? ";display:none" : ""}"><div class="tl-card" data-go="${e.go || ""}"><div class="tl-t"><span>${WD[d.getDay()]} ${dm2(t)}${dd > 1 ? ` · còn ${dd} ngày` : ""}</span><span>${c[0]}</span></div>
+    return `<div class="tl-ev ${r ? "r" : ""} ${past ? "past" : ""}" data-c="${e.c}" style="--c:${c[2]}${tlOff.has(e.c) ? ";display:none" : ""}"><div class="tl-card" data-go="${e.go || ""}"><div class="tl-t"><span>${c[1]}${dd > 1 ? ` · còn ${dd} ngày` : ""}</span><span>${c[0]}</span></div>
       <div class="tl-n">${e.raw ? e.n : esc(e.n)}</div>${e.big ? `<div class="tl-big">${e.big}</div>` : ""}${e.x ? `<div class="tl-x">${e.raw ? e.x : esc(e.x)}</div>` : ""}
       <div class="tl-more"><button data-tlgo="${e.go || ""}">Mở ›</button></div></div></div>`; };
-  for (let i = -2; i <= 75; i++) { if (i === 0) { O.push(`<div id="tlToday"></div>`); continue; }
-    const t = s0 + i * DAY, evs = tlEventsForDay(t); if (!evs.length) continue;
-    const sec = secOf(i); if (sec !== lastSec) { O.push(`<div class="tl-sec"><b>${sec}${i === -1 || i === -2 || i === 1 ? " · " + dm2(t) : ""}</b></div>`); lastSec = sec; }
-    evs.forEach(e => O.push(card(e, t, i < 0))); }
+  const W0 = Object.keys(L.work || {}).length;
+  for (let i = -30; i <= 75; i++) { if (i === 0) { O.push(`<div id="tlToday"></div>`); continue; }
+    const t = s0 + i * DAY, evs = tlEventsForDay(t), kk = ymd(t), w = (L.work || {})[kk], nt = (L.note || {})[kk], pr = (L.prod || {})[kk];
+    if (!evs.length && !w) continue;
+    const sec = secOf(i); if (sec !== lastSec) { O.push(`<div class="tl-sec"><b>${sec}</b></div>`); lastSec = sec; }
+    const d = new Date(t);
+    O.push(`<div class="tl-day ${i < 0 ? "past" : ""} ${w || ""}" data-c="lam"${tlOff.has("lam") ? ' style="display:none"' : ""}><span>${WD[d.getDay()]} ${dm2(t)}${w ? ` · ${w === "lam" ? "💼 Làm" : "🏖️ " + esc(nt || "Nghỉ")}` : ""}${pr ? ` · 🏭 SX ${pr === "lam" ? "làm" : "nghỉ"}` : ""}</span></div>`);
+    side = 0; evs.forEach(e => O.push(card(e, t, i < 0))); }
   host.innerHTML = `<div class="tl-flt">${Object.entries(TLC).map(([k, v]) => `<span data-tlk="${k}" class="${tlOff.has(k) ? "off" : ""}" style="--c:${v[2]}">${v[0]} ${v[1]}</span>`).join("")}</div><div class="tl-main">${O.join("")}</div><button class="tl-fab" id="tlFab">⬤ Về hôm nay</button>`;
   // thẻ hôm nay (dashboard)
   const td = dayInfo(s0), w = L.work[ymd(s0)], nt = (L.note || {})[ymd(s0)];
@@ -6810,7 +6813,7 @@ function renderTL(host){
   // bay vào
   const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) en.target.classList.add("in"); else if (en.boundingClientRect.top > 0) en.target.classList.remove("in"); }), { threshold: .12, rootMargin: "0px 0px -6% 0px" });
   host.querySelectorAll(".tl-ev,.tl-today").forEach(el => io.observe(el));
-  host.querySelector(".tl-flt").onclick = e => { const s = e.target.closest("[data-tlk]"); if (!s) return; const k = s.dataset.tlk; tlOff.has(k) ? tlOff.delete(k) : tlOff.add(k); s.classList.toggle("off"); try { localStorage.setItem("nhogium_tloff", JSON.stringify([...tlOff])); } catch(e){} host.querySelectorAll(".tl-ev").forEach(el => el.style.display = tlOff.has(el.dataset.c) ? "none" : ""); };
+  host.querySelector(".tl-flt").onclick = e => { const s = e.target.closest("[data-tlk]"); if (!s) return; const k = s.dataset.tlk; tlOff.has(k) ? tlOff.delete(k) : tlOff.add(k); s.classList.toggle("off"); try { localStorage.setItem("nhogium_tloff", JSON.stringify([...tlOff])); } catch(e){} host.querySelectorAll(".tl-ev,.tl-day").forEach(el => el.style.display = tlOff.has(el.dataset.c) ? "none" : ""); };
   const go = v => { if (!v) return; if (v === "sale") { moneyMode = "tc"; goView("sale"); } else if (v === "ct" || v === "cyc" || v === "rem") showMoreView(v); else goView(v); };
   host.addEventListener("click", e => { const b = e.target.closest("[data-tlgo]"); if (b) { e.stopPropagation(); go(b.dataset.tlgo); return; } const c = e.target.closest(".tl-card"); if (c) c.classList.toggle("open"); });
   const tc = $("#tlTodayCard"), fab = $("#tlFab");
