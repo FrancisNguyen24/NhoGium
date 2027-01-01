@@ -796,7 +796,7 @@ html[data-theme="bxs"] button.pri{background:#2f8f8c;border-radius:12px}
       const d = get(KEYS.main, null); if (!d || !d.money) throw new Error("nodata");
       const ids = new Set((d.money.tx || []).map(x => x.id)); (o.tx || []).forEach(x => { if (!ids.has(x.id)) d.money.tx.push(x); });
       d.cachedAt = Date.now(); localStorage.setItem(KEYS.main, JSON.stringify(d));
-      if (Array.isArray(o.orders) && d.sales) { d.sales.orders = d.sales.orders || []; const oid = new Set(d.sales.orders.map(x => x.id)); o.orders.forEach(x => { if (!oid.has(x.id)) d.sales.orders.push(x); }); localStorage.setItem(KEYS.main, JSON.stringify(d)); }
+      if (Array.isArray(o.orders) && d.sales) { d.sales.orders = d.sales.orders || []; const om = new Map(d.sales.orders.map(x => [x.id, x])); o.orders.forEach(x => { const c = om.get(x.id); if (!c) d.sales.orders.push(x); else if (x._u && x._u > (c._u || 0)) { Object.keys(c).forEach(k => delete c[k]); Object.assign(c, x); } }); localStorage.setItem(KEYS.main, JSON.stringify(d)); }
       const so = get(KEYS.so, []), sid = new Set(so.map(x => x.id)); (o.sodoi || []).forEach(x => { if (!sid.has(x.id)) so.push(x); });
       localStorage.setItem(KEYS.so, JSON.stringify(so));
       if (Array.isArray(o.ct)) { const ct = get("nhogium_ct", []), cid = new Set(ct.map(x => x.id)); o.ct.forEach(x => { if (!cid.has(x.id)) ct.push(x); }); localStorage.setItem("nhogium_ct", JSON.stringify(ct)); }
@@ -2263,6 +2263,24 @@ const custOf = id => sales.customers.find(c => c.id === id) || { id, name: "(đ�
 const isPending = o => o.status === "order" || o.status === "picked";
 const oProfit = o => (o.sell - o.buy) * o.qty;
 const P_ = () => sales.product;
+// ----- giao từng phần: o.parts = [{id, qty, t, paid, tPaid}] -----
+const hasParts = o => Array.isArray(o.parts) && o.parts.length > 0;
+const delvQ = o => hasParts(o) ? o.parts.reduce((a, p) => a + p.qty, 0) : o.status === "done" ? o.qty : 0;
+const leftQ = o => o.status === "done" || o.status === "cancel" ? 0 : Math.max(0, o.qty - delvQ(o));
+// mỗi đợt đã giao là 1 dòng (đơn giao 1 lần = 1 dòng) – dùng cho doanh thu, lãi, nợ, sổ quỹ
+const soldRows = () => sales.orders.flatMap(o => o.status === "cancel" ? [] : hasParts(o)
+  ? o.parts.map(p => Object.assign({}, o, { oid: o.id, qty: p.qty, tDeliver: p.t, debt: !p.paid, tPaid: p.paid ? (p.tPaid || p.t) : 0 }))
+  : o.status === "done" ? [Object.assign({}, o, { oid: o.id, tPaid: o.debt ? 0 : o.tDeliver })] : []);
+const nOrders = rows => new Set(rows.map(x => x.oid)).size;
+// cập nhật trạng thái đơn theo các đợt đã giao
+function syncParts(o){
+  o._u = Date.now(); if (!hasParts(o)) { delete o.parts; return; }
+  o.parts.sort((a, b) => a.t - b.t); const d = delvQ(o); if (o.qty < d) o.qty = d;
+  if (!o.tPick) o.tPick = o.parts[0].t;
+  o.debt = o.parts.some(p => !p.paid);
+  if (d >= o.qty) { o.status = "done"; o.tDeliver = o.parts[o.parts.length - 1].t; } else { o.status = "picked"; o.tDeliver = 0; }
+}
+const partLine = (o, p) => `${p.qty} ${esc(P_().unit)} · ${fmtDate(p.t)} · ${p.paid ? `<span style="color:var(--green)">đã thu tiền</span>` : `<span class="risk">chưa thu</span>`}`;
 
 // ----- dự đoán -----
 function forecast(){
@@ -2366,20 +2384,20 @@ function renderSale(){
   const pm0 = new Date(new Date(m0).getFullYear(), new Date(m0).getMonth() - 1, 1).getTime();
   const done = sales.orders.filter(o => o.status === "done");
   const inM = (o, a, b) => o.tDeliver >= a && o.tDeliver < b;
-  const mDone = done.filter(o => inM(o, m0, Infinity)), pmDone = done.filter(o => inM(o, pm0, m0));
+  const rows = soldRows(), mDone = rows.filter(o => inM(o, m0, Infinity)), pmDone = rows.filter(o => inM(o, pm0, m0));
   const sum = (arr, f) => arr.reduce((a, o) => a + f(o), 0);
   const rev = sum(mDone, o => o.sell*o.qty), prof = sum(mDone, oProfit), cay = sum(mDone, o => o.qty);
   const pRev = sum(pmDone, o => o.sell*o.qty);
   const pend = sales.orders.filter(isPending).sort((a,b) => a.tDue - b.tDue);
-  const capital = sum(sales.orders.filter(o => o.status === "picked"), o => o.buy*o.qty);
-  const debt = sum(done.filter(o => o.debt), o => o.sell*o.qty);
+  const capital = sum(sales.orders.filter(o => o.status === "picked"), o => o.buy*leftQ(o));
+  const owe = rows.filter(o => o.debt), debt = sum(owe, o => o.sell*o.qty);
   const fc = forecast().filter(f => !f.pend).sort((a,b) => (a.next || 9e15) - (b.next || 9e15));
   const h7 = horizon(7), h30 = horizon(30);
   // 8 tuần
   const wk0 = s0 - ((new Date(s0).getDay() + 6) % 7) * DAY;
-  const weeks = []; for (let i = 7; i >= 0; i--) { const a = wk0 - i*7*DAY, b = a + 7*DAY; const os = done.filter(o => o.tDeliver >= a && o.tDeliver < b); weeks.push({ a, cay: sum(os, o => o.qty), rev: sum(os, o => o.sell*o.qty), prof: sum(os, oProfit) }); }
-  const months = []; for (let i = 5; i >= 0; i--) { const d0 = new Date(new Date(m0).getFullYear(), new Date(m0).getMonth() - i, 1), a = d0.getTime(), b = new Date(d0.getFullYear(), d0.getMonth() + 1, 1).getTime(); const os = done.filter(o => o.tDeliver >= a && o.tDeliver < b); months.push({ a, n: os.length, cay: sum(os, o => o.qty), rev: sum(os, o => o.sell*o.qty), prof: sum(os, oProfit) }); }
-  const byCust = sales.customers.map(c => { const os = mDone.filter(o => o.cust === c.id); return { c, n: os.length, cay: sum(os, o => o.qty), rev: sum(os, o => o.sell*o.qty), prof: sum(os, oProfit) }; });
+  const weeks = []; for (let i = 7; i >= 0; i--) { const a = wk0 - i*7*DAY, b = a + 7*DAY; const os = rows.filter(o => o.tDeliver >= a && o.tDeliver < b); weeks.push({ a, cay: sum(os, o => o.qty), rev: sum(os, o => o.sell*o.qty), prof: sum(os, oProfit) }); }
+  const months = []; for (let i = 5; i >= 0; i--) { const d0 = new Date(new Date(m0).getFullYear(), new Date(m0).getMonth() - i, 1), a = d0.getTime(), b = new Date(d0.getFullYear(), d0.getMonth() + 1, 1).getTime(); const os = rows.filter(o => o.tDeliver >= a && o.tDeliver < b); months.push({ a, n: nOrders(os), cay: sum(os, o => o.qty), rev: sum(os, o => o.sell*o.qty), prof: sum(os, oProfit) }); }
+  const byCust = sales.customers.map(c => { const os = mDone.filter(o => o.cust === c.id); return { c, n: nOrders(os), cay: sum(os, o => o.qty), rev: sum(os, o => o.sell*o.qty), prof: sum(os, oProfit) }; });
   const tbl = (head, rows, foot) => `<table class="rpt"><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr>${rows.join("")}${foot || ""}</table>`;
   const tr = (cells, cls) => `<tr class="${cls||""}">${cells.map((c,i) => `<td>${c}</td>`).join("")}</tr>`;
   const wmax = Math.max(1, ...weeks.map(w => w.rev));
@@ -2393,17 +2411,18 @@ function renderSale(){
       <div class="kpi"><b style="color:var(--green)">${mL(prof)}</b><span class="lai" style="font-weight:500">lãi · ${cay} ${esc(P.unit)}</span></div>
       <div class="kpi"><b>${pend.length}</b><span>đơn chờ${capital ? ` · đang ứng ${mA(capital)}` : ""}</span></div>
     </div>
-    ${debt ? `<div class="alert">💸 Khách còn nợ: ${mA(debt)} – ${[...new Set(done.filter(o => o.debt).map(o => custOf(o.cust).name))].map(esc).join(", ")}</div>` : ""}
+    ${debt ? `<div class="alert">💸 Khách còn nợ: ${mA(debt)} – ${[...new Set(owe.map(o => custOf(o.cust).name))].map(esc).join(", ")}</div>` : ""}
     <button class="pri" id="slNew" style="width:100%;margin-top:10px">＋ Nhận đơn</button>
 
     <h2>📦 Đơn đang chờ</h2>
     <div class="card">${pend.length ? pend.map(o => { const c = custOf(o.cust), late = o.tDue && o.tDue < now;
-      return `<div class="rem" data-o="${o.id}"><div class="grow"><div style="font-weight:700">${esc(c.name)} · ${o.qty} ${esc(P.unit)}</div>
-        <div class="sub" style="${late ? "color:var(--warn);font-weight:600" : ""}">🚚 Giao: ${o.tDue ? fmtWhen(o.tDue) : "chưa hẹn"}${late ? " (trễ)" : ""}${o.note ? " · " + esc(o.note) : ""}</div>
+      return `<div class="rem" data-o="${o.id}"><div class="grow"><div style="font-weight:700">${esc(c.name)} · ${o.qty} ${esc(P.unit)}${hasParts(o) ? ` <span class="sub" style="font-weight:600">· đã giao ${delvQ(o)}, còn ${leftQ(o)}</span>` : ""}</div>
+        ${(o.parts || []).map(p => `<div class="sub">✅ ${partLine(o, p)}${p.paid ? "" : ` <button class="ghost sm" data-thu="${p.id}" style="padding:3px 9px">💵 Thu</button>`}</div>`).join("")}
+        <div class="sub" style="${late ? "color:var(--warn);font-weight:600" : ""}">🚚 ${hasParts(o) ? `Giao tiếp ${leftQ(o)} ${esc(P.unit)}` : "Giao"}: ${o.tDue ? fmtWhen(o.tDue) : "chưa hẹn"}${late ? " (trễ)" : ""}${o.note ? " · " + esc(o.note) : ""}</div>
         <div class="sub">${o.status === "picked" ? `✅ Đã lấy hàng ${fmtTime(o.tPick)} (trả ${mA(o.buy*o.qty)})` : `⏳ Chưa lấy hàng`}</div></div>
         <div class="row" style="flex-direction:column;gap:5px;align-items:stretch">
           ${o.status === "order" ? `<button class="sm" data-pick>🛒 Lấy hàng${hideAll() ? "" : " · " + mA(o.buy*o.qty)}</button>` : ""}
-          <button class="sm ${o.status === "picked" ? "pri" : "ghost"}" data-del>🚚 Giao${hideAll() ? "" : " · thu " + mA(o.sell*o.qty)}</button>
+          <button class="sm ${o.status === "picked" ? "pri" : "ghost"}" data-del>🚚 Giao${hasParts(o) ? " tiếp " + leftQ(o) : ""}${hideAll() ? "" : " · thu " + mA(o.sell*leftQ(o))}</button>
           <div class="row" style="gap:4px"><button class="ghost sm grow" data-ios>📲</button><button class="ghost sm grow" data-ed>✏️</button></div></div></div>`; }).join("") : `<div class="empty">Không có đơn chờ.</div>`}</div>
 
     <h2>🔮 Dự đoán đợt giao tới</h2>
@@ -2442,7 +2461,7 @@ function renderSale(){
     <h2>🧾 Lịch sử</h2>
     <div class="row wrap" style="gap:6px;margin-bottom:6px"><span class="chip ${saleFilter==="all"?"on":""}" data-f="all">Tất cả</span>${sales.customers.map(c => `<span class="chip ${saleFilter===c.id?"on":""}" data-f="${c.id}">${esc(c.name)}</span>`).join("")}<span class="grow"></span><button class="ghost sm" id="slOld">📥 Nhập dữ liệu cũ</button></div>
     <div class="card">${hist.length ? hist.slice(0, 60).map(o => `<div class="rem" data-h="${o.id}" style="cursor:pointer"><div class="grow"><div>${esc(custOf(o.cust).name)} · ${o.qty} ${esc(P.unit)} ${o.status === "cancel" ? `<span class="rep">đã hủy</span>` : ""}${o.debt ? ` <span class="risk">nợ</span>` : ""}${o.old ? ` <span class="sub">(nhập cũ)</span>` : ""}</div>
-        <div class="sub">${fmtDate(o.tDeliver || o.tOrder)} · thu ${mA(o.sell*o.qty)} · <span class="lai">lãi ${mL(oProfit(o))}</span></div></div><span class="sub">✏️</span></div>`).join("") + (hist.length > 60 ? `<div class="sub" style="text-align:center;padding:8px">… và ${hist.length - 60} đơn cũ hơn</div>` : "") : `<div class="empty">Chưa có lịch sử. Bấm “📥 Nhập dữ liệu cũ” để thêm các lần giao trước đây.</div>`}</div>
+        <div class="sub">${fmtDate(o.tDeliver || o.tOrder)} · thu ${mA(o.sell*o.qty)} · <span class="lai">lãi ${mL(oProfit(o))}</span></div>${hasParts(o) && o.parts.length > 1 ? o.parts.map(p => `<div class="sub">↳ ${partLine(o, p)}</div>`).join("") : ""}</div><span class="sub">✏️</span></div>`).join("") + (hist.length > 60 ? `<div class="sub" style="text-align:center;padding:8px">… và ${hist.length - 60} đơn cũ hơn</div>` : "") : `<div class="empty">Chưa có lịch sử. Bấm “📥 Nhập dữ liệu cũ” để thêm các lần giao trước đây.</div>`}</div>
     <button class="ghost" id="slCopy" style="width:100%;margin-top:4px">📋 Sao chép báo cáo tháng này</button>`;
 
   const eye = $("#slEye"); if (eye) eye.onclick = () => { revealed = !revealed; renderSale(); };
@@ -2456,12 +2475,13 @@ function renderSale(){
   el.querySelectorAll("[data-o]").forEach(r => { const o = sales.orders.find(x => x.id === r.dataset.o);
     const pk = r.querySelector("[data-pick]"); if (pk) pk.onclick = () => payModal(o, "pick");
     r.querySelector("[data-del]").onclick = () => payModal(o, "deliver");
-    r.querySelector("[data-ios]").onclick = () => o.tDue ? sendToIos({ title: `🚚 Giao ${custOf(o.cust).name} – ${o.qty} ${P.unit} ${P.name}`, next: o.tDue, every: 0, unit: "m" }) : toast("Đơn chưa có giờ giao");
+    r.querySelectorAll("[data-thu]").forEach(b => b.onclick = () => { const p = o.parts.find(x => x.id === b.dataset.thu); confirmBox(`${custOf(o.cust).name} đã trả tiền ${p.qty} ${P.unit}${hideAll() ? "" : " · " + fmtK(p.qty * o.sell)}?`, "Đã thu", () => { p.paid = true; p.tPaid = Date.now(); syncParts(o); saveSales(); renderSale(); renderBanners(); }); });
+    r.querySelector("[data-ios]").onclick = () => o.tDue ? sendToIos({ title: `🚚 Giao ${custOf(o.cust).name} – ${leftQ(o)} ${P.unit} ${P.name}`, next: o.tDue, every: 0, unit: "m" }) : toast("Đơn chưa có giờ giao");
     r.querySelector("[data-ed]").onclick = () => editOrder(o);
   });
   $("#slCopy").onclick = async () => {
     if (hideLai() || hideAll()) { toast("Bấm 👁 để hiện số tiền rồi sao chép"); return; }
-    const lines = [`Báo cáo ${P.name} tháng ${new Date(now).getMonth()+1}/${new Date(now).getFullYear()}`, `Số lượng: ${cay} ${P.unit}`, `Doanh thu: ${fmtVND(rev)}`, `Chi phí: ${fmtVND(rev - prof)}`, `Lãi: ${mLV(prof)}`, ...sales.customers.map(c => { const os = mDone.filter(o => o.cust === c.id); return `- ${c.name}: ${os.length} lần, ${sum(os, o => o.qty)} ${P.unit}, thu ${fmtVND(sum(os, o => o.sell*o.qty))}, lãi ${fmtVND(sum(os, oProfit))}`; }), "Lãi theo tuần:", ...weeks.slice(-4).map(w => `- Tuần từ ${new Date(w.a).getDate()}/${new Date(w.a).getMonth()+1}: ${w.cay} ${P.unit}, lãi ${fmtVND(w.prof)}`), `Dự kiến 30 ngày tới: ${h30.cay} ${P.unit}, vốn ${fmtVND(h30.cost)}, lãi ${fmtVND(h30.profit)}`];
+    const lines = [`Báo cáo ${P.name} tháng ${new Date(now).getMonth()+1}/${new Date(now).getFullYear()}`, `Số lượng: ${cay} ${P.unit}`, `Doanh thu: ${fmtVND(rev)}`, `Chi phí: ${fmtVND(rev - prof)}`, `Lãi: ${mLV(prof)}`, ...sales.customers.map(c => { const os = mDone.filter(o => o.cust === c.id); return `- ${c.name}: ${nOrders(os)} lần, ${sum(os, o => o.qty)} ${P.unit}, thu ${fmtVND(sum(os, o => o.sell*o.qty))}, lãi ${fmtVND(sum(os, oProfit))}`; }), "Lãi theo tuần:", ...weeks.slice(-4).map(w => `- Tuần từ ${new Date(w.a).getDate()}/${new Date(w.a).getMonth()+1}: ${w.cay} ${P.unit}, lãi ${fmtVND(w.prof)}`), `Dự kiến 30 ngày tới: ${h30.cay} ${P.unit}, vốn ${fmtVND(h30.cost)}, lãi ${fmtVND(h30.profit)}`];
     toast(await copyText(lines.join("\n")) ? "Đã sao chép báo cáo" : "Không sao chép được");
   };
   const bd = $("#saleBadge"); if (bd) { bd.hidden = !pend.length; bd.textContent = pend.length; }
@@ -2503,7 +2523,7 @@ function newOrder(custId, qty, due){
 // ----- lấy hàng / giao: gợi ý tiền đưa – tiền thối -----
 function payModal(o, kind){
   const c = custOf(o.cust), P = P_();
-  let qty = o.qty, given = 0, debt = false;
+  const left = kind === "deliver" ? leftQ(o) : o.qty; let qty = left, given = 0, debt = false;
   const price = kind === "pick" ? o.buy : o.sell;
   openModal(`<h2 style="margin-top:0">${kind === "pick" ? "🛒 Lấy hàng" : "🚚 Giao hàng"} · ${esc(c.name)}</h2>
     <div class="row" style="gap:8px"><button class="ghost" data-q="-1" style="width:48px">−</button><div class="grow" style="text-align:center"><b style="font-size:20px" id="pmQty"></b> <span class="sub">${esc(P.unit)}</span></div><button class="ghost" data-q="1" style="width:48px">＋</button></div>
@@ -2512,11 +2532,14 @@ function payModal(o, kind){
     <div class="row wrap" id="pmSug" style="gap:6px"></div>
     <input id="pmIn" inputmode="decimal" placeholder="vd: 1tr, 500k, 1000" style="margin-top:8px">
     <div id="pmChange" style="margin-top:10px"></div>
-    ${kind === "deliver" ? `<label class="row" style="margin-top:10px;gap:10px;cursor:pointer"><input type="checkbox" id="pmDebt" style="width:22px;height:22px"><span>💸 Khách chưa trả – ghi nợ</span></label>` : ""}
+    ${kind === "deliver" ? `<label class="row" style="margin-top:10px;gap:10px;cursor:pointer"><input type="checkbox" id="pmDebt" style="width:22px;height:22px"><span>💸 Khách chưa trả – ghi nợ</span></label>
+    <label class="lbl">Ngày giao</label><input type="datetime-local" id="pmT" value="${localInput(Date.now())}">
+    <div id="pmRest" hidden><div class="hint" id="pmRestT" style="margin-top:10px"></div><label class="lbl">Hẹn giao phần còn lại</label><input type="datetime-local" id="pmNext" value="${localInput(Date.now() + DAY)}"></div>` : ""}
     <div class="row" style="margin-top:14px"><button class="ghost grow" data-x>Hủy</button><button class="pri grow" data-ok>${kind === "pick" ? "✅ Đã lấy hàng" : "✅ Đã giao & thu tiền"}</button></div>`, s => {
     const draw = () => {
       const total = qty * price;
       s.querySelector("#pmQty").textContent = qty;
+      if (kind === "deliver") { const rs = left - qty; s.querySelector("#pmRest").hidden = rs <= 0; s.querySelector("#pmRestT").textContent = `Giao trước ${qty}, còn ${rs} ${P.unit} giao sau`; s.querySelector("[data-ok]").textContent = debt ? "✅ Đã giao, chưa thu tiền" : "✅ Đã giao & thu tiền"; }
       s.querySelector("#pmTotal").textContent = fmtVND(total);
       s.querySelector("#pmCalc").innerHTML = `${fmtK(price)} × ${qty} ${esc(P.unit)}${kind === "deliver" && !hideLai() ? ` · <span class="lai">lãi ${fmtK((o.sell - o.buy) * qty)}</span>` : ""}`;
       s.querySelector("#pmSug").innerHTML = paySug(total).map(v => `<span class="chip ${v===given?"on":""}" data-g="${v}">${v === total ? "Vừa đủ " : ""}${fmtK(v)}</span>`).join("");
@@ -2529,12 +2552,18 @@ function payModal(o, kind){
     draw();
     s.querySelectorAll("[data-q]").forEach(b => b.onclick = () => { qty = Math.max(1, qty + (+b.dataset.q)); given = 0; draw(); });
     s.querySelector("#pmIn").oninput = e => { const v = parseMoney(e.target.value); given = isNaN(v) ? 0 : v; draw(); };
-    const dbx = s.querySelector("#pmDebt"); if (dbx) dbx.onchange = () => { debt = dbx.checked; };
+    const dbx = s.querySelector("#pmDebt"); if (dbx) dbx.onchange = () => { debt = dbx.checked; draw(); };
     s.querySelector("[data-x]").onclick = closeModal;
     s.querySelector("[data-ok]").onclick = () => {
-      const now = Date.now(); o.qty = qty;
-      if (kind === "pick") { o.tPick = now; o.status = "picked"; toast(`Đã lấy ${qty} ${P.unit}`); }
-      else { if (!o.tPick) o.tPick = now; o.tDeliver = now; o.status = "done"; o.debt = debt; toast(debt ? "Đã giao – ghi nợ" : hideLai() ? `Đã giao · thu ${fmtK(qty*o.sell)} ✓` : `+${fmtK(qty*o.sell)} doanh thu · lãi ${fmtK(oProfit(o))} 🎉`); }
+      const now = Date.now();
+      if (kind === "pick") { o.qty = qty; o._u = now; o.tPick = now; o.status = "picked"; toast(`Đã lấy ${qty} ${P.unit}`); }
+      else if (qty < left || hasParts(o)) {
+        const t = new Date(s.querySelector("#pmT").value).getTime() || now, rest = left - qty;
+        if (rest < 0) o.qty += -rest;
+        o.parts = (o.parts || []).concat({ id: uid(), qty, t, paid: !debt, tPaid: debt ? 0 : t });
+        if (rest > 0) o.tDue = new Date(s.querySelector("#pmNext").value).getTime() || o.tDue;
+        syncParts(o); toast(rest > 0 ? `Đã giao ${qty}, còn ${rest} ${P.unit}${debt ? " – chưa thu tiền" : ""}` : `Đã giao đủ ${o.qty} ${P.unit}${o.debt ? " – còn nợ" : " ✓"}`); }
+      else { const t = new Date(s.querySelector("#pmT").value).getTime() || now; o.qty = qty; o._u = now; if (!o.tPick) o.tPick = t; o.tDeliver = t; o.status = "done"; o.debt = debt; toast(debt ? "Đã giao – ghi nợ" : hideLai() ? `Đã giao · thu ${fmtK(qty*o.sell)} ✓` : `+${fmtK(qty*o.sell)} doanh thu · lãi ${fmtK(oProfit(o))} 🎉`); }
       saveSales(); closeModal(); renderSale(); renderBanners();
     };
   });
@@ -2543,22 +2572,35 @@ function payModal(o, kind){
 // ----- sửa đơn -----
 function editOrder(o){
   if (!o) return;
-  const P = P_(); const tMain = o.status === "done" ? o.tDeliver : o.tDue || o.tOrder;
+  const P = P_(), hp = hasParts(o); const tMain = o.status === "done" ? o.tDeliver : o.tDue || o.tOrder;
+  const parts = hp ? o.parts.map(p => Object.assign({}, p)) : [];
   openModal(`<h2 style="margin-top:0">✏️ Đơn ${esc(custOf(o.cust).name)}</h2>
     <label class="lbl">Khách</label><select id="eoC">${sales.customers.map(c => `<option value="${c.id}" ${c.id===o.cust?"selected":""}>${esc(c.name)}</option>`).join("")}</select>
     <div class="row" style="gap:8px"><div class="grow"><label class="lbl">Số lượng</label><input id="eoQ" type="number" min="1" value="${o.qty}"></div>
       <div class="grow" ${hideAll() ? 'style="display:none"' : ""}><label class="lbl">Giá mua</label><input id="eoB" value="${o.buy/1000}k"></div><div class="grow" ${hideAll() ? 'style="display:none"' : ""}><label class="lbl">Giá bán</label><input id="eoS" value="${o.sell/1000}k"></div></div>
-    <label class="lbl">${o.status === "done" ? "Ngày giao" : "Hẹn giao"}</label><input id="eoT" type="datetime-local" value="${localInput(tMain || Date.now())}">
-    <label class="lbl">Trạng thái</label><select id="eoSt">${[["order","Chờ lấy hàng"],["picked","Đã lấy, chờ giao"],["done","Đã giao"],["cancel","Hủy"]].map(([k,l]) => `<option value="${k}" ${k===o.status?"selected":""}>${l}</option>`).join("")}</select>
-    <label class="row" style="margin-top:10px;gap:10px;cursor:pointer"><input type="checkbox" id="eoD" ${o.debt?"checked":""} style="width:22px;height:22px"><span>💸 Khách còn nợ</span></label>
+    ${hp ? `<label class="lbl">Các đợt đã giao</label><div id="eoP"></div>` : ""}
+    <label class="lbl" ${hp && o.status === "done" ? 'style="display:none"' : ""}>${o.status === "done" ? "Ngày giao" : hp ? "Hẹn giao phần còn lại" : "Hẹn giao"}</label><input ${hp && o.status === "done" ? 'style="display:none"' : ""} id="eoT" type="datetime-local" value="${localInput(tMain || Date.now())}">
+    <label class="lbl">Trạng thái</label><select id="eoSt">${(hp ? [[o.status, o.status === "done" ? "Đã giao đủ" : "Đang giao từng phần"]].concat(o.status === "done" ? [] : [["stop","Không giao phần còn lại nữa"]]) : [["order","Chờ lấy hàng"],["picked","Đã lấy, chờ giao"],["done","Đã giao"],["cancel","Hủy"]]).map(([k,l]) => `<option value="${k}" ${k===o.status?"selected":""}>${l}</option>`).join("")}</select>
+    <label class="row" ${hp ? "hidden" : ""} style="margin-top:10px;gap:10px;cursor:pointer${hp ? ";display:none" : ""}"><input type="checkbox" id="eoD" ${o.debt?"checked":""} style="width:22px;height:22px"><span>💸 Khách còn nợ</span></label>
     <div class="row" style="margin-top:14px"><button class="danger" data-rm>Xóa</button><button class="ghost grow" data-x>Hủy</button><button class="pri grow" data-ok>Lưu</button></div>`, s => {
     s.querySelector("[data-x]").onclick = closeModal;
+    const drawP = () => { const bx = s.querySelector("#eoP"); if (!bx) return;
+      bx.innerHTML = parts.map((p, i) => `<div class="card" style="margin:6px 0;padding:10px"><div class="row" style="gap:8px"><input data-pq="${i}" type="number" min="1" value="${p.qty}" style="width:64px"><input data-pt="${i}" type="datetime-local" value="${localInput(p.t)}" class="grow" style="min-width:0"><button class="ghost sm" data-pd="${i}">🗑</button></div><label class="row" style="margin-top:8px;gap:10px;cursor:pointer"><input type="checkbox" data-pp="${i}" ${p.paid ? "checked" : ""} style="width:22px;height:22px"><span>💵 Đã thu tiền</span></label></div>`).join("") || `<div class="sub">Chưa giao đợt nào.</div>`;
+      bx.querySelectorAll("[data-pq]").forEach(e => e.onchange = () => { parts[+e.dataset.pq].qty = Math.max(1, parseInt(e.value) || 1); });
+      bx.querySelectorAll("[data-pt]").forEach(e => e.onchange = () => { const p = parts[+e.dataset.pt], t = new Date(e.value).getTime(); if (t) { if (p.tPaid === p.t) p.tPaid = t; p.t = t; } });
+      bx.querySelectorAll("[data-pp]").forEach(e => e.onchange = () => { const p = parts[+e.dataset.pp]; p.paid = e.checked; p.tPaid = e.checked ? Date.now() : 0; });
+      bx.querySelectorAll("[data-pd]").forEach(e => e.onclick = () => { parts.splice(+e.dataset.pd, 1); drawP(); }); };
+    drawP();
     s.querySelector("[data-rm]").onclick = () => confirmBox("Xóa đơn này?", "Xóa", () => { sales.orders = sales.orders.filter(x => x.id !== o.id); saveSales(); renderSale(); renderBanners(); });
     s.querySelector("[data-ok]").onclick = () => {
       const b = parseMoney(s.querySelector("#eoB").value), sl = parseMoney(s.querySelector("#eoS").value), t = new Date(s.querySelector("#eoT").value).getTime();
       if (isNaN(b) || isNaN(sl)) { toast("Giá không hợp lệ"); return; }
       o.cust = s.querySelector("#eoC").value; o.qty = Math.max(1, parseInt(s.querySelector("#eoQ").value) || 1); o.buy = b; o.sell = sl; o.debt = s.querySelector("#eoD").checked;
-      const st = s.querySelector("#eoSt").value; o.status = st;
+      const st = s.querySelector("#eoSt").value; o._u = Date.now();
+      if (hp) { const was = o.status; o.parts = parts; if (st === "stop" && parts.length) o.qty = delvQ(o); if (was !== "done") o.tDue = t || o.tDue;
+        if (!parts.length) { o.status = "picked"; o.tDeliver = 0; o.debt = false; }
+        syncParts(o); saveSales(); closeModal(); renderSale(); renderBanners(); return; }
+      o.status = st;
       if (st === "done") { o.tDeliver = t || o.tDeliver || Date.now(); if (!o.tPick) o.tPick = o.tDeliver; } else { o.tDue = t || o.tDue; if (st === "order") o.tPick = 0; if (st === "picked" && !o.tPick) o.tPick = Date.now(); o.tDeliver = 0; }
       saveSales(); closeModal(); renderSale(); renderBanners();
     };
@@ -2646,7 +2688,7 @@ function renderSaleBanner(){
   const el = $("#saleBanner"); if (!el) return;
   const end = startOfDay(Date.now()) + DAY;
   const due = sales.orders.filter(o => isPending(o) && o.tDue && o.tDue < end).sort((a,b) => a.tDue - b.tDue);
-  el.innerHTML = due.length ? `<div class="hint" style="cursor:pointer" id="slGo">🚚 Cần giao hôm nay: ${due.map(o => `<b>${esc(custOf(o.cust).name)}</b> ${o.qty} ${esc(P_().unit)} (${fmtTime(o.tDue)}${o.status === "order" ? ", chưa lấy hàng" : ""})`).join(" · ")} →</div>` : "";
+  el.innerHTML = due.length ? `<div class="hint" style="cursor:pointer" id="slGo">🚚 Cần giao hôm nay: ${due.map(o => `<b>${esc(custOf(o.cust).name)}</b> ${leftQ(o)} ${esc(P_().unit)} (${fmtTime(o.tDue)}${o.status === "order" ? ", chưa lấy hàng" : ""})`).join(" · ")} →</div>` : "";
   const g = $("#slGo"); if (g) g.onclick = () => { moneyMode = "ban"; goView("sale"); };
   const bd = $("#saleBadge"); if (bd) { const n = sales.orders.filter(isPending).length; bd.hidden = !n; bd.textContent = n; }
 }
@@ -3044,7 +3086,8 @@ function suggestCats(kind, at){
 function salesFlow(a, b){
   if (!money.withSales || typeof sales === "undefined") return { inc: 0, exp: 0 };
   let inc = 0, exp = 0;
-  sales.orders.forEach(o => { if (o.old) return; if (o.status === "done" && !o.debt && o.tDeliver >= a && o.tDeliver < b) inc += o.sell * o.qty; if ((o.status === "done" || o.status === "picked") && o.tPick >= a && o.tPick < b) exp += o.buy * o.qty; });
+  sales.orders.forEach(o => { if (o.old) return; if ((o.status === "done" || o.status === "picked") && o.tPick >= a && o.tPick < b) exp += o.buy * o.qty; });
+  soldRows().forEach(o => { if (!o.old && !o.debt && o.tPaid >= a && o.tPaid < b) inc += o.sell * o.qty; });
   return { inc, exp };
 }
 
@@ -3052,7 +3095,7 @@ function salesFlow(a, b){
 function laiIn(a, b){
   if (typeof sales === "undefined") return { lai: 0, debt: 0, n: 0 };
   let lai = 0, debt = 0, n = 0;
-  sales.orders.forEach(o => { if (o.status !== "done" || !o.tDeliver || o.tDeliver < a || o.tDeliver >= b) return; if (o.debt) debt += oProfit(o); else { lai += oProfit(o); n += o.qty; } });
+  soldRows().forEach(o => { const t = o.debt ? o.tDeliver : o.tPaid; if (!t || t < a || t >= b) return; if (o.debt) debt += oProfit(o); else { lai += oProfit(o); n += o.qty; } });
   return { lai, debt, n };
 }
 function chart14(days, dayColor){
@@ -3522,8 +3565,8 @@ function ledgerEvents(acc){
   if ((!acc || acc === sAcc) && money.withSales && typeof sales !== "undefined") sales.orders.forEach(o => {
     if (o.old) return; const c = custOf(o.cust).name, u = sales.product.unit;
     if ((o.status === "done" || o.status === "picked") && o.tPick) ev.push({ t: o.tPick, d: -o.buy * o.qty, label: `🍰 Lấy hàng cho ${c} · ${o.qty} ${u}`, acc: sAcc });
-    if (o.status === "done" && !o.debt && o.tDeliver) ev.push({ t: o.tDeliver, d: o.sell * o.qty, label: `🍰 Giao ${c} · ${o.qty} ${u}`, acc: sAcc });
   });
+  if ((!acc || acc === sAcc) && money.withSales && typeof sales !== "undefined") soldRows().forEach(o => { if (!o.old && !o.debt && o.tPaid) ev.push({ t: o.tPaid, d: o.sell * o.qty, label: `🍰 Thu tiền ${custOf(o.cust).name} · ${o.qty} ${sales.product.unit}`, acc: sAcc }); });
   (money.sp || []).forEach(k => { const a = accOf(k); if (acc && a !== acc) return; const nm = `🎯 ${k.from}${k.purpose ? " · " + k.purpose : ""}`;
     ev.push({ t: k.t, d: k.amt, label: nm + " – nhận", acc: a });
     (k.items || []).forEach(i => ev.push({ t: i.t, d: -i.amt, label: nm + " – chi " + (i.note || ""), acc: a }));
@@ -6573,7 +6616,7 @@ function dayInfo(t){
   const a = startOfDay(t), b = a + DAY, L = lichGet(), k = ymd(a), cats = [], items = [];
   const w = L.work[k]; if (w) cats.push(w);
   lichEvOn(a).forEach(e => { cats.push("sn"); items.push({ ic: (EVT[e.type] || EVT.khac)[0], s: e.name, c: LC.sn }); });
-  const od = (sales.orders || []).filter(o => o.status !== "cancel" && ((o.tDeliver && o.tDeliver >= a && o.tDeliver < b) || (!o.tDeliver && o.tDue && o.tDue >= a && o.tDue < b)));
+  const od = (sales.orders || []).flatMap(o => hasParts(o) && o.status !== "cancel" ? o.parts.map(p => Object.assign({}, o, { qty: p.qty, tDeliver: p.t })).concat(leftQ(o) ? [Object.assign({}, o, { qty: leftQ(o), tDeliver: 0 })] : []) : [o]).filter(o => o.status !== "cancel" && ((o.tDeliver && o.tDeliver >= a && o.tDeliver < b) || (!o.tDeliver && o.tDue && o.tDue >= a && o.tDue < b)));
   if (od.length) { cats.push("banh"); od.forEach(o => { const c = (sales.customers || []).find(x => x.id === o.cust); items.push({ ic: "🧁", s: `${o.tDeliver ? "Giao" : "Cần giao"} ${o.qty} cây ${c ? c.name : o.cust}`, c: LC.banh, due: !o.tDeliver }); }); }
   try { if (ctGet().some(x => x.t >= a && x.t < b)) { cats.push("cg"); items.push({ ic: "🌙", s: "CG", c: LC.cg }); } } catch(e){}
   try { const C = cyGet(); C.ev.filter(e => e.t >= a && e.t < b).forEach(e => { const it = C.items.find(i => i.id === e.item); if (it && !it.priv) { cats.push("viec"); items.push({ ic: "🔁", s: it.name, c: LC.viec }); } }); } catch(e){}
@@ -6583,7 +6626,7 @@ function dayInfo(t){
 function upcomingDay(t){
   const a = startOfDay(t), b = a + DAY, out = [];
   lichEvOn(a).forEach(e => out.push({ ic: (EVT[e.type] || EVT.khac)[0], s: e.name, c: LC.sn, big: true }));
-  (sales.orders || []).filter(o => o.status !== "done" && o.status !== "cancel" && o.tDue && o.tDue < b && (o.tDue >= a || a === startOfDay(Date.now()))).forEach(o => { const c = (sales.customers || []).find(x => x.id === o.cust); out.push({ ic: "🧁", s: `Giao ${o.qty} cây ${c ? c.name : o.cust}`, c: LC.banh, hot: true }); });
+  (sales.orders || []).filter(o => o.status !== "done" && o.status !== "cancel" && o.tDue && o.tDue < b && (o.tDue >= a || a === startOfDay(Date.now()))).forEach(o => { const c = (sales.customers || []).find(x => x.id === o.cust); out.push({ ic: "🧁", s: `Giao ${leftQ(o)} cây ${c ? c.name : o.cust}`, c: LC.banh, hot: true }); });
   try { cyItems().forEach(it => { if (it.next && it.next >= a && it.next < b && it.src !== "ct") out.push({ ic: it.src === "order" ? "🧁" : "🔁", s: it.src === "order" ? `${it.name} có thể lấy` : `${it.name} tới hạn`, c: it.src === "order" ? LC.banh : LC.viec }); }); } catch(e){}
   (state.reminders || []).filter(r => r.next && r.next >= a && r.next < b).forEach(r => out.push({ ic: "⏰", s: r.title, c: "#4fb3b0" }));
   return out;
@@ -6740,7 +6783,7 @@ function renderAsset(){
   let inc = 0; (money.tx || []).forEach(x => { if (x.t >= m0 && x.kind === "in" && x.cat !== "adj" && x.cat !== "xfer" && !/tiết kiệm|tiet kiem|đáo hạn|dao han/i.test(x.note || "")) inc += x.amt; });
   let out = 0; try { out = spendIn(m0, now + 1); } catch(e){}
   const sf = (typeof salesFlow === "function") ? salesFlow(m0, now + 1) : { inc: 0, exp: 0 };
-  const qty = (sales.orders || []).filter(o => !o.old && o.status === "done" && o.tDeliver >= m0).reduce((a, o) => a + o.qty, 0);
+  const qty = soldRows().filter(o => !o.old && o.tDeliver >= m0).reduce((a, o) => a + o.qty, 0);
   const chips = [["👛", K(vi), "Ví tiền mặt"], ["💳", K(th), "Thẻ ngân hàng"], ["🔒", K(pkSum), `${pk.length} gói dự chi`], ["🤝", unlocked ? K(lend) : "🔒", unlocked ? `${lendN} khoản cho mượn` : "Cho mượn · chạm mở"]];
   A.innerHTML = `<div class="ahero"><div class="ah-l">Giá trị ước tính</div><div class="ah-v">${fmtVND(total)}</div>
       <div class="ah-s">Tự do chi tiêu: <b>${K(free)}</b>${hold ? ` · đang giữ hộ ${K(hold)}` : ""}${unlocked ? "" : " · chưa tính khoản cho mượn"}</div>
