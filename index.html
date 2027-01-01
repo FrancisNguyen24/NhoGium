@@ -6913,7 +6913,7 @@ function renderHome(){
   const hc = hero.querySelector("[data-hctx]"); if (hc) hc.onclick = () => { const v = hc.dataset.hctx; if (v === "check") showMoreView("check"); else if (v === "arrive") arriveHome(); else { moneyMode = "tc"; goView("sale"); } };
   const ringOn = ringMode() === "ring";
   $("#v-home").classList.toggle("ringon", ringOn);
-  if (ringOn) { hero.innerHTML = `<div id="hTL"></div><div id="hRing"></div>`; renderTL($("#hTL")); renderRing($("#hRing")); }
+  if (ringOn) { hero.innerHTML = `<div id="hTL"></div>`; renderTL($("#hTL")); }
   else { const sw = document.createElement("button"); sw.className = "hh-btn alt"; sw.textContent = "◎ Vòng tròn"; sw.style.marginLeft = "auto"; sw.onclick = () => { try { localStorage.setItem(RING_LS, "ring"); } catch(e){} renderHome(); }; const rw = hero.querySelector(".homehero .row.wrap"); if (rw) rw.appendChild(sw); }
   // số liệu
   const now = Date.now(), s0 = startOfDay(now), d = new Date(now), m0 = new Date(d.getFullYear(), d.getMonth(), 1).getTime();
