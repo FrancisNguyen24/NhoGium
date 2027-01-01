@@ -1,5 +1,5 @@
 // Nhớ Giùm service worker – ưu tiên bản mới khi có mạng, offline thì dùng bản đã lưu
-const CACHE = "nhogium-v20-20270101";
+const CACHE = "nhogium-v21-20270102";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()));

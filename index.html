@@ -436,17 +436,17 @@ button.big{padding:14px;font-size:16px}
 .ct-pal{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:6px}.ct-pi{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:5px 0;font-size:26px;display:flex;flex-direction:column;align-items:center}.ct-pi small{font-size:10px;color:var(--mute)}.ct-add{font-size:20px;color:var(--mute)}
 .ct-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}.ct-tags .chip{font-size:12.5px;padding:5px 9px}
 .ct-h{border-top:1px solid var(--line);padding:8px 0;margin-top:6px}
-html[data-theme="bx"] .cyneu,html[data-theme="bxs"] .cyneu{--nb:var(--card);--nh:none;--ni:none;background:transparent;color:var(--ink);margin:6px 0 0;padding:0}
-html[data-theme="bx"] .cy-card,html[data-theme="bx"] .cy-k,html[data-theme="bx"] .cy-rc,html[data-theme="bx"] .cy-gc,html[data-theme="bx"] .cy-quick button,html[data-theme="bx"] .cy-tli,html[data-theme="bxs"] .cy-card,html[data-theme="bxs"] .cy-k,html[data-theme="bxs"] .cy-rc,html[data-theme="bxs"] .cy-gc,html[data-theme="bxs"] .cy-quick button,html[data-theme="bxs"] .cy-tli{border:1px solid var(--line);color:var(--ink)}
-html[data-theme="bx"] .cy-rc b,html[data-theme="bx"] .cy-ring text{fill:var(--ink)}
-html[data-theme="bx"] .cy-wks,html[data-theme="bx"] .cy-line,html[data-theme="bxs"] .cy-wks,html[data-theme="bxs"] .cy-line{border:1px solid var(--line)}
+html.bxfam .cyneu,html.bxfam .cyneu{--nb:var(--card);--nh:none;--ni:none;background:transparent;color:var(--ink);margin:6px 0 0;padding:0}
+html.bxfam .cy-card,html.bxfam .cy-k,html.bxfam .cy-rc,html.bxfam .cy-gc,html.bxfam .cy-quick button,html.bxfam .cy-tli,html.bxfam .cy-card,html.bxfam .cy-k,html.bxfam .cy-rc,html.bxfam .cy-gc,html.bxfam .cy-quick button,html.bxfam .cy-tli{border:1px solid var(--line);color:var(--ink)}
+html.bxfam .cy-rc b,html.bxfam .cy-ring text{fill:var(--ink)}
+html.bxfam .cy-wks,html.bxfam .cy-line,html.bxfam .cy-wks,html.bxfam .cy-line{border:1px solid var(--line)}
 #v-home{overflow-x:hidden;overflow-x:clip}
 .tl-flt{display:flex;gap:6px;overflow-x:auto;margin:10px 0 4px;scrollbar-width:none}.tl-flt::-webkit-scrollbar{display:none}
 .tl-flt span{flex:none;font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid var(--c);color:var(--c);user-select:none}.tl-flt span.off{opacity:.3;border-style:dashed}
 .tl-main{position:relative;padding:6px 0 30px;margin:0 -4px}
 .tl-main:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--line)}
 .tl-day{position:relative;z-index:2;text-align:center;margin:14px 0 8px}.tl-day span{display:inline-block;font-size:11.5px;font-weight:700;padding:4px 11px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
-.tl-day.lam span{border-color:#7f95b8;color:#aebbd3}.tl-day.nghi span{border-color:#4fb3b0;color:#4fb3b0;background:rgba(79,179,176,.1)}.tl-day.past{opacity:.6}
+.tl-day.lam span{border-color:#7f95b8;color:#aebbd3}.tl-day.nghi span{border-color:#4fb3b0;color:#4fb3b0;background:rgba(79,179,176,.1)}.tl-day.past{opacity:.6}.tl-day.back span{background:#7f95b8;color:#10151f;border-color:#7f95b8;font-size:12.5px;padding:5px 14px;box-shadow:0 0 14px rgba(127,149,184,.55)}
 .tl-sec{position:relative;text-align:center;margin:22px 0 12px;z-index:2}.tl-sec b{display:inline-block;font-size:10.5px;letter-spacing:.16em;padding:5px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--mute)}
 .tl-ev{position:relative;width:50%;padding:0 16px 0 6px;margin:0 0 14px;opacity:0;transform:translateX(-60px) rotate(-6deg) scale(.86);transition:transform .7s cubic-bezier(.2,.9,.25,1.2),opacity .5s}
 .tl-ev.r{margin-left:50%;padding:0 6px 0 16px;transform:translateX(60px) rotate(6deg) scale(.86)}
@@ -637,8 +637,92 @@ html[data-theme="bxs"] .card,html[data-theme="bxs"] .hcard,html[data-theme="bxs"
 html[data-theme="bxs"] .tabs{background:#fff;border-top:1px solid #e4dfd5}
 html[data-theme="bxs"] .chip.on{background:#23211d;color:#fff;border-color:#23211d}
 html[data-theme="bxs"] button.pri{background:#2f8f8c;border-radius:12px}
+
+/* ===== Đêm xanh ===== */
+html[data-theme="dem"]{--bg:#0f1626;--card:#18223a;--ink:#e8edf7;--mute:#8a97b3;--line:#27334f;--acc:#5aa9f0;--acc2:#5aa9f029;--warn:#e07070;--warn2:rgba(224,112,112,.14);--amber:#e2c35b;--amber2:rgba(226,195,91,.14);--green:#9bbd5a;--r:18px;--arcT:#27334f;--lcE:#121b2e;color-scheme:dark}
+html[data-theme="dem"] body{background:#0f1626}
+html[data-theme="dem"] .card,html[data-theme="dem"] .hcard,html[data-theme="dem"] .moreb{background:#18223a;border:1px solid #27334f;box-shadow:none;border-radius:18px}
+html[data-theme="dem"] #topRow h1{color:#e8edf7;font-weight:800}
+html[data-theme="dem"] .tabs{background:#0c1322;border-top:1px solid #27334f}
+html[data-theme="dem"] .tabs button{color:#8a97b3}html[data-theme="dem"] .tabs button.on{color:#5aa9f0}
+html[data-theme="dem"] input,html[data-theme="dem"] textarea,html[data-theme="dem"] select{background:#121b2e;color:#e8edf7;border:1px solid #27334f}
+html[data-theme="dem"] .chip{background:#121b2e;border:1px solid #27334f;color:#e8edf7}
+html[data-theme="dem"] .chip.on{background:#5aa9f0;color:#0b1626;border-color:#5aa9f0}
+html[data-theme="dem"] button.pri{background:#5aa9f0;color:#0b1626;border-radius:12px}
+html[data-theme="dem"] button.ghost,html[data-theme="dem"] .hbtn{background:#121b2e;border:1px solid #27334f;color:#e8edf7}
+html[data-theme="dem"] .modal,html[data-theme="dem"] .sheet,html[data-theme="dem"] #modal .box,html[data-theme="dem"] .mbox{background:#18223a;color:#e8edf7}
+
+/* ===== Rừng đêm ===== */
+html[data-theme="reu"]{--bg:#121a16;--card:#1b2620;--ink:#e6efe8;--mute:#8ba396;--line:#2a3a31;--acc:#8cc66d;--acc2:#8cc66d29;--warn:#e07070;--warn2:rgba(224,112,112,.14);--amber:#e2c35b;--amber2:rgba(226,195,91,.14);--green:#9bbd5a;--r:18px;--arcT:#2a3a31;--lcE:#151f1a;color-scheme:dark}
+html[data-theme="reu"] body{background:#121a16}
+html[data-theme="reu"] .card,html[data-theme="reu"] .hcard,html[data-theme="reu"] .moreb{background:#1b2620;border:1px solid #2a3a31;box-shadow:none;border-radius:18px}
+html[data-theme="reu"] #topRow h1{color:#e6efe8;font-weight:800}
+html[data-theme="reu"] .tabs{background:#0f1612;border-top:1px solid #2a3a31}
+html[data-theme="reu"] .tabs button{color:#8ba396}html[data-theme="reu"] .tabs button.on{color:#8cc66d}
+html[data-theme="reu"] input,html[data-theme="reu"] textarea,html[data-theme="reu"] select{background:#151f1a;color:#e6efe8;border:1px solid #2a3a31}
+html[data-theme="reu"] .chip{background:#151f1a;border:1px solid #2a3a31;color:#e6efe8}
+html[data-theme="reu"] .chip.on{background:#8cc66d;color:#0f1a12;border-color:#8cc66d}
+html[data-theme="reu"] button.pri{background:#8cc66d;color:#0f1a12;border-radius:12px}
+html[data-theme="reu"] button.ghost,html[data-theme="reu"] .hbtn{background:#151f1a;border:1px solid #2a3a31;color:#e6efe8}
+html[data-theme="reu"] .modal,html[data-theme="reu"] .sheet,html[data-theme="reu"] #modal .box,html[data-theme="reu"] .mbox{background:#1b2620;color:#e6efe8}
+
+/* ===== Rượu vang ===== */
+html[data-theme="vang"]{--bg:#1a1216;--card:#261a20;--ink:#f3e7ec;--mute:#a88e99;--line:#3a2830;--acc:#e0708f;--acc2:#e0708f29;--warn:#e07070;--warn2:rgba(224,112,112,.14);--amber:#e2c35b;--amber2:rgba(226,195,91,.14);--green:#9bbd5a;--r:18px;--arcT:#3a2830;--lcE:#1f161b;color-scheme:dark}
+html[data-theme="vang"] body{background:#1a1216}
+html[data-theme="vang"] .card,html[data-theme="vang"] .hcard,html[data-theme="vang"] .moreb{background:#261a20;border:1px solid #3a2830;box-shadow:none;border-radius:18px}
+html[data-theme="vang"] #topRow h1{color:#f3e7ec;font-weight:800}
+html[data-theme="vang"] .tabs{background:#150e12;border-top:1px solid #3a2830}
+html[data-theme="vang"] .tabs button{color:#a88e99}html[data-theme="vang"] .tabs button.on{color:#e0708f}
+html[data-theme="vang"] input,html[data-theme="vang"] textarea,html[data-theme="vang"] select{background:#1f161b;color:#f3e7ec;border:1px solid #3a2830}
+html[data-theme="vang"] .chip{background:#1f161b;border:1px solid #3a2830;color:#f3e7ec}
+html[data-theme="vang"] .chip.on{background:#e0708f;color:#230f17;border-color:#e0708f}
+html[data-theme="vang"] button.pri{background:#e0708f;color:#230f17;border-radius:12px}
+html[data-theme="vang"] button.ghost,html[data-theme="vang"] .hbtn{background:#1f161b;border:1px solid #3a2830;color:#f3e7ec}
+html[data-theme="vang"] .modal,html[data-theme="vang"] .sheet,html[data-theme="vang"] #modal .box,html[data-theme="vang"] .mbox{background:#261a20;color:#f3e7ec}
+
+/* ===== Đen OLED ===== */
+html[data-theme="oled"]{--bg:#000000;--card:#111113;--ink:#f2f2f2;--mute:#8a8a90;--line:#232326;--acc:#f2c14e;--acc2:#f2c14e29;--warn:#e07070;--warn2:rgba(224,112,112,.14);--amber:#e2c35b;--amber2:rgba(226,195,91,.14);--green:#9bbd5a;--r:18px;--arcT:#232326;--lcE:#0a0a0b;color-scheme:dark}
+html[data-theme="oled"] body{background:#000000}
+html[data-theme="oled"] .card,html[data-theme="oled"] .hcard,html[data-theme="oled"] .moreb{background:#111113;border:1px solid #232326;box-shadow:none;border-radius:18px}
+html[data-theme="oled"] #topRow h1{color:#f2f2f2;font-weight:800}
+html[data-theme="oled"] .tabs{background:#000000;border-top:1px solid #232326}
+html[data-theme="oled"] .tabs button{color:#8a8a90}html[data-theme="oled"] .tabs button.on{color:#f2c14e}
+html[data-theme="oled"] input,html[data-theme="oled"] textarea,html[data-theme="oled"] select{background:#0a0a0b;color:#f2f2f2;border:1px solid #232326}
+html[data-theme="oled"] .chip{background:#0a0a0b;border:1px solid #232326;color:#f2f2f2}
+html[data-theme="oled"] .chip.on{background:#f2c14e;color:#1a1400;border-color:#f2c14e}
+html[data-theme="oled"] button.pri{background:#f2c14e;color:#1a1400;border-radius:12px}
+html[data-theme="oled"] button.ghost,html[data-theme="oled"] .hbtn{background:#0a0a0b;border:1px solid #232326;color:#f2f2f2}
+html[data-theme="oled"] .modal,html[data-theme="oled"] .sheet,html[data-theme="oled"] #modal .box,html[data-theme="oled"] .mbox{background:#111113;color:#f2f2f2}
+
+/* ===== Đồng cổ ===== */
+html[data-theme="dong"]{--bg:#1a1511;--card:#261f19;--ink:#f2e6d6;--mute:#a8957f;--line:#3a3027;--acc:#e2a35b;--acc2:#e2a35b29;--warn:#e07070;--warn2:rgba(224,112,112,.14);--amber:#e2c35b;--amber2:rgba(226,195,91,.14);--green:#9bbd5a;--r:18px;--arcT:#3a3027;--lcE:#1f1914;color-scheme:dark}
+html[data-theme="dong"] body{background:#1a1511}
+html[data-theme="dong"] .card,html[data-theme="dong"] .hcard,html[data-theme="dong"] .moreb{background:#261f19;border:1px solid #3a3027;box-shadow:none;border-radius:18px}
+html[data-theme="dong"] #topRow h1{color:#f2e6d6;font-weight:800}
+html[data-theme="dong"] .tabs{background:#15110d;border-top:1px solid #3a3027}
+html[data-theme="dong"] .tabs button{color:#a8957f}html[data-theme="dong"] .tabs button.on{color:#e2a35b}
+html[data-theme="dong"] input,html[data-theme="dong"] textarea,html[data-theme="dong"] select{background:#1f1914;color:#f2e6d6;border:1px solid #3a3027}
+html[data-theme="dong"] .chip{background:#1f1914;border:1px solid #3a3027;color:#f2e6d6}
+html[data-theme="dong"] .chip.on{background:#e2a35b;color:#22160a;border-color:#e2a35b}
+html[data-theme="dong"] button.pri{background:#e2a35b;color:#22160a;border-radius:12px}
+html[data-theme="dong"] button.ghost,html[data-theme="dong"] .hbtn{background:#1f1914;border:1px solid #3a3027;color:#f2e6d6}
+html[data-theme="dong"] .modal,html[data-theme="dong"] .sheet,html[data-theme="dong"] #modal .box,html[data-theme="dong"] .mbox{background:#261f19;color:#f2e6d6}
+
+/* ===== Tím neon ===== */
+html[data-theme="tim"]{--bg:#130f1f;--card:#1d172e;--ink:#ece8ff;--mute:#9a90c0;--line:#2e2545;--acc:#a78bfa;--acc2:#a78bfa29;--warn:#e07070;--warn2:rgba(224,112,112,.14);--amber:#e2c35b;--amber2:rgba(226,195,91,.14);--green:#9bbd5a;--r:18px;--arcT:#2e2545;--lcE:#171227;color-scheme:dark}
+html[data-theme="tim"] body{background:#130f1f}
+html[data-theme="tim"] .card,html[data-theme="tim"] .hcard,html[data-theme="tim"] .moreb{background:#1d172e;border:1px solid #2e2545;box-shadow:none;border-radius:18px}
+html[data-theme="tim"] #topRow h1{color:#ece8ff;font-weight:800}
+html[data-theme="tim"] .tabs{background:#0f0c19;border-top:1px solid #2e2545}
+html[data-theme="tim"] .tabs button{color:#9a90c0}html[data-theme="tim"] .tabs button.on{color:#a78bfa}
+html[data-theme="tim"] input,html[data-theme="tim"] textarea,html[data-theme="tim"] select{background:#171227;color:#ece8ff;border:1px solid #2e2545}
+html[data-theme="tim"] .chip{background:#171227;border:1px solid #2e2545;color:#ece8ff}
+html[data-theme="tim"] .chip.on{background:#a78bfa;color:#160f2a;border-color:#a78bfa}
+html[data-theme="tim"] button.pri{background:#a78bfa;color:#160f2a;border-radius:12px}
+html[data-theme="tim"] button.ghost,html[data-theme="tim"] .hbtn{background:#171227;border:1px solid #2e2545;color:#ece8ff}
+html[data-theme="tim"] .modal,html[data-theme="tim"] .sheet,html[data-theme="tim"] #modal .box,html[data-theme="tim"] .mbox{background:#1d172e;color:#ece8ff}
 </style>
-<script>try{var _t=localStorage.getItem("nhogium_theme")||"bx";if(_t!=="bx"&&_t!=="bxs"){_t="bx";localStorage.setItem("nhogium_theme","bx");}if(_t&&_t!=="auto")document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
+<script>try{var _t=localStorage.getItem("nhogium_theme")||"bx";if(["bx", "bxs", "dem", "reu", "vang", "oled", "dong", "tim"].indexOf(_t)<0){_t="bx";localStorage.setItem("nhogium_theme","bx");}document.documentElement.classList.add("bxfam");if(_t&&_t!=="auto")document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 </head>
 <body>
 <main>
@@ -797,7 +881,7 @@ html[data-theme="bxs"] button.pri{background:#2f8f8c;border-radius:12px}
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch(e){}
 
 
-  const THEMES = [["bx","Bánh xe tối","#1e1e1f","#e9a36b"],["bxs","Bánh xe sáng","#f3f1ec","#2f8f8c"]];
+  const THEMES = [["bx","Bánh xe tối","#1e1e1f","#e9a36b"],["bxs","Bánh xe sáng","#f3f1ec","#2f8f8c"],["dem","Đêm xanh","#0f1626","#5aa9f0"],["reu","Rừng đêm","#121a16","#8cc66d"],["vang","Rượu vang","#1a1216","#e0708f"],["oled","Đen OLED","#000000","#f2c14e"],["dong","Đồng cổ","#1a1511","#e2a35b"],["tim","Tím neon","#130f1f","#a78bfa"]];
   function setTheme(id){
     try { localStorage.setItem("nhogium_theme", id); } catch(e){}
     if (id === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", id);
@@ -4760,7 +4844,7 @@ function openMore(){
   const tb = $("#todoBadge"), rb = $("#remBadge");
   openModal(`<h2 style="margin-top:0">⋯ Khác</h2><div class="moregrid">
     ${[["check","check","Mang đồ","Checklist trước khi đi"],["todo","list","Dặn dò", tb && !tb.hidden ? `còn ${tb.textContent} việc` : "Vợ dặn, đi chợ…"],["rem","clock","Nhắc", rb && !rb.hidden ? `${rb.textContent} việc tới giờ` : "Lịch nhắc định kỳ"],["note","note","Ghi chép","Ghi nhanh · tìm lại"],["res","bulb","Tìm hiểu","Nghiên cứu · Cửu tinh"],["sodoi","book","Sổ Đời","Người & sự việc · backup"],["cyc","repeat","Chu kỳ","Việc lặp lại · timeline"],["ct","sprout","Cải thiện","Riêng tư · có khóa"]].map(([v, icn, n, s]) => `<button class="moreb" data-mv="${v}"><span class="mi">${ic(icn)}</span><b>${n}</b><small>${esc(s)}</small></button>`).join("")}
-    ${window.pwBackupInfo ? `<button class="moreb" data-pwbk><span class="mi">${ic("save")}</span><b>Sao lưu</b><small>${esc(pwBackupInfo())}</small></button><button class="moreb" data-pwbk><span class="mi">${ic("palette")}</span><b>Giao diện</b><small>Tối · Sáng</small></button>` : ""}</div>
+    ${window.pwBackupInfo ? `<button class="moreb" data-pwbk><span class="mi">${ic("save")}</span><b>Sao lưu</b><small>${esc(pwBackupInfo())}</small></button><button class="moreb" data-pwbk><span class="mi">${ic("palette")}</span><b>Giao diện</b><small>8 giao diện · 7 tối</small></button>` : ""}</div>
     <div class="lbl">⏰ Menu tự mở theo giờ</div><div class="sub" style="font-size:12.5px">6h–7h: Hôm nay + kiểm tra đồ trước khi đi · 7h–7h30: Tiền (cà phê) · 16h30–19h: chuẩn bị về + Tiền · sau 19h: Hôm nay + về nhà lấy đồ</div>`, s => {
     s.querySelectorAll("[data-mv]").forEach(b => b.onclick = () => { closeModal(); showMoreView(b.dataset.mv); });
     
@@ -6626,7 +6710,14 @@ function renderRing(host){
 
 // ===== v16 · LỊCH (làm/nghỉ + sinh nhật/kỷ niệm) · TRANG CHÍNH STORY · LỊCH MÀU =====
 const LICH_LS = "nhogium_lich";
-const lichGet = () => { try { const o = JSON.parse(localStorage.getItem(LICH_LS) || "null"); if (o) { o.work = o.work || {}; o.ev = o.ev || []; return o; } } catch(e){} return { work: {}, ev: [] }; };
+// ----- lịch Office 2027 có sẵn (DPB) – tự nạp nếu chưa nhập -----
+const CAL27 = { off: ["01-01", "01-02", "01-16", "01-30", "02-03", "02-04", "02-05", "02-06", "02-08", "02-09", "02-10", "02-20", "03-06", "03-13", "03-20", "03-27", "04-10", "04-15", "04-16", "04-17", "04-29", "04-30", "05-01", "05-08", "05-22", "06-05", "06-12", "06-26", "07-10", "07-17", "07-24", "07-26", "07-27", "08-07", "08-21", "08-28", "09-01", "09-02", "09-03", "09-04", "09-18", "10-02", "10-16", "10-30", "11-06", "11-20", "11-22", "11-23", "11-24", "12-04", "12-11", "12-18", "12-25", "12-30", "12-31"], note: {"01-01": "Tết Dương lịch", "02-03": "Nghỉ bù Tết", "02-04": "Nghỉ bù Tết", "02-05": "Giao thừa Tết Đinh Mùi", "02-06": "Mùng 1 Tết", "02-08": "Mùng 3 Tết", "02-09": "Mùng 4 Tết", "02-10": "Mùng 5 Tết", "04-15": "Nghỉ lễ (trước Giỗ Tổ)", "04-16": "Giỗ Tổ Hùng Vương", "04-29": "Nghỉ lễ 30/4", "04-30": "Giải phóng miền Nam", "05-01": "Quốc tế Lao động", "07-26": "Nghỉ lễ", "07-27": "Ngày Thương binh Liệt sĩ", "09-01": "Nghỉ lễ Quốc khánh", "09-02": "Quốc khánh", "09-03": "Nghỉ lễ Quốc khánh", "11-22": "Nghỉ lễ", "11-23": "Nghỉ lễ", "11-24": "Ngày Văn hóa Việt Nam", "12-30": "Nghỉ cuối năm", "12-31": "Nghỉ cuối năm"}, prod: {"01-30": "lam", "02-20": "lam", "03-13": "lam", "03-27": "lam", "06-05": "lam", "07-17": "lam", "08-28": "lam", "11-06": "lam", "12-04": "lam", "12-18": "lam"}, ev: [{"id": "hol_2027-01-01", "name": "Tết Dương lịch", "d": "2027-01-01", "yearly": false, "type": "le"}, {"id": "hol_2027-02-05", "name": "Giao thừa Tết Đinh Mùi", "d": "2027-02-05", "yearly": false, "type": "le"}, {"id": "hol_2027-02-06", "name": "Mùng 1 Tết", "d": "2027-02-06", "yearly": false, "type": "le"}, {"id": "hol_2027-04-16", "name": "Giỗ Tổ Hùng Vương", "d": "2027-04-16", "yearly": false, "type": "le"}, {"id": "hol_2027-04-30", "name": "Giải phóng miền Nam", "d": "2027-04-30", "yearly": false, "type": "le"}, {"id": "hol_2027-05-01", "name": "Quốc tế Lao động", "d": "2027-05-01", "yearly": false, "type": "le"}, {"id": "hol_2027-07-27", "name": "Ngày Thương binh Liệt sĩ", "d": "2027-07-27", "yearly": false, "type": "le"}, {"id": "hol_2027-09-02", "name": "Quốc khánh", "d": "2027-09-02", "yearly": false, "type": "le"}, {"id": "hol_2027-11-24", "name": "Ngày Văn hóa Việt Nam", "d": "2027-11-24", "yearly": false, "type": "le"}, {"id": "hol_2027-12-31", "name": "Nghỉ cuối năm", "d": "2027-12-31", "yearly": false, "type": "le"}] };
+function cal27Seed(o){ if (o.cal27) return false; const w = o.work = o.work || {}; o.note = o.note || {}; o.prod = o.prod || {}; o.ev = o.ev || [];
+  const offS = new Set(CAL27.off); for (let t = new Date(2027, 0, 1); t.getFullYear() === 2027; t.setDate(t.getDate() + 1)) { const k = ymd(t.getTime()), md = k.slice(5);
+    if (!w[k]) w[k] = (t.getDay() === 0 || offS.has(md)) ? "nghi" : "lam"; if (!o.note[k]) { if (CAL27.note[md]) o.note[k] = CAL27.note[md]; else if (t.getDay() === 6 && offS.has(md)) o.note[k] = "Thứ 7 nghỉ"; } if (CAL27.prod[md] && !o.prod[k]) o.prod[k] = CAL27.prod[md]; }
+  const ids = new Set(o.ev.map(e => e.id)); CAL27.ev.forEach(e => { if (!ids.has(e.id)) o.ev.push(e); }); o.cal27 = 1; return true; }
+const lichGet = () => { let o = null; try { o = JSON.parse(localStorage.getItem(LICH_LS) || "null"); } catch(e){} if (!o) o = { work: {}, ev: [] }; o.work = o.work || {}; o.ev = o.ev || [];
+  if (cal27Seed(o)) { try { localStorage.setItem(LICH_LS, JSON.stringify(o)); } catch(e){} } return o; };
 const lichSet = o => { localStorage.setItem(LICH_LS, JSON.stringify(o)); try { localStorage.setItem("nhogium_local_mt", String(Date.now())); } catch(e){} };
 const ymd = t => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
 const dm2 = t => { const d = new Date(t); return `${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")}`; };
@@ -6791,7 +6882,8 @@ function renderTL(host){
     if (!evs.length && !w) continue;
     const sec = secOf(i); if (sec !== lastSec) { O.push(`<div class="tl-sec"><b>${sec}</b></div>`); lastSec = sec; }
     const d = new Date(t);
-    O.push(`<div class="tl-day ${i < 0 ? "past" : ""} ${w || ""}" data-c="lam"${tlOff.has("lam") ? ' style="display:none"' : ""}><span>${WD[d.getDay()]} ${dm2(t)}${w ? ` · ${w === "lam" ? "💼 Làm" : "🏖️ " + esc(nt || "Nghỉ")}` : ""}${pr ? ` · 🏭 SX ${pr === "lam" ? "làm" : "nghỉ"}` : ""}</span></div>`);
+    const back = w === "lam" && [1,2,3].every(j => (L.work || {})[ymd(t - j * DAY)] === "nghi");
+    O.push(`<div class="tl-day ${i < 0 ? "past" : ""} ${w || ""} ${back ? "back" : ""}" data-c="lam"${tlOff.has("lam") ? ' style="display:none"' : ""}><span>${WD[d.getDay()]} ${dm2(t)}${w ? ` · ${w === "lam" ? (back ? "💼 Đi làm lại" : "💼 Làm") : "🏖️ " + esc(nt || "Nghỉ")}` : ""}${pr ? ` · 🏭 SX ${pr === "lam" ? "làm" : "nghỉ"}` : ""}</span></div>`);
     side = 0; evs.forEach(e => O.push(card(e, t, i < 0))); }
   host.innerHTML = `<div class="tl-flt">${Object.entries(TLC).map(([k, v]) => `<span data-tlk="${k}" class="${tlOff.has(k) ? "off" : ""}" style="--c:${v[2]}">${v[0]} ${v[1]}</span>`).join("")}</div><div class="tl-main">${O.join("")}</div><button class="tl-fab" id="tlFab">⬤ Về hôm nay</button>`;
   // thẻ hôm nay (dashboard)
@@ -6802,7 +6894,7 @@ function renderTL(host){
   const todayEv = tlEventsForDay(s0);
   const pct = td.av ? Math.round((td.sp / td.av - 1) * 100) : 0;
   $("#tlToday").outerHTML = `<section class="tl-today" id="tlTodayCard"><div class="tl-hd"><h2>Hôm nay · ${WD[new Date(s0).getDay()]} ${dm2(s0)}</h2><span class="tl-now">BÂY GIỜ</span></div>
-    <div class="tl-mini">${w ? (w === "lam" ? "💼 Đi làm" : "🏖️ " + (nt || "Nghỉ")) : ""} · ${ks}</div>
+    <div class="tl-mini">${w ? (w === "lam" ? "💼 Đi làm" : "🏖️ " + esc(nt || "Nghỉ") + (() => { for (let j = 1; j < 20; j++) { const tt = s0 + j * DAY; if ((L.work || {})[ymd(tt)] === "lam") return ` · đi làm lại <b style="color:var(--ink)">${WD[new Date(tt).getDay()]} ${dm2(tt)}</b>`; } return ""; })()) : ""} · ${ks}</div>
     <div class="tl-bento">
       <div style="--c:#e9a36b" data-tlgo="sale"><small>Chi hôm nay</small><b>${fmtK(td.sp)}</b><em>${!td.sp ? "chưa chi" : td.av ? (pct <= -10 ? `ít hơn TB ${-pct}%` : pct >= 10 ? `nhiều hơn TB ${pct}%` : "xấp xỉ TB") : ""}</em></div>
       <div style="--c:#e9a36b" data-tlgo="sale"><small>Ví tiền mặt</small><b>${fmtK(vi)}</b></div>
